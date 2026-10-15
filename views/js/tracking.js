@@ -5,8 +5,12 @@
     var granted = w.jooimAnalyticsConsent === true;
     var processed = [];
     var queuedOrders = Object.create(null);
+    function cmp() { return w.JooboxConsent && w.JooboxConsent.version === '2.0' ? w.JooboxConsent : null; }
     function run() {
-        if (!granted) { return; }
+        if (cmp() ? !cmp().allowed('analytics') : !granted) {
+            if (w.heureka && Array.isArray(w.heureka.q)) w.heureka.q = [];
+            return;
+        }
         var nodes = d.querySelectorAll('.jooim-hc-payload');
         Array.prototype.forEach.call(nodes, function (node) {
             if (processed.indexOf(node) !== -1) { return; }
@@ -14,6 +18,7 @@
             try { config = JSON.parse(node.textContent); } catch (e) { return; }
             if (['sk', 'cz'].indexOf(config.market) === -1 ||
                 ['product_detail', 'thank_you'].indexOf(config.page) === -1) { return; }
+            if (config.cmpExpected && !cmp()) return;
             // Keep IDs scoped to this shop and key; no persistent browser storage is used.
             var identity = config.order ? config.shop + ':' + config.publicKey + ':' + config.order.orderId : '';
             if (identity && queuedOrders[identity]) { processed.push(node); return; }
@@ -46,5 +51,7 @@
     w.addEventListener('jooim:analytics-consent', function (event) {
         w.jooimHeurekaConsent(event.detail === true);
     });
+    w.addEventListener('joobox:consent-ready', run);
+    w.addEventListener('joobox:consent', run);
     if (d.readyState === 'loading') { d.addEventListener('DOMContentLoaded', run); } else { run(); }
 })(window, document);

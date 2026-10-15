@@ -5,7 +5,7 @@ Measure product visits and order conversions on Heureka.sk and Heureka.cz, with 
 | | |
 | --- | --- |
 | Module | `jooim_heureka_conversion` |
-| Version | `1.00.00` |
+| Version | `1.01.00` |
 | Target platforms | PrestaShop 8.x and 9.x |
 | PHP | 7.4 or newer, subject to your PrestaShop version's requirements |
 | Author | JOO INTERNET MEDIA LTD |
@@ -39,7 +39,9 @@ Settings are disabled by default until saved separately for each shop. Uninstall
 
 ## Consent integration
 
-The module deliberately waits for an explicit analytics grant from your consent manager (CMP). Connect the CMP on every relevant page, including persisted consent on subsequent page visits.
+With `jooim_cookie_banner` 1.1.0 or newer enabled, analytics consent is connected automatically. The module reads the banner's current effective decision and listens for changes, regardless of script initialization order. Legacy flags cannot override the active banner; a missing expected API keeps the SDK blocked. Google Advanced mode does not authorize Heureka: an explicit analytics grant is always required.
+
+Without the Joobox banner, the existing external-CMP adapter below remains available. Connect it on every relevant page, including persisted consent on subsequent visits.
 
 Before the module's script loads, set the initial state from the CMP's actual decision:
 
@@ -57,7 +59,7 @@ window.dispatchEvent(new CustomEvent('jooim:analytics-consent', { detail: false 
 
 After the module script has loaded, the equivalent API is `window.jooimHeurekaConsent(true)` or `window.jooimHeurekaConsent(false)`. Strings such as `"true"` do not grant consent. An event dispatched before the script registers its listener must also be reflected in `window.jooimAnalyticsConsent`.
 
-This adapter does not replace the CMP or configure Google Consent Mode. Keep the CMP's analytics and Google Consent Mode decisions consistent. Revocation prevents further module processing; it cannot unload an already executed third-party SDK or retract sent data. The CMP must handle existing analytics cookies and its normal revocation/reload policy. Heureka documents the analytical `hg_ocm_id` cookie.
+This adapter does not replace the CMP or configure Google Consent Mode. Keep the CMP's analytics and Google Consent Mode decisions consistent. Revocation prevents further module processing; it cannot unload an already executed third-party SDK or retract sent data. Joobox Cookie Banner attempts first-party cookie cleanup and reloads on withdrawal. Other CMPs must provide their own cleanup/reload policy; third-party storage still requires vendor-specific handling. Heureka documents the analytical `hg_ocm_id` cookie.
 
 ## Order values, tax and feed matching
 
@@ -121,15 +123,15 @@ python3 tools/build.py
 Output:
 
 ```text
-dist/jooim_heureka_conversion-1.00.00.zip
-dist/jooim_heureka_conversion-1.00.00.zip.sha256
+dist/jooim_heureka_conversion-1.01.00.zip
+dist/jooim_heureka_conversion-1.01.00.zip.sha256
 ```
 
 The installation ZIP contains one `jooim_heureka_conversion/` root directory. The build uses an explicit runtime file list; Git metadata, local documentation, tests and development tools are excluded. `docs/` and `dist/` are ignored by Git. README and LICENSE are intentionally included in the repository and installation package.
 
 ### Validation status
 
-Version 1.00.00 passed 127 isolated PHP checks and 22 isolated JavaScript checks on PHP 8.4 / JavaScriptCore. Hook signatures, configuration methods and order APIs were compared with official PrestaShop 8.2.0 and 9.0.0 sources. These checks use API doubles and do not establish full platform compatibility.
+Version 1.01.00 passed 128 isolated PHP checks and 25 isolated JavaScript checks on PHP 8.4 / JavaScriptCore. Hook signatures, configuration methods and order APIs were compared with official PrestaShop 8.2.0 and 9.0.0 sources. These checks use API doubles and do not establish full platform compatibility.
 
 **Actual PrestaShop 8/9 installation, database lifecycle, theme rendering, CMP integration and Heureka conversion acceptance remain pending.** PHPStan was not run: the project has no installed PHPStan or PrestaShop analysis stubs. PHP 7.4/8.1 execution and other supported platform runtime combinations also require verification before release approval.
 

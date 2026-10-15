@@ -5,6 +5,8 @@ set_error_handler(static function ($severity, $message, $file, $line) { throw ne
 define('_PS_VERSION_', '9.0.0');
 #[AllowDynamicProperties]
 class Module {
+    public static $cmpEnabled = false;
+    public static function isEnabled($name) { return $name === 'jooim_cookie_banner' && self::$cmpEnabled; }
     public static $testContext;
     public $context;
     public function __construct() { $this->context = self::$testContext; }
@@ -168,6 +170,11 @@ Module::$testContext=context(1,'fr-CA','fr');$canadian=new Jooim_Heureka_Convers
 check($canadian->t('Enable tracking')==='Activer le suivi','Canadian locale');
 Module::$testContext=context(1,'../../escape','zz');$fallback=new Jooim_Heureka_Conversion();
 check($fallback->t('Enable tracking')==='Enable tracking','safe fallback locale');
+Module::$cmpEnabled=true;
+$renderer=new ReflectionMethod($module,'renderPayload');$renderer->setAccessible(true);
+$payloadWithCmp=json_decode($renderer->invoke($module,['market'=>'sk','page'=>'product_detail']),true);
+check($payloadWithCmp['cmpExpected']===true,'active CMP requirement reaches browser');
+Module::$cmpEnabled=false;
 check($module->uninstall(),'uninstall');
 check(!isset(Configuration::$data[1][$module::CONFIG]),'uninstall removes settings');
 echo "Passed $count isolated PHP checks.\n";
