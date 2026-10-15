@@ -16,7 +16,7 @@ class Jooim_Heureka_Conversion extends Module
     {
         $this->name = 'jooim_heureka_conversion';
         $this->tab = 'analytics_stats';
-        $this->version = '1.00.00';
+        $this->version = '1.01.00';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -236,6 +236,7 @@ class Jooim_Heureka_Conversion extends Module
 
     private function renderPayload(array $payload)
     {
+        $payload['cmpExpected'] = Module::isEnabled('jooim_cookie_banner');
         $json = json_encode($payload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
         if ($json === false) { return ''; }
         $this->context->smarty->assign('jooim_hc_payload', $json);
