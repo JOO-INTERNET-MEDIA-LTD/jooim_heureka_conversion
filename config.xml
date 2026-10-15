@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module><name>jooim_heureka_conversion</name><displayName><![CDATA[Heureka Conversion Tracking]]></displayName><version><![CDATA[1.00.00]]></version><description><![CDATA[Shop-specific Heureka conversion measurement.]]></description><author><![CDATA[JOO INTERNET MEDIA LTD]]></author><tab><![CDATA[analytics_stats]]></tab><is_configurable>1</is_configurable><need_instance>0</need_instance></module>
