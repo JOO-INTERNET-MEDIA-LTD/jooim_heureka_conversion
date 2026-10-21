@@ -1,1 +1,2 @@
-<div class="jooim-heureka-attribution text-center">{$jooim_hc_attribution|escape:'htmlall':'UTF-8'} <a href="https://joobox.eu/" rel="noopener">joobox.eu</a></div>
+<div class="jooim-joobox-attribution jooim-heureka-attribution text-center" data-jooim-attribution="jooim_heureka_conversion" style="font-size:12px;line-height:1.4;text-align:center;margin:10px 0;">{$jooim_hc_attribution|escape:'htmlall':'UTF-8'} <a href="https://joobox.eu/" target="_blank" rel="noopener noreferrer">joobox.eu</a></div>
+{include file='module:jooim_heureka_conversion/views/templates/hook/joobox-attribution-script.tpl'}

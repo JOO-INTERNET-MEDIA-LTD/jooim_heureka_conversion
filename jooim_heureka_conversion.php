@@ -1,12 +1,16 @@
 <?php
 /** Copyright (c) 2026 JOO INTERNET MEDIA LTD. See LICENSE. */
 if (!defined('_PS_VERSION_')) { exit; }
+require_once __DIR__ . '/classes/JooboxAdminUi.php';
+require_once __DIR__ . '/classes/JooboxTranslations.php';
 require_once __DIR__ . '/classes/ConversionPayload.php';
 require_once __DIR__ . '/classes/ReleaseChecker.php';
 
 class Jooim_Heureka_Conversion extends Module
 {
     const CONFIG = 'JOOIM_HC_SETTINGS';
+    const API_KEY_LENGTH = 36;
+    const API_KEY_INPUT_MAX_LENGTH = 256;
     const RELEASE = 'JOOIM_HC_RELEASE';
     const REPOSITORY = 'https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_heureka_conversion';
     private $catalog;
@@ -16,14 +20,14 @@ class Jooim_Heureka_Conversion extends Module
     {
         $this->name = 'jooim_heureka_conversion';
         $this->tab = 'analytics_stats';
-        $this->version = '1.01.00';
+        $this->version = '1.01.01';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->need_instance = 0;
         $this->bootstrap = true;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
         parent::__construct();
-        $this->displayName = $this->t('Heureka Conversion Tracking');
-        $this->description = $this->t('Shop-specific Heureka conversion measurement.');
+        $this->displayName = $this->t('module_name');
+        $this->description = $this->t('module_description');
     }
 
     public function install()
@@ -41,41 +45,31 @@ class Jooim_Heureka_Conversion extends Module
     public static function defaults()
     {
         return ['enabled' => false, 'market' => 'sk', 'key' => '', 'tax' => 'incl',
-            'item_id' => 'combination', 'separator' => '_', 'validated_only' => false];
+            'item_id' => 'combination', 'separator' => '_', 'validated_only' => false, 'consent_source' => 'auto'];
     }
 
     public function settings()
     {
         $shop = $this->context->shop;
         // No inheritance of another shop's public measurement key or enabled flag.
-        Configuration::get(self::CONFIG, null, (int) $shop->id_shop_group, (int) $shop->id);
-        if (!Configuration::hasKey(self::CONFIG, null, (int) $shop->id_shop_group, (int) $shop->id)) {
+        $stored = Configuration::get(self::CONFIG, null, (int) $shop->id_shop_group, (int) $shop->id);
+        // Single-shop core reads/writes use its effective global context. In multishop,
+        // continue requiring a local row so another shop's key is never inherited.
+        if (Shop::isFeatureActive()
+            && !Configuration::hasKey(self::CONFIG, null, (int) $shop->id_shop_group, (int) $shop->id)) {
             return self::defaults();
         }
-        $value = json_decode((string) Configuration::get(self::CONFIG, null,
-            (int) $shop->id_shop_group, (int) $shop->id), true);
+        $value = json_decode((string) $stored, true);
         return array_merge(self::defaults(), is_array($value) ? $value : []);
     }
 
-    public function t($source)
+    /** Supported OCM key format for 1.01.01; Gateway Basic credentials are not OCM keys. */
+    public static function validApiKey($key)
     {
-        if ($this->catalog === null) {
-            $locale = strtolower(str_replace('_', '-', (string) ($this->context->language->locale ?? 'en')));
-            $iso = strtolower((string) ($this->context->language->iso_code ?? 'en'));
-            $aliases = ['nb' => 'no', 'nn' => 'no'];
-            $iso = $aliases[$iso] ?? $iso;
-            $this->catalog = [];
-            foreach (array_unique([$locale, $iso, 'en']) as $candidate) {
-                if (!preg_match('/^[a-z]{2,3}(?:-[a-z]{2})?$/D', $candidate)) { continue; }
-                $file = __DIR__ . '/translations/' . $candidate . '.json';
-                if (is_file($file)) {
-                    $this->catalog = json_decode(file_get_contents($file), true) ?: [];
-                    break;
-                }
-            }
-        }
-        return $this->catalog[$source] ?? $source;
+        return is_string($key) && preg_match('/^[A-Za-z0-9]{' . self::API_KEY_LENGTH . '}$/D', $key) === 1;
     }
+
+    public function t($key) { return JooboxModuleTranslations::text(__DIR__, $this->name, $this->context, $key); }
 
     private function e($text)
     {
@@ -87,10 +81,24 @@ class Jooim_Heureka_Conversion extends Module
         return $this->e($this->t($text));
     }
 
+    private function assetVersion($relativePath)
+    {
+        static $versions = [];
+        if (!isset($versions[$relativePath])) {
+            $versions[$relativePath] = $this->version . '-' . substr(hash_file('sha256', __DIR__ . '/' . $relativePath), 0, 12);
+        }
+        return $versions[$relativePath];
+    }
+
     private function writeConfig($key, $value)
     {
         return Configuration::updateValue($key, json_encode($value), false,
             (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id);
+    }
+
+    public function isUsingNewTranslationSystem()
+    {
+        return true;
     }
 
     public function getContent()
@@ -98,72 +106,110 @@ class Jooim_Heureka_Conversion extends Module
         if (Shop::isFeatureActive() && Shop::getContext() !== Shop::CONTEXT_SHOP) {
             return $this->displayWarning($this->t('Select one shop to configure this module.'));
         }
+        if (!$this->context->employee
+            || !$this->context->employee->hasAuthOnShop((int) $this->context->shop->id)) {
+            return $this->displayError($this->t('The request could not be processed.'));
+        }
+        $ui = new JooboxModuleAdminUi([$this,'t']);
         $html = '';
+        $saved = $this->settings();
+        $settings = $saved;
+        if (!Tools::isSubmit('saveJooimHc') && $saved['key'] !== '' && !self::validApiKey($saved['key'])) {
+            $html .= $this->displayWarning($this->t('Invalid Heureka Conversion API key.') . ' '
+                . $this->t('Use the 36-character alphanumeric key from Conversion Tracking (New), not API Gateway.'));
+        }
         if (Tools::isSubmit('saveJooimHc') || Tools::isSubmit('checkJooimHc')) {
             $token = Tools::getValue('hc_token');
             if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !is_string($token)
                 || !hash_equals(Tools::getAdminTokenLite('AdminModules'), $token)
-                || !$this->context->employee || !$this->context->employee->can('edit', 'AdminModules')) {
+                || !$this->context->employee || !$this->context->employee->can('edit', 'AdminModulesSf')
+                || !$this->getPermission('configure', $this->context->employee)) {
                 return $this->displayError($this->t('The request could not be processed.'));
             }
             if (Tools::isSubmit('saveJooimHc')) {
                 $values = [];
                 foreach (self::defaults() as $key => $default) {
-                    $value = Tools::getValue('hc_' . $key, is_bool($default) ? '0' : '');
-                    if (!is_string($value)) { return $this->displayError($this->t('Invalid settings.')); }
+                    $fallback = is_bool($default) ? '0' : ($key === 'key' ? '' : (string) $saved[$key]);
+                    $value = Tools::getValue('hc_' . $key, $fallback);
+                    if (!is_string($value) || (is_bool($default) && !in_array($value, ['0', '1'], true))) {
+                        return $this->displayError($this->t('Invalid settings.'));
+                    }
                     $values[$key] = is_bool($default) ? $value === '1' : trim($value);
                 }
-                if (!in_array($values['market'], ['sk', 'cz'], true)
+                if ($values['key'] === '') { $values['key'] = $saved['key']; }
+                $settings = $values; // Preserve selected choices when validation or storage fails.
+                if (!JooboxModuleAdminUi::validSource($values['consent_source']) || !in_array($values['market'], ['sk', 'cz'], true)
                     || !in_array($values['tax'], ['incl', 'excl'], true)
                     || !in_array($values['item_id'], ['product', 'combination', 'reference'], true)
-                    || !in_array($values['separator'], ['_', '-'], true)
-                    || ($values['key'] !== '' && !preg_match('/^[a-zA-Z0-9_-]{8,128}$/D', $values['key']))
-                    || ($values['enabled'] && $values['key'] === '')) {
+                    || !in_array($values['separator'], ['_', '-'], true)) {
                     $html .= $this->displayError($this->t('Invalid settings.'));
+                } elseif ($values['key'] !== '' && !self::validApiKey($values['key'])) {
+                    $html .= $this->displayError($this->t('Invalid Heureka Conversion API key.') . ' '
+                        . $this->t('Use the 36-character alphanumeric key from Conversion Tracking (New), not API Gateway.'));
+                } elseif ($values['enabled'] && $values['key'] === '') {
+                    $html .= $this->displayError($this->t('Enter an API key before enabling tracking.'));
+                } elseif ($this->writeConfig(self::CONFIG, $values)) {
+                    $saved = $values;
+                    $html .= $this->displayConfirmation($this->t('Settings saved.'));
                 } else {
-                    $html .= $this->writeConfig(self::CONFIG, $values)
-                        ? $this->displayConfirmation($this->t('Settings saved.'))
-                        : $this->displayError($this->t('The request could not be processed.'));
+                    $html .= $this->displayError($this->t('The request could not be processed.'));
                 }
             }
         }
-        $settings = $this->settings();
-        $html .= '<div class="panel"><h2>' . $this->label('Heureka Conversion Tracking') . '</h2>'
-            . '<p>' . $this->label('Match ITEM_ID and product names to your Heureka XML feed. Prices use historical order tax values and the order currency.') . '</p>'
-            . '<p>' . $this->label('Tracking waits for analytics consent. Connect your consent manager using the integration described in README.md.') . '</p>'
-            . '<form method="post"><input type="hidden" name="hc_token" value="'
-            . $this->e(Tools::getAdminTokenLite('AdminModules')) . '">';
+        $html .= '<link rel="stylesheet" href="' . $this->e($this->_path . 'views/css/admin.css?v=' . $this->assetVersion('views/css/admin.css'))
+            . '"><div class="jooim-hc-admin">' . $this->supportPanel()
+            . $this->updatePanel(Tools::isSubmit('checkJooimHc'));
+        $html .= '<div class="panel hc-settings" data-joo-tabs><div class="hc-heading"><img src="'
+            . $this->e($this->_path . 'logo.png') . '" width="64" height="64" alt="">'
+            . '<div><h2>' . $this->label('module_name') . '</h2><span class="hc-version">v'
+            . $this->e($this->version) . '</span></div></div>' . $ui->tabs()
+            . '<p class="hc-description">' . $this->label('Match ITEM_ID and product names to your Heureka XML feed. Prices use historical order tax values and the order currency.') . '</p>'
+            . '<form method="post" class="hc-form"><input type="hidden" name="hc_token" value="'
+            . $this->e(Tools::getAdminTokenLite('AdminModules')) . '"><div class="hc-switches">';
+        foreach (['enabled' => 'Enable tracking', 'validated_only' => 'Only validated orders'] as $key => $label) {
+            $html .= '<div class="hc-switch-cell"><div class="hc-switch-row"><label for="hc_' . $key . '">' . $this->label($label)
+                . '</label><span class="hc-switch"><input type="hidden" name="hc_' . $key . '" value="0">'
+                . '<input type="checkbox" role="switch" id="hc_' . $key . '" name="hc_' . $key . '" value="1"'
+                . ($settings[$key] ? ' checked' : '') . '><span aria-hidden="true" class="hc-switch-track"></span></span></div>';
+            if ($key === 'validated_only') {
+                $html .= '<p class="hc-help">' . $this->label('Only orders already validated on the confirmation page are sent. Later validation is not synchronized.') . '</p>';
+            }
+            $html .= '</div>';
+        }
+        $html .= '</div><p class="hc-consent">' . $this->label('Tracking waits for analytics consent. Connect your consent manager using the integration described in README.md.')
+            . '</p><div class="hc-grid">';
         $selects = [
-            'enabled' => ['Enable tracking', ['0' => 'No', '1' => 'Yes']],
+            'consent_source' => ['Consent source', JooboxModuleAdminUi::sourceOptions()],
             'market' => ['Heureka market', ['sk' => 'Heureka.sk', 'cz' => 'Heureka.cz']],
             'tax' => ['Order prices', ['incl' => 'Including tax', 'excl' => 'Excluding tax']],
             'item_id' => ['Feed item identifiers', ['product' => 'Product ID', 'combination' => 'Product ID and combination ID', 'reference' => 'Product reference']],
             'separator' => ['Combination separator', ['_' => '_', '-' => '-']],
-            'validated_only' => ['Only validated orders', ['0' => 'No', '1' => 'Yes']],
         ];
         foreach ($selects as $key => $spec) {
-            $html .= '<div class="form-group"><label for="hc_' . $key . '">' . $this->label($spec[0])
+            $html .= '<div class="hc-field"><label for="hc_' . $key . '">' . $this->label($spec[0])
                 . '</label><select class="form-control" id="hc_' . $key . '" name="hc_' . $key . '">';
             foreach ($spec[1] as $value => $label) {
-                $selected = is_bool($settings[$key]) ? (string) (int) $settings[$key] : (string) $settings[$key];
-                $html .= '<option value="' . $value . '"' . ($selected === (string) $value ? ' selected' : '')
+                $html .= '<option value="' . $value . '"' . ((string) $settings[$key] === (string) $value ? ' selected' : '')
                     . '>' . $this->label($label) . '</option>';
             }
             $html .= '</select></div>';
         }
-        $html .= '<div class="form-group"><label for="hc_key">' . $this->label('Public conversion key')
-            . '</label><input class="form-control" id="hc_key" name="hc_key" maxlength="128" autocomplete="off" value="'
-            . $this->e($settings['key']) . '"></div><button class="btn btn-primary" name="saveJooimHc" value="1">'
-            . $this->label('Save') . '</button></form></div>';
-        $html .= $this->supportPanel() . $this->updatePanel(Tools::isSubmit('checkJooimHc'));
+        $html .= '</div><div class="hc-key"><label for="hc_key">' . $this->label('API key for conversion tracking')
+            . '</label>' . (self::validApiKey($saved['key']) ? '<span class="hc-key-status">' . $this->label('API key saved.') . '</span>' : '')
+            . '<input type="password" class="form-control" id="hc_key" name="hc_key" maxlength="' . self::API_KEY_INPUT_MAX_LENGTH
+            . '" pattern="\s*[A-Za-z0-9]{36}\s*" autocomplete="new-password" value="" aria-describedby="hc-key-help">'
+            . '<p id="hc-key-help" class="hc-help">' . $this->label('Leave blank to keep the saved API key.')
+            . '</p><p class="hc-help">' . $this->label('Use the 36-character alphanumeric key from Conversion Tracking (New), not API Gateway.')
+            . '</p></div><div class="hc-actions"><button type="submit" class="btn btn-primary" name="saveJooimHc" value="1">'
+            . $this->label('Save') . '</button></div></form>' . '<div class="hc-consent"><h3>' . $this->label('Diagnostics') . '</h3><p>' . $this->label('Possible duplicate tracking') . ': ' . $this->label(JooboxModuleAdminUi::duplicateWarning('heureka')) . '</p><p>' . $this->label('Consent source') . ': ' . $this->e($settings['consent_source']) . '</p><p>' . $this->label('Configuration checks do not verify visitor consent or remote event acceptance. Test the storefront before production use.') . '</p></div>' . $ui->appearanceInfo() . '</div></div><script src="' . $this->e($this->_path.'views/js/admin.js?v='.substr(hash_file('sha256',__DIR__.'/views/js/admin.js'),0,12)) . '"></script>';
         return $html;
     }
 
     private function supportPanel()
     {
-        return '<div class="panel"><h3>' . $this->label('Joobox support for this module') . '</h3><p>'
+        return '<div class="panel hc-support"><h3>' . $this->label('Joobox support for this module') . '</h3><p>'
             . $this->label('This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.')
-            . '</p><a class="btn btn-primary" href="https://joobox.eu/en-gb/support" target="_blank" rel="noopener noreferrer">'
+            . '</p><a class="btn btn-primary" href="https://support.joobox.eu" target="_blank" rel="noopener noreferrer">'
             . $this->label('Get Joobox support') . '</a> <a class="btn btn-default" href="' . self::REPOSITORY
             . '" target="_blank" rel="noopener noreferrer">GitHub</a></div>';
     }
@@ -183,7 +229,7 @@ class Jooim_Heureka_Conversion extends Module
             'source_only' => 'The release has no installation ZIP and SHA-256 assets.'];
         $status = $messages[$cache['status'] ?? 'unavailable'] ??
             (version_compare($cache['version'], $this->version, '>') ? 'A new module version is available.' : 'The module is up to date.');
-        return '<div class="panel"><h3>' . $this->label('Update check') . '</h3><p>'
+        return '<div class="panel hc-updates"><h3>' . $this->label('Update check') . '</h3><p>'
             . $this->label('Current module version') . ': ' . $this->e($this->version) . '</p><p>'
             . $this->label('Latest version on GitHub') . ': ' . $this->e($cache['version'] ?: '—') . '</p><p>'
             . $this->label('Last checked') . ': ' . $this->e(gmdate('Y-m-d H:i:s', (int) $cache['checked'])) . ' UTC</p><p><strong>'
@@ -199,9 +245,9 @@ class Jooim_Heureka_Conversion extends Module
         $page = $this->context->controller->php_self ?? '';
         if (!in_array($page, ['product', 'order-confirmation'], true)) { return ''; }
         $settings = $this->settings();
-        if (!$settings['enabled'] || !$settings['key']) { return ''; }
+        if (!$settings['enabled'] || !self::validApiKey($settings['key'])) { return ''; }
         $this->context->controller->registerJavascript('module-jooim-hc',
-            'modules/' . $this->name . '/views/js/tracking.js', ['position' => 'bottom', 'priority' => 200]);
+            'modules/' . $this->name . '/views/js/tracking.js', ['position' => 'bottom', 'priority' => 200, 'version' => $this->assetVersion('views/js/tracking.js')]);
         return $page === 'product' ? $this->renderPayload(['market' => $settings['market'], 'page' => 'product_detail']) : '';
     }
 
@@ -210,7 +256,7 @@ class Jooim_Heureka_Conversion extends Module
         $settings = $this->settings();
         $order = $params['order'] ?? null;
         $key = Tools::getValue('key', '');
-        if (!$settings['enabled'] || !$settings['key'] || !($order instanceof Order)
+        if (!$settings['enabled'] || !self::validApiKey($settings['key']) || !($order instanceof Order)
             || !Validate::isLoadedObject($order) || (int) $order->id_shop !== (int) $this->context->shop->id
             || ($this->context->controller->php_self ?? '') !== 'order-confirmation'
             || !is_string($key) || $key === '' || !hash_equals((string) $order->secure_key, $key)
@@ -236,7 +282,7 @@ class Jooim_Heureka_Conversion extends Module
 
     private function renderPayload(array $payload)
     {
-        $payload['cmpExpected'] = Module::isEnabled('jooim_cookie_banner');
+        $payload['cmpExpected'] = Module::isEnabled('jooim_cookie_banner') || $this->settings()['consent_source'] !== 'auto';
         $json = json_encode($payload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
         if ($json === false) { return ''; }
         $this->context->smarty->assign('jooim_hc_payload', $json);
@@ -246,6 +292,6 @@ class Jooim_Heureka_Conversion extends Module
     public function hookDisplayFooter($params)
     {
         $this->context->smarty->assign('jooim_hc_attribution', $this->t('PrestaShop module by'));
-        return $this->display(__FILE__, 'views/templates/hook/footer.tpl');
+        return JooboxModuleAdminUi::provider($this->_path . 'views/js/consent-provider.js?v=' . $this->assetVersion('views/js/consent-provider.js'), $this->context->shop->id, $this->settings()['consent_source'], Module::isEnabled('jooim_cookie_banner')) . $this->display(__FILE__, 'views/templates/hook/footer.tpl');
     }
 }
