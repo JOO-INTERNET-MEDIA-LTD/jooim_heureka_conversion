@@ -53,7 +53,7 @@
   "Diagnostics": "Diagnostika",
   "Measurement ID": "GA4 identifikátor merania",
   "Credential saved.": "Prihlasovací údaj bol uložený.",
-  "Configuration checks do not verify visitor consent or remote event acceptance. Test the storefront before production use.": "Nastavenia. Overte v obchode. Prijatie poskytovateľom: Neoverené.",
+  "Configuration checks do not verify visitor consent or remote event acceptance. Test the storefront before production use.": "Kontrola nastavení neoveruje súhlas návštevníka ani prijatie udalostí Heurekou. Pred použitím v produkcii overte meranie v obchode.",
   "Runtime readiness": "Pripravenosť v prehliadači",
   "Remote acceptance": "Prijatie poskytovateľom",
   "Verify on storefront": "Overte v obchode",

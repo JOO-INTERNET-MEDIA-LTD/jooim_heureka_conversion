@@ -30,7 +30,7 @@ Measure product visits and order conversions on Heureka.sk and Heureka.cz, with 
 1. Download the installation ZIP and `.sha256` file from the assets of a [GitHub release](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_heureka_conversion/releases). **Do not use GitHub's automatic “Source code ZIP”.** If no release asset is published, build the installation ZIP as described below.
 2. Verify the ZIP's SHA-256 checksum, then upload it through **Modules → Module Manager → Upload a module**.
 3. Install the module on a staging shop. In multishop mode, select one shop before configuring it.
-4. Choose Heureka.sk or Heureka.cz and enter that shop's **API key for conversion tracking** from **Conversion tracking (new)** in the Heureka administration. Heureka calls this a public key and embeds it in `heureka('authenticate', ...)`. The API key for **Verified by Customers** is a different key and must not be used here. This unreleased version supports the confirmed **36-character alphanumeric** OCM key format (`A–Z`, `a–z`, `0–9`), without hyphens or UUID separators. Surrounding whitespace is trimmed. **API Gateway Basic credentials, including Base64-encoded values, are rejected.** No request is sent to Heureka to validate a key. Replace previously saved Gateway values; they are not converted into conversion keys.
+4. Choose Heureka.sk or Heureka.cz and enter that shop's **API key for conversion tracking** from **Conversion tracking (new)** in the Heureka administration. Heureka calls this a public key and embeds it in `heureka('authenticate', ...)`. The API key for **Verified by Customers** is a different key and must not be used here. This version supports the confirmed **36-character alphanumeric** OCM key format (`A–Z`, `a–z`, `0–9`), without hyphens or UUID separators. Surrounding whitespace is trimmed. **API Gateway Basic credentials, including Base64-encoded values, are rejected.** No request is sent to Heureka to validate a key. Replace previously saved Gateway values; they are not converted into conversion keys.
 5. Match the item identifier scheme and product names to the exact `ITEM_ID` and names used by the shop's existing Heureka XML feed.
 6. Choose the same tax reporting mode as configured in Heureka, integrate your consent manager and enable tracking.
 7. Perform the acceptance checks below for each shop before production use.
@@ -189,11 +189,11 @@ The installation ZIP contains one `jooim_heureka_conversion/` root directory. Th
 
 Local regression checks use PrestaShop API doubles and browser fixtures. They cover consent, validation, shop isolation and tracking lifecycles; they do not certify real PrestaShop compatibility. Module runtime syntax targets PHP 7.4+, while each PrestaShop release imposes its own PHP requirements. Automated execution in this audit uses PHP 8.4 and macOS JavaScriptCore; PHP 7.4/8.1 execution remains unverified.
 
-**Real PrestaShop 8/9 installation, upgrades, multishop checkout, themes, CSP/optimizers and vendor dashboard/network acceptance remain staging release gates.** New technical labels may fall back to English; native-speaker review of translations remains necessary. Packages under `dist/audit-candidate/` are review builds using unchanged source versions, not newly approved releases.
+**Functionally verified on the tested PrestaShop installation**, based on merchant acceptance with Cookie Banner 1.02.00 and Heureka Conversion 1.01.01 on 23 October 2026. This is not universal compatibility certification. The full PrestaShop/PHP matrix, other installations, upgrades, multishop checkout, themes/CSP/optimizers, all languages and third-party CMPs remain installation-specific verification requirements. Native-speaker translation review remains necessary. Official installation assets are the ZIP and checksum attached to the corresponding GitHub Release; local audit candidates are not published releases.
 
 PHPStan was not run: this repository has no installed analysis environment or platform stubs.
 
-Version 1.01.01 remains unreleased. The merchant previously reported HTTP 201 and functional Heureka tracking; this is background evidence, not acceptance of this exact candidate. No live conversion is sent by these tests.
+Version 1.01.01 was functionally verified with Cookie Banner 1.02.00 on the merchant’s tested PrestaShop installation on 23 October 2026. Analytics denial, grant, restoration and withdrawal, product and order SDK loading, HTTP 201 conversion acceptance and confirmation in Heureka administration were reported successful. Automated tests send no live conversions.
 
 ## Official references
 
@@ -211,10 +211,13 @@ Distributed under the **[Joobox Module License 1.0](LICENSE)**, a custom MIT-der
 Each shop using the module, including modified copies and every shop in a multishop installation, must retain a visible, readable and clickable footer link with anchor text **joobox.eu** pointing to **https://joobox.eu/**. Custom themes must render the footer hook or provide an equivalent visible footer attribution. See LICENSE for the complete terms.
 
 
-## Localization and appearance
+## Localization
 
 English is the source language. Bundled JSON dictionaries provide deterministic locale → language → English fallback; native PrestaShop XLIFF dictionaries and literal extraction manifests expose the same wordings under `International > Translations > Installed modules translations`. Installed languages are required for the native editor. Existing classic dictionaries remain available where present. Belgian locales use Dutch, French or German; Canadian locales use English or French. Norwegian Bokmål, Luxembourgish and Icelandic catalogs are included. These regional names do not imply separate languages.
 
 Catalog presence and structural validation do not certify translation quality. Some diagnostic and legacy wordings still fall back to English. Run `python3 tools/check-translations.py` for exact per-locale unchanged-English inventories in the ignored local `docs/appearance-localization/` directory. Native speaker review and installation-level native editor checks remain required.
 
-The `Appearance & Colors` tab explains why this tracking module has no customer-facing banner or dialog to style. Its shared footer credit follows the storefront theme. Configure consent appearance in the active consent manager. No additional consent prompt or nonfunctional color settings are introduced.
+
+Administration contains the settings and diagnostics directly, without an additional styling tab. Diagnostics display the translated configured consent provider name. The internal value `joobox` corresponds to GDPR Cookie Consent & Google Consent Mode v2. These configuration checks do not observe a visitor’s live consent or prove acceptance by Heureka; verify those in the storefront and vendor account.
+
+The reported acceptance did not conclusively establish absence of duplicate harvest requests, exact ITEM_ID matching with an independent XML feed, Heureka.cz behavior or all external CMPs/languages/platform versions. Per-page deduplication and payload math have isolated automated coverage; these tests do not prove cross-page/provider deduplication or feed matching.
