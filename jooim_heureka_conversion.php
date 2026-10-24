@@ -2,6 +2,7 @@
 /** Copyright (c) 2026 JOO INTERNET MEDIA LTD. See LICENSE. */
 if (!defined('_PS_VERSION_')) { exit; }
 require_once __DIR__ . '/classes/JooboxAdminUi.php';
+require_once __DIR__ . '/classes/JooboxManual.php';
 require_once __DIR__ . '/classes/JooboxTranslations.php';
 require_once __DIR__ . '/classes/ConversionPayload.php';
 require_once __DIR__ . '/classes/ReleaseChecker.php';
@@ -20,7 +21,7 @@ class Jooim_Heureka_Conversion extends Module
     {
         $this->name = 'jooim_heureka_conversion';
         $this->tab = 'analytics_stats';
-        $this->version = '1.01.01';
+        $this->version = '1.01.02';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -63,7 +64,7 @@ class Jooim_Heureka_Conversion extends Module
         return array_merge(self::defaults(), is_array($value) ? $value : []);
     }
 
-    /** Supported OCM key format for 1.01.01; Gateway Basic credentials are not OCM keys. */
+    /** Supported OCM key format for 1.01.02; Gateway Basic credentials are not OCM keys. */
     public static function validApiKey($key)
     {
         return is_string($key) && preg_match('/^[A-Za-z0-9]{' . self::API_KEY_LENGTH . '}$/D', $key) === 1;
@@ -158,11 +159,11 @@ class Jooim_Heureka_Conversion extends Module
         $html .= '<link rel="stylesheet" href="' . $this->e($this->_path . 'views/css/admin.css?v=' . $this->assetVersion('views/css/admin.css'))
             . '"><div class="jooim-hc-admin">' . $this->supportPanel()
             . $this->updatePanel(Tools::isSubmit('checkJooimHc'));
-        $html .= '<div class="panel hc-settings"><div class="hc-heading"><img src="'
+        $html .= '<div class="panel hc-settings" data-manual-tabs><div class="hc-heading"><img src="'
             . $this->e($this->_path . 'logo.png') . '" width="64" height="64" alt="">'
             . '<div><h2>' . $this->label('module_name') . '</h2><span class="hc-version">v'
             . $this->e($this->version) . '</span></div></div>'
-            . '<p class="hc-description">' . $this->label('Match ITEM_ID and product names to your Heureka XML feed. Prices use historical order tax values and the order currency.') . '</p>'
+            . '<nav class="jb-tabs" role="tablist"><a role="tab" id="hc-tab-settings" aria-controls="hc-panel-settings" data-manual-tab href="#hc-panel-settings">' . $this->e(JooboxModuleManual::data(__DIR__, $this->context->language)['settings']) . '</a><a role="tab" id="hc-tab-manual" aria-controls="hc-panel-manual" data-manual-tab href="#hc-panel-manual">' . $this->e(JooboxModuleManual::title(__DIR__, $this->context->language)) . '</a></nav><section id="hc-panel-settings" role="tabpanel" aria-labelledby="hc-tab-settings"><p class="hc-description">' . $this->label('Match ITEM_ID and product names to your Heureka XML feed. Prices use historical order tax values and the order currency.') . '</p>'
             . '<form method="post" class="hc-form"><input type="hidden" name="hc_token" value="'
             . $this->e(Tools::getAdminTokenLite('AdminModules')) . '"><div class="hc-switches">';
         foreach (['enabled' => 'Enable tracking', 'validated_only' => 'Only validated orders'] as $key => $label) {
@@ -200,7 +201,7 @@ class Jooim_Heureka_Conversion extends Module
             . '<p id="hc-key-help" class="hc-help">' . $this->label('Leave blank to keep the saved API key.')
             . '</p><p class="hc-help">' . $this->label('Use the 36-character alphanumeric key from Conversion Tracking (New), not API Gateway.')
             . '</p></div><div class="hc-actions"><button type="submit" class="btn btn-primary" name="saveJooimHc" value="1">'
-            . $this->label('Save') . '</button></div></form>' . '<div class="hc-consent"><h3>' . $this->label('Diagnostics') . '</h3><p>' . $this->label('Possible duplicate tracking') . ': ' . $this->label(JooboxModuleAdminUi::duplicateWarning('heureka')) . '</p><p>' . $this->label('Consent source') . ': ' . $this->label(JooboxModuleAdminUi::sourceOptions()[$settings['consent_source']]) . '</p><p>' . $this->label('Configuration checks do not verify visitor consent or remote event acceptance. Test the storefront before production use.') . '</p></div>' . '</div></div>';
+            . $this->label('Save') . '</button></div></form>' . '<div class="hc-consent"><h3>' . $this->label('Diagnostics') . '</h3><p>' . $this->label('Possible duplicate tracking') . ': ' . $this->label(JooboxModuleAdminUi::duplicateWarning('heureka')) . '</p><p>' . $this->label('Consent source') . ': ' . $this->label(JooboxModuleAdminUi::sourceOptions()[$settings['consent_source']]) . '</p><p>' . $this->label('Configuration checks do not verify visitor consent or remote event acceptance. Test the storefront before production use.') . '</p></div>' . '</section><section id="hc-panel-manual" role="tabpanel" aria-labelledby="hc-tab-manual">' . JooboxModuleManual::render(__DIR__, $this->context->language, $this->name, $this->version) . '</section></div></div><script defer src="' . $this->e($this->_path . 'views/js/manual-tabs.js?v=' . $this->assetVersion('views/js/manual-tabs.js')) . '"></script>';
         return $html;
     }
 

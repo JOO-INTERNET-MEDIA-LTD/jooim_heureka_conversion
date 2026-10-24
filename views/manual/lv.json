@@ -1,0 +1,84 @@
+{
+  "language": "lv",
+  "title": "Rokasgrāmata",
+  "settings": "Iestatījumi",
+  "scope": "Reģionālajiem variantiem kopīga lietotāja rokasgrāmata; dzimtās valodas pārbaude nav veikta. Papildu izstrādātāju informācija angļu tehniskajā atsaucē.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pārskats",
+      "text": "Heureka.sk/Heureka.cz OCM v2 precēm un pasūtījumu reklāmguvumiem; neveido XML."
+    },
+    {
+      "id": "features",
+      "title": "Galvenās funkcijas",
+      "text": "Izolēti veikali, preces/varianta/atsauces ID, vēsturiskas cenas/valūta, nodokļu izvēle un derīgu pasūtījumu filtrs."
+    },
+    {
+      "id": "requirements",
+      "title": "Prasības",
+      "text": "Nepieciešams administrators, strādājošs veikals, JavaScript un tēmas āķi. Katru veikalu konfigurējiet atsevišķi."
+    },
+    {
+      "id": "platforms",
+      "title": "Atbalstītās versijas",
+      "text": "Mērķis: PrestaShop 8.x/9.x. Ar PHP 7.4 saderīga sintakse; izmantojiet konkrētā PrestaShop prasīto PHP un pārbaudiet instalāciju."
+    },
+    {
+      "id": "installation",
+      "title": "Instalēšana",
+      "text": "Veidojiet dublējumu un testējiet testa vidē. Lejupielādējiet instalācijas ZIP un SHA256 no GitHub laidiena pielikumiem, pārbaudiet summu un augšupielādējiet moduļu pārvaldniekā. Neizmantojiet automātisko Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurācija",
+      "text": "Izvēlieties tirgu un publisko Conversion Tracking(New) atslēgu: atbalstītas 36 burtciparu zīmes. API Gateway Basic/Base64 un Verified by Customers ir citi dati. Saskaņojiet ITEM_ID, nosaukumus un nodokļus ar neatkarīgo XML plūsmu."
+    },
+    {
+      "id": "consent",
+      "title": "Piekrišanas integrācija",
+      "text": "Izvēlieties to pašu avotu kā citi moduļi. Iebūvētais JOObox vai skaidri norādīts Cookiebot/pašu adapteris izmanto īstās analītikas izvēles. Nezināms/noraidīts bloķē SDK; Google Advanced viens pats neatļauj Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Lietošana",
+      "text": "Atļaujiet analītiku, atveriet preci ar ?hgtid=test un pārbaudiet reģionālo SDK/pieprasījumu. HTTP 201 apstiprina šo pieprasījumu; HTTP 401 gadījumā pārbaudiet konversijas atslēgu/tirgu, ne Gateway datus. Pārbaudiet paneli, summas un dublikātus; vēlākas atmaksas/maksājumi netiek sinhronizēti."
+    },
+    {
+      "id": "verification",
+      "title": "Testēšana un pārbaude",
+      "text": "Pārbaudiet nezināmu, noraidītu, dotu, atjaunotu un atsauktu piekrišanu; tīklu, glabāšanu, summas un veikalu izolāciju. Diagnostika nepierāda pieņemšanu piegādātāja pusē."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problēmu novēršana",
+      "text": "Pārbaudiet veikalu, piekrišanas avotu, iestatījumus, āķus, CSP, reklāmu bloķētājus un kešatmiņu. Neuzspiediet piekrišanu un neizpaudiet atslēgas/klientu datus."
+    },
+    {
+      "id": "limitations",
+      "title": "Saderība un ierobežojumi",
+      "text": "Nav vispārējas juridiskas vai platformas sertifikācijas. Testējiet tēmu, kasi, optimizāciju, pārlūkus un vairākus veikalus. Nosūtītos datus nevar atsaukt; SDK tīrīšana atkarīga no piegādātāja."
+    },
+    {
+      "id": "faq",
+      "title": "Bieži jautājumi",
+      "text": "Nav mērījumu? Vispirms pārbaudiet īsto analītikas piekrišanu. Modulis nekonfigurē Google/Heureka kontus un automātiski nebloķē svešus skriptus."
+    },
+    {
+      "id": "updates",
+      "title": "Atjauninājumi",
+      "text": "Dublējiet, testējiet apstiprināto ZIP un atkārtojiet pieņemšanu. Versiju pārbaude automātiski neinstalē atjauninājumus."
+    },
+    {
+      "id": "license",
+      "title": "Licence",
+      "text": "Pielāgota MIT atvasināta licence, nevis standarta MIT. Katrā veikala kājenē saglabājiet redzamu klikšķināmu joobox.eu saiti; moduļi koplieto vienu saiti."
+    },
+    {
+      "id": "support",
+      "title": "Autors un atbalsts",
+      "text": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

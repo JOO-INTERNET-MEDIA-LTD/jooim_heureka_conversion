@@ -1,0 +1,84 @@
+{
+  "language": "da",
+  "title": "Vejledning",
+  "settings": "Indstillinger",
+  "scope": "Brugervejledning fælles for regionale varianter; ingen modersmålsrevision. Flere udviklerdetaljer findes i den engelske tekniske reference.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Oversigt",
+      "text": "Heureka.sk/Heureka.cz OCM v2 for produkter og ordrekonverteringer; genererer ikke XML."
+    },
+    {
+      "id": "features",
+      "title": "Vigtigste funktioner",
+      "text": "Adskilte butikker, produkt-/variant-/reference-ID, historiske priser/valuta, afgiftsvalg og filter for gyldige ordrer."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Kræver administrator, fungerende butik, JavaScript og tema-hooks. Konfigurer hver butik separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Understøttede versioner",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; brug PHP-versionen til din PrestaShop og test installationen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sikkerhedskopiér og test i staging. Hent installations-ZIP og SHA256 fra GitHub-releasebilag, kontrollér hash og upload via moduladministrationen. Brug ikke automatisk Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "Vælg marked og offentlig Conversion Tracking(New)-nøgle: understøtter 36 alfanumeriske tegn. API Gateway Basic/Base64 og Verified by Customers er andre legitimationsoplysninger. Match ITEM_ID, navne og afgifter med separat XML-feed."
+    },
+    {
+      "id": "consent",
+      "title": "Samtykkeintegration",
+      "text": "Vælg samme kilde som andre moduler. Indbygget JOObox eller udtrykkelig Cookiebot/egen adapter bruger faktiske analysevalg. Ukendt/afvist blokerer SDK; Google Advanced alene tillader ikke Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Brug",
+      "text": "Tillad analyse, åbn produkt med ?hgtid=test og kontrollér regionalt SDK/anmodning. HTTP 201 bekræfter anmodningen; ved HTTP 401 kontrollér konverteringsnøgle/marked, ikke Gateway-data. Kontrollér portal, beløb og dubletter; senere refusioner/betalinger synkroniseres ikke."
+    },
+    {
+      "id": "verification",
+      "title": "Test og kontrol",
+      "text": "Test ukendt, afvist, givet, gendannet og tilbagekaldt samtykke; netværk, lager, beløb og butiksadskillelse. Diagnostik beviser ikke leverandørmodtagelse."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fejlfinding",
+      "text": "Kontrollér butik, samtykkekilde, indstillinger, hooks, CSP, reklameblokering og cache. Tving ikke samtykke; del ikke nøgler/kundedata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet og begrænsninger",
+      "text": "Ingen generel juridisk eller platformcertificering. Test tema, checkout, optimering, browsere og multibutik. Sendte data kan ikke tilbagekaldes; SDK-oprydning afhænger af leverandøren."
+    },
+    {
+      "id": "faq",
+      "title": "Ofte stillede spørgsmål",
+      "text": "Ingen måling? Kontrollér først det faktiske analysesamtykke. Modulet konfigurerer ikke Google/Heureka-konti og blokerer ikke andre scripts automatisk."
+    },
+    {
+      "id": "updates",
+      "title": "Opdateringer",
+      "text": "Sikkerhedskopiér, test den godkendte ZIP og gentag accept. Versionskontrol installerer ikke opdateringer automatisk."
+    },
+    {
+      "id": "license",
+      "title": "Licens",
+      "text": "Egen MIT-afledt licens, ikke standard-MIT. Bevar et synligt klikbart joobox.eu-link i hver butiks sidefod; moduler deler ét link."
+    },
+    {
+      "id": "support",
+      "title": "Forfatter og support",
+      "text": "Dette gratis GitHub-modul har ingen individuel teknisk support. Installation, konfiguration, produktionstest, opdateringer og fejlfinding er betalte Joobox PrestaShop Cloud-tjenester eller aftalt med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

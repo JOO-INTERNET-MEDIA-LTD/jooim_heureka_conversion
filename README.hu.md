@@ -1,0 +1,103 @@
+# Heureka Conversion Tracking
+
+[English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Suomi](README.fi.md) · [Українська](README.uk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Slovenščina](README.sl.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
+
+`en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
+
+`jooim_heureka_conversion` · `1.01.02`
+
+A területi változatok közös felhasználói útmutatója; anyanyelvi ellenőrzés nem történt. További fejlesztői részletek az angol műszaki leírásban.
+
+<!-- user-guide:overview -->
+## Áttekintés
+
+Heureka.sk/Heureka.cz OCM v2 termék- és rendeléskonverziókhoz; nem generál XML-t.
+
+<!-- user-guide:features -->
+## Fő funkciók
+
+Elkülönített áruházak, termék/variáns/referencia-ID, történeti árak/pénznem, adóválasztás és érvényes rendelések szűrése.
+
+<!-- user-guide:requirements -->
+## Követelmények
+
+Rendszergazda, működő áruház, JavaScript és témahookok szükségesek. Minden áruházat külön állítson be.
+
+<!-- user-guide:platforms -->
+## Támogatott verziók
+
+Cél: PrestaShop 8.x/9.x. PHP 7.4-kompatibilis szintaxis; a PrestaShop-verzióhoz előírt PHP-t használja és tesztelje a telepítést.
+
+<!-- user-guide:installation -->
+## Telepítés
+
+Készítsen mentést és teszteljen tesztkörnyezetben. Töltse le a telepítő ZIP-et és SHA256-ot a GitHub kiadási mellékleteiből, ellenőrizze az összeget és töltse fel a modulkezelőben. Ne az automatikus Source code ZIP-et használja.
+
+<!-- user-guide:configuration -->
+## Beállítások
+
+Válasszon piacot és nyilvános Conversion Tracking(New)-kulcsot: támogatott 36 alfanumerikus karakter. API Gateway Basic/Base64 és Verified by Customers eltérő hitelesítő adatok. Egyeztesse az ITEM_ID-t, neveket és adót a független XML-feeddel.
+
+<!-- user-guide:consent -->
+## Hozzájárulás integrációja
+
+Ugyanazt a hozzájárulásforrást válassza, mint más modulok. Natív JOObox vagy kifejezett Cookiebot/egyedi adapter a tényleges analitikai választást olvassa. Ismeretlen/elutasított blokkolja az SDK-t; Google Advanced önmagában nem engedélyezi Heurekát.
+
+<!-- user-guide:usage -->
+## Használat
+
+Engedélyezze az analitikát, nyisson terméket ?hgtid=test paraméterrel és ellenőrizze a regionális SDK-t/kérést. HTTP 201 ezt a kérést igazolja; HTTP 401 esetén konverziókulcsot/piacot vizsgáljon, ne Gateway-adatokat. Ellenőrizze a portált, összegeket és duplikációkat; későbbi visszatérítések/fizetések nem szinkronizálódnak.
+
+<!-- user-guide:verification -->
+## Tesztelés és ellenőrzés
+
+Tesztelje az ismeretlen, elutasított, megadott, visszaállított és visszavont hozzájárulást; hálózatot, tárolást, összegeket és áruházak elkülönítését. A diagnosztika nem bizonyít szolgáltatói átvételt.
+
+<!-- user-guide:troubleshooting -->
+## Hibaelhárítás
+
+Ellenőrizze az áruházat, hozzájárulásforrást, beállításokat, hookokat, CSP-t, blokkolókat és gyorsítótárat. Ne kényszerítsen hozzájárulást, ne osszon meg kulcsot/ügyféladatot.
+
+<!-- user-guide:limitations -->
+## Kompatibilitás és korlátok
+
+Nincs általános jogi vagy platformtanúsítás. Tesztelje a témát, pénztárat, optimalizálást, böngészőket és többáruházas működést. Elküldött adatok nem vonhatók vissza; SDK-tisztítás szolgáltatófüggő.
+
+<!-- user-guide:faq -->
+## Gyakori kérdések
+
+Nincs mérés? Először a tényleges analitikai hozzájárulást ellenőrizze. A modul nem állít be Google/Heureka-fiókokat és nem blokkol más szkripteket automatikusan.
+
+<!-- user-guide:updates -->
+## Frissítések
+
+Mentsen, tesztelje a jóváhagyott ZIP-et és ismételje meg az átvételt. A verzióellenőrzés nem telepít automatikusan frissítést.
+
+<!-- user-guide:license -->
+## Licenc
+
+Egyedi MIT-alapú licenc, nem szabványos MIT. Minden áruház láblécében tartsa meg a látható kattintható joobox.eu-hivatkozást; a modulok egy közös linket használnak.
+
+[Joobox Module License 1.0](LICENSE) · [joobox.eu](https://joobox.eu/)
+
+<!-- user-guide:support -->
+## Szerző és támogatás
+
+Az ingyenes GitHub-modulhoz nincs egyéni műszaki támogatás. Telepítés, beállítás, éles tesztelés, frissítés és hibaelhárítás fizetős Joobox PrestaShop Cloud-szolgáltatás vagy a JOO INTERNET MEDIA LTD-vel egyeztetett szolgáltatás.
+
+[JOO INTERNET MEDIA LTD](https://joobox.eu/) · [Joobox](https://support.joobox.eu) · [GitHub](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_heureka_conversion)
+
+<!-- user-guide:example -->
+```text
+PrestaShop 8.x / 9.x
+jooim_heureka_conversion 1.01.02
+```
+
+```text
+?hgtid=test
+heureka('authenticate', CONVERSION_KEY)
+HTTP 201 / HTTP 401
+ITEM_ID
+```
+
+[English](README.md#technical-reference)

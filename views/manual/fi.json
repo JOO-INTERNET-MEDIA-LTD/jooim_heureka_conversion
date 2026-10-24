@@ -1,0 +1,84 @@
+{
+  "language": "fi",
+  "title": "Käyttöohje",
+  "settings": "Asetukset",
+  "scope": "Aluevarianttien yhteinen käyttöopas; ei äidinkielisen tarkistusta. Englanninkielinen tekninen viite sisältää kehittäjien lisätiedot.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Yleiskuva",
+      "text": "Heureka.sk/Heureka.cz OCM v2 tuote- ja tilauskonversioihin; ei luo XML-syötettä."
+    },
+    {
+      "id": "features",
+      "title": "Pääominaisuudet",
+      "text": "Eristetyt kaupat, tuote-/variantti-/viitetunnisteet, historialliset hinnat/valuutta, verovalinta ja kelvollisten tilausten suodatus."
+    },
+    {
+      "id": "requirements",
+      "title": "Vaatimukset",
+      "text": "Tarvitaan ylläpitäjä, toimiva kauppa, JavaScript ja teeman hookit. Määritä kukin kauppa erikseen."
+    },
+    {
+      "id": "platforms",
+      "title": "Tuetut versiot",
+      "text": "Kohde: PrestaShop 8.x/9.x. PHP 7.4-yhteensopiva syntaksi; käytä PrestaShop-versiosi edellyttämää PHP:tä ja testaa asennus."
+    },
+    {
+      "id": "installation",
+      "title": "Asennus",
+      "text": "Varmuuskopioi ja testaa testiympäristössä. Lataa asennus-ZIP ja SHA256 GitHub-julkaisun liitteistä, tarkista summa ja tuo moduulienhallinnasta. Älä asenna automaattista Source code ZIP:iä."
+    },
+    {
+      "id": "configuration",
+      "title": "Asetukset",
+      "text": "Valitse markkina ja julkinen Conversion Tracking(New)-avain: tuettu 36 aakkosnumeerista merkkiä. API Gateway Basic/Base64 ja Verified by Customers ovat eri tunnuksia. Sovita ITEM_ID, nimet ja verot riippumattomaan XML-syötteeseen."
+    },
+    {
+      "id": "consent",
+      "title": "Suostumuksen integrointi",
+      "text": "Valitse sama lähde kuin muissa moduuleissa. Natiivi JOObox tai erikseen määritetty Cookiebot/oma sovitin käyttää todellisia analytiikkavalintoja. Tuntematon/evätty estää SDK:n; Google Advanced yksin ei salli Heurekaa."
+    },
+    {
+      "id": "usage",
+      "title": "Käyttö",
+      "text": "Salli analytiikka, avaa tuote parametrilla ?hgtid=test ja tarkista alueellinen SDK/pyyntö. HTTP 201 vahvistaa pyynnön; HTTP 401 edellyttää konversioavaimen/markkinan tarkistusta, ei Gateway-tunnuksia. Tarkista portaali, summat ja kaksoiskappaleet; myöhempiä palautuksia/maksuja ei synkronoida."
+    },
+    {
+      "id": "verification",
+      "title": "Testaus ja tarkistus",
+      "text": "Testaa tuntematon, evätty, myönnetty, palautettu ja peruttu suostumus; verkko, tallennus, summat ja kauppojen eristys. Diagnostiikka ei todista toimittajan vastaanottoa."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Vianmääritys",
+      "text": "Tarkista kauppa, suostumuslähde, asetukset, hookit, CSP, mainosestot ja välimuisti. Älä pakota suostumusta tai jaa avaimia/asiakastietoja."
+    },
+    {
+      "id": "limitations",
+      "title": "Yhteensopivuus ja rajoitukset",
+      "text": "Ei yleistä oikeudellista tai alustasertifiointia. Testaa teema, kassa, optimointi, selaimet ja monikauppa. Lähetettyjä tietoja ei voi perua; SDK:n siivous riippuu toimittajasta."
+    },
+    {
+      "id": "faq",
+      "title": "Usein kysytyt kysymykset",
+      "text": "Ei mittausta? Tarkista ensin todellinen analytiikkasuostumus. Moduuli ei määritä Google/Heureka-tilejä eikä estä muita skriptejä automaattisesti."
+    },
+    {
+      "id": "updates",
+      "title": "Päivitykset",
+      "text": "Varmuuskopioi, testaa hyväksytty ZIP ja toista hyväksyntätestit. Versiotarkistus ei asenna päivityksiä automaattisesti."
+    },
+    {
+      "id": "license",
+      "title": "Lisenssi",
+      "text": "Oma MIT-johdannaislisenssi, ei tavallinen MIT. Säilytä näkyvä napsautettava joobox.eu-linkki jokaisen kaupan alatunnisteessa; moduulit jakavat yhden linkin."
+    },
+    {
+      "id": "support",
+      "title": "Tekijä ja tuki",
+      "text": "Ilmainen GitHub-moduuli ei sisällä henkilökohtaista teknistä tukea. Asennus, asetukset, tuotantotestaus, päivitykset ja vianmääritys ovat maksullisia Joobox PrestaShop Cloud-palveluja tai sovitaan JOO INTERNET MEDIA LTD:n kanssa."
+    }
+  ]
+}

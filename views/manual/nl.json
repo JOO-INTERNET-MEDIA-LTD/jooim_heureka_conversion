@@ -1,0 +1,84 @@
+{
+  "language": "nl",
+  "title": "Handleiding",
+  "settings": "Instellingen",
+  "scope": "Gebruikershandleiding gedeeld door regionale varianten; geen beoordeling door moedertaalsprekers. Extra ontwikkelaarsdetails staan in de Engelse technische referentie.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overzicht",
+      "text": "Heureka.sk/Heureka.cz OCM v2 voor producten en bestelconversies; genereert geen XML-feed."
+    },
+    {
+      "id": "features",
+      "title": "Belangrijkste functies",
+      "text": "Gescheiden winkels, product-/variant-/referentie-ID’s, historische prijzen/valuta, belastingkeuze en filter geldige bestellingen."
+    },
+    {
+      "id": "requirements",
+      "title": "Vereisten",
+      "text": "Beheerderstoegang, werkende winkel, JavaScript en thema-hooks vereist. Configureer elke winkel afzonderlijk."
+    },
+    {
+      "id": "platforms",
+      "title": "Ondersteunde versies",
+      "text": "Doel: PrestaShop 8.x/9.x. PHP 7.4-compatibele syntaxis; gebruik de PHP-versie die uw PrestaShop vereist en test de installatie."
+    },
+    {
+      "id": "installation",
+      "title": "Installatie",
+      "text": "Maak een back-up en test op staging. Download installatie-ZIP en SHA256 uit GitHub-releasebijlagen, controleer de hash en upload via Modulebeheer. Installeer niet de automatische Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuratie",
+      "text": "Kies markt en publieke sleutel Conversion Tracking(New): ondersteund 36 alfanumerieke tekens. API Gateway Basic/Base64 en Verified by Customers zijn andere gegevens. Stem ITEM_ID, namen en belasting af op uw onafhankelijke XML-feed."
+    },
+    {
+      "id": "consent",
+      "title": "Toestemmingsintegratie",
+      "text": "Kies dezelfde toestemmingsbron als andere modules. Native JOObox of expliciete Cookiebot/eigen adapter leest echte analysekeuzes. Onbekend/geweigerd blokkeert SDK; Google Advanced alleen staat Heureka niet toe."
+    },
+    {
+      "id": "usage",
+      "title": "Gebruik",
+      "text": "Geef analysetoestemming, open product met ?hgtid=test en controleer regionaal SDK/verzoek. HTTP 201 bevestigt dat verzoek; controleer bij HTTP 401 conversiesleutel/markt, niet Gateway-gegevens. Controleer portaal, bedragen en duplicaten; latere restituties/betalingen worden niet gesynchroniseerd."
+    },
+    {
+      "id": "verification",
+      "title": "Testen en controleren",
+      "text": "Test onbekende, geweigerde, verleende, herstelde en ingetrokken toestemming; netwerk, opslag, bedragen en winkelscheiding. Diagnostiek bewijst geen ontvangst door de aanbieder."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problemen oplossen",
+      "text": "Controleer winkel, toestemmingsbron, instellingen, hooks, CSP, advertentieblokkers en cache. Forceer geen toestemming; deel geen sleutels/klantgegevens."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibiliteit en beperkingen",
+      "text": "Geen algemene juridische of platformcertificering. Test thema, checkout, optimalisatie, browsers en multistore. Verzonden gegevens zijn niet terug te halen; SDK-opruiming is aanbiederspecifiek."
+    },
+    {
+      "id": "faq",
+      "title": "Veelgestelde vragen",
+      "text": "Geen meting? Controleer eerst daadwerkelijke analysetoestemming. De module configureert geen Google/Heureka-accounts en blokkeert geen andere scripts automatisch."
+    },
+    {
+      "id": "updates",
+      "title": "Updates",
+      "text": "Maak een back-up, test de goedgekeurde ZIP en herhaal acceptatie. Versiecontrole installeert updates niet automatisch."
+    },
+    {
+      "id": "license",
+      "title": "Licentie",
+      "text": "Eigen MIT-afgeleide licentie, geen standaard-MIT. Behoud een zichtbare klikbare joobox.eu-link in elke winkelfooter; modules delen één link."
+    },
+    {
+      "id": "support",
+      "title": "Auteur en ondersteuning",
+      "text": "Deze gratis GitHub-module bevat geen individuele technische ondersteuning. Installatie, configuratie, productietests, updates en probleemoplossing zijn betaalde Joobox PrestaShop Cloud-diensten of overeengekomen met JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

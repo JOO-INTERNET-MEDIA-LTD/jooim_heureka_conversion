@@ -1,0 +1,84 @@
+{
+  "language": "lb",
+  "title": "Handbuch",
+  "settings": "Astellungen",
+  "scope": "Benotzerhandbuch fir regional Varianten; net vun engem Mammesproochler nogekuckt. Weider Entwécklerdetailer stinn an der englescher technescher Referenz.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Iwwersiicht",
+      "text": "Heureka.sk/Heureka.cz OCM v2 fir Produkter a Bestellkonversiounen; kee XML-Generator."
+    },
+    {
+      "id": "features",
+      "title": "Haaptfunktiounen",
+      "text": "Getrennte Butteker, Produkt-/Variant-/Referenz-IDen, historesch Präisser/Währung, Steierwahl a Filter fir valabel Bestellungen."
+    },
+    {
+      "id": "requirements",
+      "title": "Viraussetzungen",
+      "text": "Administrateur, funktionéierende Buttek, JavaScript an Theme-Hooks sinn néideg. All Buttek separat astellen."
+    },
+    {
+      "id": "platforms",
+      "title": "Ënnerstëtzt Versiounen",
+      "text": "Zil: PrestaShop 8.x/9.x. PHP 7.4-kompatibel Syntax; benotzt de PHP vun Ärer PrestaShop-Versioun an test d’Installatioun."
+    },
+    {
+      "id": "installation",
+      "title": "Installatioun",
+      "text": "Sécherheetskopie maachen an am Testbuttek testen. Installatiouns-ZIP a SHA256 aus de GitHub-Release-Annexen eroflueden, Hash kontrolléieren an am Modulmanager eroplueden. Net den automatesche Source code ZIP installéieren."
+    },
+    {
+      "id": "configuration",
+      "title": "Astellungen",
+      "text": "Maart an ëffentleche Conversion Tracking(New)-Schlëssel wielen: ënnerstëtzt 36 alphanumeresch Zeechen. API Gateway Basic/Base64 a Verified by Customers si verschidden Donnéeën. ITEM_ID, Nimm a Steier mam onofhängegen XML-Feed ofgläichen."
+    },
+    {
+      "id": "consent",
+      "title": "Integratioun vun der Zoustëmmung",
+      "text": "Déiselwecht Quell wéi aner Moduler wielen. Nativen JOObox oder ausdréckleche Cookiebot/eegen Adapter liest tatsächlech Analysewahlen. Onbekannt/refuséiert blockéiert SDK; Google Advanced eleng erlaabt Heureka net."
+    },
+    {
+      "id": "usage",
+      "title": "Benotzung",
+      "text": "Analyse erlaben, Produkt mat ?hgtid=test opmaachen a regionalen SDK/Ufro kontrolléieren. HTTP 201 bestätegt dës Ufro; bei HTTP 401 Konversiounsschlëssel/Maart amplaz Gateway-Date kontrolléieren. Portal, Montanten an Duplikater iwwerpréiwen; spéider Remboursementer/Bezuelunge ginn net synchroniséiert."
+    },
+    {
+      "id": "verification",
+      "title": "Tester a Kontroll",
+      "text": "Onbekannt, refuséiert, erdeelt, restauréiert an zeréckgezunn Zoustëmmung testen; Netzwierk, Späicher, Montanten a Buttekstrennung kontrolléieren. Diagnostik beweist keng Empfangsbestätegung vum Ubidder."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problemer léisen",
+      "text": "Buttek, Zoustëmmungsquell, Astellungen, Hooks, CSP, Reklammblocker a Cache kontrolléieren. Keng Zoustëmmung erzwingen a keng Schlësselen/Clientendate verëffentlechen."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitéit a Grenzen",
+      "text": "Keng allgemeng juristesch oder Plattformzertifizéierung. Theme, Checkout, Optimiséierung, Browser a Multibuttek testen. Geschéckt Date kënnen net zeréckgeholl ginn; SDK-Botze hänkt vum Ubidder of."
+    },
+    {
+      "id": "faq",
+      "title": "Heefeg Froen",
+      "text": "Keng Miessung? Fir d’éischt déi tatsächlech Analysezoustëmmung kontrolléieren. De Modul konfiguréiert keng Google/Heureka-Konten a blockéiert keng friem Skripten automatesch."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualiséierungen",
+      "text": "Sécherheetskopie maachen, approuvéierten ZIP testen an Ofnam widderhuelen. Versiounskontroll installéiert keng Aktualiséierungen automatesch."
+    },
+    {
+      "id": "license",
+      "title": "Lizenz",
+      "text": "Eegen MIT-ofgeleet Lizenz, net Standard-MIT. Siichtbaren uklickbare joobox.eu-Link am Footer vun all Buttek behalen; Moduler deelen ee Link."
+    },
+    {
+      "id": "support",
+      "title": "Auteur an Ënnerstëtzung",
+      "text": "Dëse gratis GitHub-Modul huet keng individuell technesch Ënnerstëtzung. Installatioun, Astellungen, Produktiounstester, Aktualiséierungen a Problemléisung si bezuelte Joobox PrestaShop Cloud-Servicer oder mat JOO INTERNET MEDIA LTD ofgemaach."
+    }
+  ]
+}

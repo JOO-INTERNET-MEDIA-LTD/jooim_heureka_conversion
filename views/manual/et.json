@@ -1,0 +1,84 @@
+{
+  "language": "et",
+  "title": "Juhend",
+  "settings": "Seaded",
+  "scope": "Piirkondlike variantide ühine kasutusjuhend; emakeelse kõneleja kontrolli pole tehtud. Täiendavad arendajadetailid on ingliskeelses tehnilises viites.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Ülevaade",
+      "text": "Heureka.sk/Heureka.cz OCM v2 toodete ja tellimuste konversioonidele; ei loo XML-i."
+    },
+    {
+      "id": "features",
+      "title": "Põhifunktsioonid",
+      "text": "Eraldatud poed, toote/variandi/viite-ID, ajaloolised hinnad/valuuta, maksurežiim ja kehtivate tellimuste filter."
+    },
+    {
+      "id": "requirements",
+      "title": "Nõuded",
+      "text": "Vajalikud on administraator, töötav pood, JavaScript ja teema hook’id. Seadistage iga pood eraldi."
+    },
+    {
+      "id": "platforms",
+      "title": "Toetatud versioonid",
+      "text": "Siht: PrestaShop 8.x/9.x. PHP 7.4-ga ühilduv süntaks; kasutage konkreetsele PrestaShopile sobivat PHP-d ja testige paigaldust."
+    },
+    {
+      "id": "installation",
+      "title": "Paigaldamine",
+      "text": "Varundage ja testige katsekeskkonnas. Laadige GitHubi väljalaske manustest paigaldus-ZIP ja SHA256, kontrollige räsi ning laadige moodulihaldurisse. Ärge kasutage automaatset Source code ZIP-i."
+    },
+    {
+      "id": "configuration",
+      "title": "Seadistamine",
+      "text": "Valige turg ja avalik Conversion Tracking(New) võti: toetatud 36 tähtnumbrilist märki. API Gateway Basic/Base64 ja Verified by Customers on muud andmed. Sobitage ITEM_ID, nimed ja maksud sõltumatu XML-vooga."
+    },
+    {
+      "id": "consent",
+      "title": "Nõusoleku integreerimine",
+      "text": "Valige teiste moodulitega sama allikas. Kohalik JOObox või selgesõnaline Cookiebot/oma adapter kasutab tegelikke analüütikavalikuid. Tundmatu/keelatud blokeerib SDK; Google Advanced üksi Heurekat ei luba."
+    },
+    {
+      "id": "usage",
+      "title": "Kasutamine",
+      "text": "Lubage analüütika, avage toode parameetriga ?hgtid=test ja kontrollige piirkondlikku SDK-d/päringut. HTTP 201 kinnitab seda päringut; HTTP 401 korral kontrollige konversioonivõtit/turgu, mitte Gateway andmeid. Kontrollige portaali, summasid ja duplikaate; hilisemaid tagastusi/makseid ei sünkroonita."
+    },
+    {
+      "id": "verification",
+      "title": "Testimine ja kontroll",
+      "text": "Testige tundmatut, keelatud, antud, taastatud ja tagasi võetud nõusolekut; võrku, salvestust, summasid ja poodide eraldamist. Diagnostika ei tõenda teenusepakkuja vastuvõttu."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Tõrkeotsing",
+      "text": "Kontrollige poodi, nõusolekuallikat, seadeid, hook’e, CSP-d, reklaamiblokeerijaid ja vahemälu. Ärge sundige nõusolekut ega jagage võtmeid/kliendiandmeid."
+    },
+    {
+      "id": "limitations",
+      "title": "Ühilduvus ja piirangud",
+      "text": "Üldine õigus- või platvormisertifikaat puudub. Testige teemat, kassat, optimeerimist, brausereid ja mitut poodi. Saadetud andmeid ei saa tagasi kutsuda; SDK puhastus sõltub teenusepakkujast."
+    },
+    {
+      "id": "faq",
+      "title": "Korduvad küsimused",
+      "text": "Mõõtmine puudub? Kontrollige esmalt tegelikku analüütikanõusolekut. Moodul ei seadista Google/Heureka kontosid ega blokeeri automaatselt võõraid skripte."
+    },
+    {
+      "id": "updates",
+      "title": "Uuendused",
+      "text": "Varundage, testige heakskiidetud ZIP-i ja korrake vastuvõtuteste. Versioonikontroll ei paigalda uuendusi automaatselt."
+    },
+    {
+      "id": "license",
+      "title": "Litsents",
+      "text": "Kohandatud MIT-põhine litsents, mitte tavaline MIT. Säilitage iga poe jaluses nähtav klõpsatav joobox.eu link; moodulid jagavad ühte linki."
+    },
+    {
+      "id": "support",
+      "title": "Autor ja tugi",
+      "text": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
+    }
+  ]
+}

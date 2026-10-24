@@ -1,0 +1,84 @@
+{
+  "language": "pl",
+  "title": "Instrukcja",
+  "settings": "Ustawienia",
+  "scope": "Instrukcja użytkownika. Warianty regionalne współdzielą tłumaczenie; nie przeprowadzono weryfikacji przez rodzimego użytkownika języka. Dodatkowe szczegóły techniczne są po angielsku.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Przegląd",
+      "text": "Śledzenie produktów i konwersji zamówień Heureka.sk/Heureka.cz OCM v2; bez generowania XML."
+    },
+    {
+      "id": "features",
+      "title": "Główne funkcje",
+      "text": "Oddzielne sklepy, ID produktu/wariantu/referencji, historyczne ceny/waluta, wybór podatków i filtr poprawnych zamówień."
+    },
+    {
+      "id": "requirements",
+      "title": "Wymagania",
+      "text": "Wymagane: administrator, działający sklep, JavaScript i hooki motywu. Każdy sklep konfiguruj osobno."
+    },
+    {
+      "id": "platforms",
+      "title": "Obsługiwane wersje",
+      "text": "Cel: PrestaShop 8.x/9.x. Składnia zgodna z PHP 7.4; użyj PHP wymaganego przez konkretną wersję PrestaShop i przetestuj instalację."
+    },
+    {
+      "id": "installation",
+      "title": "Instalacja",
+      "text": "Wykonaj kopię i testuj poza produkcją. Pobierz instalacyjny ZIP i SHA256 z załączników wydania GitHub, sprawdź sumę i wgraj przez menedżera modułów. Nie instaluj automatycznego Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguracja",
+      "text": "Wybierz rynek i publiczny klucz Conversion Tracking(New): obsługiwane 36 znaków alfanumerycznych. API Gateway Basic/Base64 i Verified by Customers to inne dane. Dopasuj ITEM_ID, nazwy i podatki do niezależnego pliku XML."
+    },
+    {
+      "id": "consent",
+      "title": "Integracja zgody",
+      "text": "Źródło zgody zgodne z innymi modułami. Natywny JOObox albo jawny Cookiebot/własny adapter odczytuje rzeczywisty wybór analityczny. Nieznana/odrzucona zgoda blokuje SDK; sam Google Advanced nie zezwala Heurece."
+    },
+    {
+      "id": "usage",
+      "title": "Użytkowanie",
+      "text": "Zezwól na analitykę, otwórz produkt z ?hgtid=test, sprawdź regionalny SDK i żądanie. HTTP 201 potwierdza to żądanie; HTTP 401 wymaga kontroli klucza konwersji/rynku, nie danych Gateway. Sprawdź panel, kwoty i duplikaty; późniejsze zwroty/płatności nie są synchronizowane."
+    },
+    {
+      "id": "verification",
+      "title": "Testy i weryfikacja",
+      "text": "Sprawdź zgodę nieznaną, odmowę, akceptację, przywrócenie i wycofanie; sieć, pamięć, kwoty i rozdzielenie sklepów. Diagnostyka nie dowodzi przyjęcia przez dostawcę."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Rozwiązywanie problemów",
+      "text": "Sprawdź sklep, źródło zgody, ustawienia, hooki, CSP, blokery i cache. Nie wymuszaj zgody ani nie ujawniaj kluczy lub danych klientów."
+    },
+    {
+      "id": "limitations",
+      "title": "Zgodność i ograniczenia",
+      "text": "Brak ogólnej certyfikacji prawnej lub platformowej. Sprawdź motyw, kasę, optymalizacje, przeglądarki i multisklep. Wysłanych danych nie można cofnąć; usuwanie danych SDK zależy od dostawcy."
+    },
+    {
+      "id": "faq",
+      "title": "Częste pytania",
+      "text": "Brak pomiaru? Najpierw sprawdź rzeczywistą zgodę analityczną. Moduł nie konfiguruje kont Google/Heureka ani automatycznie nie blokuje obcych skryptów."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualizacje",
+      "text": "Wykonaj kopię, przetestuj zatwierdzony ZIP i powtórz odbiór. Kontrola wersji nie instaluje aktualizacji automatycznie."
+    },
+    {
+      "id": "license",
+      "title": "Licencja",
+      "text": "Licencja własna oparta na MIT, nie standardowa MIT. Zachowaj widoczny klikalny odnośnik joobox.eu w stopce każdego sklepu; moduły współdzielą jeden odnośnik."
+    },
+    {
+      "id": "support",
+      "title": "Autor i wsparcie",
+      "text": "Bezpłatny moduł GitHub nie obejmuje indywidualnej pomocy technicznej. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i naprawy to płatne usługi Joobox PrestaShop Cloud lub uzgodnione z JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

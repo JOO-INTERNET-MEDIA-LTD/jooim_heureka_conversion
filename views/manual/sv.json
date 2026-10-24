@@ -1,0 +1,84 @@
+{
+  "language": "sv",
+  "title": "Handbok",
+  "settings": "Inställningar",
+  "scope": "Användarhandbok gemensam för regionala varianter; ingen modersmålsgranskning. Fler utvecklardetaljer finns i den engelska tekniska referensen.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Översikt",
+      "text": "Produkt- och orderkonverteringar med Heureka.sk/Heureka.cz OCM v2; genererar inte XML."
+    },
+    {
+      "id": "features",
+      "title": "Huvudfunktioner",
+      "text": "Isolerade butiker, produkt-/variant-/referens-ID, historiska priser/valuta, skatteval och filter för giltiga ordrar."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Kräver administratör, fungerande butik, JavaScript och temahookar. Konfigurera varje butik separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Versioner som stöds",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntax; använd PHP-versionen som din PrestaShop kräver och testa installationen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Säkerhetskopiera och testa i staging. Hämta installations-ZIP och SHA256 från GitHub-releasebilagor, kontrollera hash och ladda upp via modulhanteraren. Installera inte automatiskt Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "Välj marknad och offentlig Conversion Tracking(New)-nyckel: stöder 36 alfanumeriska tecken. API Gateway Basic/Base64 och Verified by Customers är andra uppgifter. Matcha ITEM_ID, namn och skatt med oberoende XML-flöde."
+    },
+    {
+      "id": "consent",
+      "title": "Samtyckesintegration",
+      "text": "Välj samma källa som andra moduler. Inbyggd JOObox eller uttrycklig Cookiebot/egen adapter använder verkliga analysval. Okänt/nekat blockerar SDK; Google Advanced räcker inte för Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Användning",
+      "text": "Tillåt analys, öppna produkt med ?hgtid=test och kontrollera regionalt SDK/anrop. HTTP 201 bekräftar detta anrop; kontrollera vid HTTP 401 konverteringsnyckel/marknad, inte Gateway-uppgifter. Kontrollera portal, belopp och dubbletter; senare återbetalningar/betalningar synkroniseras inte."
+    },
+    {
+      "id": "verification",
+      "title": "Test och verifiering",
+      "text": "Testa okänt, nekat, givet, återställt och återkallat samtycke; nätverk, lagring, belopp och butiksisolering. Diagnostik bevisar inte mottagande hos leverantören."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Felsökning",
+      "text": "Kontrollera butik, samtyckeskälla, inställningar, hookar, CSP, annonsblockerare och cache. Tvinga inte samtycke; dela inte nycklar/kunddata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet och begränsningar",
+      "text": "Ingen generell juridisk eller plattformscertifiering. Testa tema, kassa, optimering, webbläsare och multibutik. Skickade data kan inte återtas; SDK-rensning är leverantörsspecifik."
+    },
+    {
+      "id": "faq",
+      "title": "Vanliga frågor",
+      "text": "Ingen mätning? Kontrollera först verkligt analyssamtycke. Modulen konfigurerar inte Google/Heureka-konton och blockerar inte andra skript automatiskt."
+    },
+    {
+      "id": "updates",
+      "title": "Uppdateringar",
+      "text": "Säkerhetskopiera, testa godkänd ZIP och upprepa acceptans. Versionskontrollen installerar inte uppdateringar automatiskt."
+    },
+    {
+      "id": "license",
+      "title": "Licens",
+      "text": "Egen MIT-härledd licens, inte standard-MIT. Behåll synlig klickbar joobox.eu-länk i varje butiks sidfot; moduler delar en länk."
+    },
+    {
+      "id": "support",
+      "title": "Författare och support",
+      "text": "Denna kostnadsfria GitHub-modul saknar individuell teknisk support. Installation, konfiguration, produktionstester, uppdateringar och felsökning är betalda Joobox PrestaShop Cloud-tjänster eller avtalas med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

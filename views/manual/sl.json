@@ -1,0 +1,84 @@
+{
+  "language": "sl",
+  "title": "Priročnik",
+  "settings": "Nastavitve",
+  "scope": "Uporabniški priročnik za regionalne različice; brez pregleda maternega govorca. Dodatne razvojne podrobnosti so v angleški tehnični dokumentaciji.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pregled",
+      "text": "Heureka.sk/Heureka.cz OCM v2 za izdelke in konverzije naročil; ne ustvarja XML."
+    },
+    {
+      "id": "features",
+      "title": "Glavne funkcije",
+      "text": "Ločene trgovine, ID izdelka/kombinacije/reference, zgodovinske cene/valuta, davčna izbira in filter veljavnih naročil."
+    },
+    {
+      "id": "requirements",
+      "title": "Zahteve",
+      "text": "Potrebni so skrbnik, delujoča trgovina, JavaScript in kljuke teme. Vsako trgovino nastavite posebej."
+    },
+    {
+      "id": "platforms",
+      "title": "Podprte različice",
+      "text": "Cilj: PrestaShop 8.x/9.x. Sintaksa združljiva s PHP 7.4; uporabite PHP, ki ga zahteva vaš PrestaShop, in preverite namestitev."
+    },
+    {
+      "id": "installation",
+      "title": "Namestitev",
+      "text": "Varnostno kopirajte in testirajte izven produkcije. Prenesite namestitveni ZIP in SHA256 iz prilog GitHub izdaje, preverite vsoto in naložite z upraviteljem modulov. Ne uporabljajte samodejnega Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Nastavitve",
+      "text": "Izberite trg in javni ključ Conversion Tracking(New): podprtih 36 alfanumeričnih znakov. API Gateway Basic/Base64 in Verified by Customers uporabljajo druge podatke. Uskladite ITEM_ID, imena in davek z neodvisnim XML virom."
+    },
+    {
+      "id": "consent",
+      "title": "Integracija soglasja",
+      "text": "Izberite enak vir kot drugi moduli. Izvorni JOObox ali izrecni Cookiebot/lastni adapter upošteva dejanske analitične izbire. Neznano/zavrnjeno blokira SDK; Google Advanced sam ne dovoli Heureke."
+    },
+    {
+      "id": "usage",
+      "title": "Uporaba",
+      "text": "Dovolite analitiko, odprite izdelek z ?hgtid=test in preverite regionalni SDK/zahtevo. HTTP 201 potrjuje to zahtevo; pri HTTP 401 preverite konverzijski ključ/trg, ne Gateway podatkov. Preverite portal, zneske in dvojnike; poznejša vračila/plačila se ne sinhronizirajo."
+    },
+    {
+      "id": "verification",
+      "title": "Testiranje in preverjanje",
+      "text": "Preverite neznano, zavrnjeno, dano, obnovljeno in umaknjeno soglasje; omrežje, shrambo, zneske in ločevanje trgovin. Diagnostika ne dokazuje prejema pri ponudniku."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Odpravljanje težav",
+      "text": "Preverite trgovino, vir soglasja, nastavitve, kljuke, CSP, blokatorje in predpomnilnik. Ne vsiljujte soglasja ali delite ključev/podatkov strank."
+    },
+    {
+      "id": "limitations",
+      "title": "Združljivost in omejitve",
+      "text": "Brez splošnega pravnega ali platformnega certifikata. Preizkusite temo, blagajno, optimizacijo, brskalnike in več trgovin. Poslanih podatkov ni mogoče priklicati; čiščenje SDK je odvisno od ponudnika."
+    },
+    {
+      "id": "faq",
+      "title": "Pogosta vprašanja",
+      "text": "Ni meritev? Najprej preverite dejansko analitično soglasje. Modul ne nastavlja računov Google/Heureka in ne blokira tujih skript samodejno."
+    },
+    {
+      "id": "updates",
+      "title": "Posodobitve",
+      "text": "Varnostno kopirajte, testirajte odobren ZIP in ponovite prevzem. Preverjanje različic ne namešča posodobitev samodejno."
+    },
+    {
+      "id": "license",
+      "title": "Licenca",
+      "text": "Lastna licenca na osnovi MIT, ne standardni MIT. V nogi vsake trgovine ohranite vidno povezavo joobox.eu; moduli delijo eno povezavo."
+    },
+    {
+      "id": "support",
+      "title": "Avtor in podpora",
+      "text": "Brezplačni GitHub modul nima individualne tehnične podpore. Namestitev, nastavitve, produkcijski preizkusi, posodobitve in odpravljanje težav so plačljive storitve Joobox PrestaShop Cloud ali dogovorjene z JOO INTERNET MEDIA LTD."
+    }
+  ]
+}
