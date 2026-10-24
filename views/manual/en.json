@@ -1,0 +1,84 @@
+{
+  "language": "en",
+  "title": "Manual",
+  "settings": "Settings",
+  "scope": "User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": "Heureka.sk and Heureka.cz OCM v2 product and order conversion measurement; no XML feed generation."
+    },
+    {
+      "id": "features",
+      "title": "Main features",
+      "text": "Shop-isolated settings, product/combination/reference IDs, stored order currency/prices, selectable tax reporting and optional validated-order filter."
+    },
+    {
+      "id": "requirements",
+      "title": "Requirements",
+      "text": "Administrator access, a working shop, JavaScript and the theme hooks are required. Configure each multishop store separately."
+    },
+    {
+      "id": "platforms",
+      "title": "Supported versions",
+      "text": "Target: PrestaShop 8.x and 9.x. Runtime syntax is PHP 7.4-compatible; use the PHP version supported by your exact PrestaShop release. Test the actual installation."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "text": "Select the market and its Conversion Tracking (New) public key: supported format 36 alphanumeric characters. API Gateway Basic/Base64 credentials and Verified by Customers keys are different. Match ITEM_ID, names and tax mode to your independent XML feed."
+    },
+    {
+      "id": "consent",
+      "title": "Consent integration",
+      "text": "Select the same consent source as cooperating modules. Native JOObox or explicit Cookiebot/custom mapping grants analytics only from actual choices. Unknown/denied blocks the SDK; Google Advanced alone never permits Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Usage",
+      "text": "Grant analytics, visit a product with ?hgtid=test and inspect the regional SDK and conversion request. HTTP 201 indicates acceptance of that request; HTTP 401 requires checking the conversion key/market, not Gateway credentials. Check dashboard, totals and duplicates; later refunds/payment changes are not synchronized."
+    },
+    {
+      "id": "verification",
+      "title": "Testing and verification",
+      "text": "Test unknown, denied, granted, restored and withdrawn consent; inspect actual network requests and browser storage. Check product/order amounts and two-shop isolation. Diagnostics do not prove vendor acceptance."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "text": "Check the selected shop, consent source, saved settings, theme hooks, CSP, ad blockers and caches. Never force consent or share keys/customer data in diagnostic output."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibility and limitations",
+      "text": "No blanket legal or platform certification. Test themes, checkout, cache optimizers, browsers and multishop. Already transmitted data cannot be recalled; external SDK cleanup needs vendor-specific handling."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "text": "No tracking? Check actual analytics consent first. Installing a module does not configure Google/Heureka accounts or automatically block unrelated scripts."
+    },
+    {
+      "id": "updates",
+      "title": "Updates",
+      "text": "Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically."
+    },
+    {
+      "id": "license",
+      "title": "License",
+      "text": "Custom MIT-derived license, not standard MIT. Retain the visible clickable joobox.eu footer credit in every shop; installed Joobox modules share one credit."
+    },
+    {
+      "id": "support",
+      "title": "Author and support",
+      "text": "This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

@@ -11,8 +11,9 @@ NAME = 'jooim_heureka_conversion'
 source = (ROOT / (NAME + '.php')).read_text()
 version = re.search(r"\$this->version = '(\d+\.\d+\.\d+)';", source).group(1)
 files = [ROOT / name for name in [NAME + '.php', 'config.xml', 'index.php', 'logo.png', 'README.md', 'LICENSE']]
-for directory, extensions in [('classes', {'.php'}), ('translations', {'.json', '.xlf', '.php'}), ('views', {'.php', '.tpl', '.js', '.css'})]:
+for directory, extensions in [('classes', {'.php'}), ('translations', {'.json', '.xlf', '.php'}), ('views', {'.php', '.tpl', '.js', '.css', '.json'})]:
     files.extend(path for path in (ROOT / directory).rglob('*') if path.is_file() and path.suffix in extensions)
+files.extend(ROOT.glob('README.*.md'))
 assert len(files) == len(set(files)), 'Duplicate package member'
 output = ROOT / 'dist' / ('audit-candidate' if '--candidate' in sys.argv else '')
 output.mkdir(parents=True, exist_ok=True)

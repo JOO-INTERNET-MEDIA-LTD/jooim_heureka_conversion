@@ -1,0 +1,84 @@
+{
+  "language": "es",
+  "title": "Manual",
+  "settings": "Ajustes",
+  "scope": "Guía de usuario compartida por variantes regionales; sin revisión de hablante nativo. La referencia técnica inglesa contiene detalles adicionales para desarrolladores.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Descripción",
+      "text": "Medición Heureka.sk/Heureka.cz OCM v2 de productos y conversiones de pedidos; no genera XML."
+    },
+    {
+      "id": "features",
+      "title": "Funciones principales",
+      "text": "Tiendas aisladas, ID producto/combinación/referencia, precios/divisa históricos, modo fiscal y filtro de pedidos válidos."
+    },
+    {
+      "id": "requirements",
+      "title": "Requisitos",
+      "text": "Requiere administrador, tienda funcional, JavaScript y hooks del tema. Configure cada tienda por separado."
+    },
+    {
+      "id": "platforms",
+      "title": "Versiones compatibles",
+      "text": "Objetivo: PrestaShop 8.x/9.x. Sintaxis compatible con PHP 7.4; utilice el PHP exigido por su versión de PrestaShop y pruebe la instalación."
+    },
+    {
+      "id": "installation",
+      "title": "Instalación",
+      "text": "Haga copia y pruebe en preproducción. Descargue ZIP de instalación y SHA256 de los adjuntos de GitHub, compruebe la suma e importe con el gestor de módulos. No instale el Source code ZIP automático."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuración",
+      "text": "Seleccione mercado y clave pública Conversion Tracking(New): formato admitido 36 caracteres alfanuméricos. API Gateway Basic/Base64 y Verified by Customers son credenciales distintas. Alinee ITEM_ID, nombres e impuestos con su XML independiente."
+    },
+    {
+      "id": "consent",
+      "title": "Integración del consentimiento",
+      "text": "Seleccione la misma fuente que otros módulos. JOObox nativo o Cookiebot/adaptador propio explícito utiliza decisiones analíticas reales. Desconocido/rechazado bloquea SDK; Google Advanced solo no autoriza Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Uso",
+      "text": "Conceda analítica, abra producto con ?hgtid=test e inspeccione SDK regional/solicitud. HTTP 201 confirma esa solicitud; HTTP 401 requiere revisar clave de conversión/mercado, no Gateway. Revise panel, importes y duplicados; devoluciones/pagos posteriores no sincronizados."
+    },
+    {
+      "id": "verification",
+      "title": "Pruebas y verificación",
+      "text": "Pruebe consentimiento desconocido, rechazado, concedido, restaurado y retirado; red, almacenamiento, importes y separación de tiendas. El diagnóstico no demuestra recepción del proveedor."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Solución de problemas",
+      "text": "Revise tienda, fuente de consentimiento, ajustes, hooks, CSP, bloqueadores y caché. No fuerce consentimiento ni divulgue claves/datos de clientes."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibilidad y límites",
+      "text": "Sin certificación jurídica o universal de plataforma. Pruebe tema, pago, optimizadores, navegadores y multitienda. Los datos enviados no se pueden recuperar; la limpieza del SDK depende del proveedor."
+    },
+    {
+      "id": "faq",
+      "title": "Preguntas frecuentes",
+      "text": "¿Sin medición? Compruebe primero el consentimiento analítico real. El módulo no configura cuentas Google/Heureka ni bloquea automáticamente scripts ajenos."
+    },
+    {
+      "id": "updates",
+      "title": "Actualizaciones",
+      "text": "Haga copia, pruebe el ZIP aprobado y repita la aceptación. La comprobación de versiones no instala actualizaciones automáticamente."
+    },
+    {
+      "id": "license",
+      "title": "Licencia",
+      "text": "Licencia propia derivada de MIT, no MIT estándar. Mantenga el enlace joobox.eu visible y pulsable en el pie de cada tienda; los módulos comparten un enlace."
+    },
+    {
+      "id": "support",
+      "title": "Autor y asistencia",
+      "text": "Este módulo GitHub gratuito no incluye asistencia técnica individual. Instalación, configuración, pruebas productivas, actualizaciones y resolución de problemas son servicios de pago Joobox PrestaShop Cloud o acordados con JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

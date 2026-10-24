@@ -1,0 +1,84 @@
+{
+  "language": "sk",
+  "title": "Manuál",
+  "settings": "Nastavenia",
+  "scope": "Používateľská príručka. Regionálne varianty používajú spoločný jazykový návod; kontrola rodeným hovoriacim nebola vykonaná. Anglická technická referencia obsahuje ďalšie vývojárske podrobnosti.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Prehľad",
+      "text": "Meranie produktov a objednávkových konverzií Heureka.sk/Heureka.cz OCM v2; negeneruje XML feed."
+    },
+    {
+      "id": "features",
+      "title": "Hlavné funkcie",
+      "text": "Oddelené obchody, ID produktu/kombinácie/referencie, uložená mena/ceny objednávky, voliteľný daňový režim a filter platných objednávok."
+    },
+    {
+      "id": "requirements",
+      "title": "Požiadavky",
+      "text": "Vyžaduje sa administrátorský prístup, funkčný obchod, JavaScript a hooky témy. Každý obchod v multishop nastavte osobitne."
+    },
+    {
+      "id": "platforms",
+      "title": "Podporované verzie",
+      "text": "Cieľ: PrestaShop 8.x a9.x. Syntax modulu je kompatibilná s PHP 7.4; použite PHP podporované konkrétnou verziou PrestaShop. Otestujte reálnu inštaláciu."
+    },
+    {
+      "id": "installation",
+      "title": "Inštalácia",
+      "text": "Vytvorte zálohu a použite testovací obchod. Z príloh GitHub vydania stiahnite inštalačný ZIP a SHA256, overte kontrolný súčet a nahrajte cez správcu modulov. Nepoužívajte automatický Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurácia",
+      "text": "Vyberte trh a verejný kľúč Meranie konverzií(nové): podporovaných 36 alfanumerických znakov. API Gateway Basic/Base64 a Overené zákazníkmi používajú iné údaje. Zlaďte ITEM_ID, názvy a daňový režim s nezávislým XML feedom."
+    },
+    {
+      "id": "consent",
+      "title": "Integrácia súhlasu",
+      "text": "Vyberte rovnaký zdroj súhlasu ako v spolupracujúcich moduloch. Natívny JOObox alebo výslovný Cookiebot/vlastný adaptér vychádza zo skutočných analytických volieb. Neznámy/odmietnutý súhlas blokuje SDK; samotný Google Advanced Heureku nepovolí."
+    },
+    {
+      "id": "usage",
+      "title": "Používanie",
+      "text": "Udeľte analytický súhlas, otvorte produkt s ?hgtid=test a skontrolujte regionálne SDK a konverznú požiadavku. HTTP 201 znamená prijatie tejto požiadavky; pri HTTP 401 overte konverzný kľúč/trh, nie Gateway údaje. Overte administráciu, sumy a duplicity; neskoršie refundácie/platby sa nesynchronizujú."
+    },
+    {
+      "id": "verification",
+      "title": "Testovanie a overenie",
+      "text": "Otestujte neznámy, odmietnutý, udelený, obnovený a odvolaný súhlas; skontrolujte sieťové požiadavky a úložisko. Overte sumy produktov/objednávok a oddelenie dvoch obchodov. Diagnostika nepotvrdzuje prijatie poskytovateľom."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Riešenie problémov",
+      "text": "Skontrolujte obchod, zdroj súhlasu, uložené nastavenia, hooky, CSP, blokovanie reklám a cache. Nevynucujte súhlas a nezdieľajte kľúče ani zákaznícke údaje v diagnostike."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilita a obmedzenia",
+      "text": "Nejde o všeobecnú právnu ani platformovú certifikáciu. Otestujte tému, pokladňu, optimalizácie, prehliadače a multishop. Odoslané údaje nemožno vziať späť; čistenie SDK závisí od poskytovateľa."
+    },
+    {
+      "id": "faq",
+      "title": "Časté otázky",
+      "text": "Meranie nefunguje? Najprv overte skutočný analytický súhlas. Modul nenastavuje účty Google/Heureka ani automaticky neblokuje nesúvisiace skripty."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualizácie",
+      "text": "Zálohujte, overený ZIP otestujte a zopakujte akceptačné skúšky. Panel aktualizácií kontroluje údaje o vydaní; aktualizácie neinštaluje automaticky."
+    },
+    {
+      "id": "license",
+      "title": "Licencia",
+      "text": "Vlastná licencia odvodená od MIT, nie štandardná MIT. V každom obchode ponechajte viditeľný klikateľný odkaz joobox.eu vo footeri; moduly Joobox zdieľajú jeden odkaz."
+    },
+    {
+      "id": "support",
+      "title": "Autor a podpora",
+      "text": "Bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, produkčné testovanie, aktualizácie a riešenie problémov sú platené služby Joobox PrestaShop Cloud alebo služby výslovne dohodnuté s JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

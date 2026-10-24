@@ -1,0 +1,84 @@
+{
+  "language": "lt",
+  "title": "Vadovas",
+  "settings": "Nustatymai",
+  "scope": "Regioniniams variantams bendras naudotojo vadovas; gimtakalbio patikra neatlikta. Papildoma kūrėjų informacija pateikta angliškoje techninėje nuorodoje.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Apžvalga",
+      "text": "Heureka.sk/Heureka.cz OCM v2 produktams ir užsakymų konversijoms; nekuria XML."
+    },
+    {
+      "id": "features",
+      "title": "Pagrindinės funkcijos",
+      "text": "Izoliuotos parduotuvės, produkto/varianto/nuorodos ID, istorinės kainos/valiuta, mokesčių pasirinkimas ir galiojančių užsakymų filtras."
+    },
+    {
+      "id": "requirements",
+      "title": "Reikalavimai",
+      "text": "Reikia administratoriaus, veikiančios parduotuvės, JavaScript ir temos kablių. Kiekvieną parduotuvę konfigūruokite atskirai."
+    },
+    {
+      "id": "platforms",
+      "title": "Palaikomos versijos",
+      "text": "Tikslas: PrestaShop 8.x/9.x. Su PHP 7.4 suderinama sintaksė; naudokite konkrečiam PrestaShop reikalingą PHP ir patikrinkite diegimą."
+    },
+    {
+      "id": "installation",
+      "title": "Diegimas",
+      "text": "Sukurkite kopiją ir testuokite bandomojoje aplinkoje. Atsisiųskite diegimo ZIP ir SHA256 iš GitHub laidos priedų, patikrinkite sumą ir įkelkite per modulių valdymą. Nenaudokite automatinio Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigūracija",
+      "text": "Pasirinkite rinką ir viešą Conversion Tracking(New) raktą: palaikomi 36 raidiniai-skaitiniai ženklai. API Gateway Basic/Base64 ir Verified by Customers yra kiti duomenys. Suderinkite ITEM_ID, pavadinimus ir mokesčius su nepriklausomu XML srautu."
+    },
+    {
+      "id": "consent",
+      "title": "Sutikimo integracija",
+      "text": "Pasirinkite tą patį šaltinį kaip kituose moduliuose. Savasis JOObox arba aiškus Cookiebot/nuosavas adapteris naudoja tikrus analitikos pasirinkimus. Nežinomas/atmestas blokuoja SDK; vien Google Advanced neleidžia Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Naudojimas",
+      "text": "Leiskite analitiką, atverkite produktą su ?hgtid=test ir tikrinkite regioninį SDK/užklausą. HTTP 201 patvirtina tą užklausą; HTTP 401 atveju tikrinkite konversijos raktą/rinką, ne Gateway duomenis. Tikrinkite skydelį, sumas ir dublikatus; vėlesni grąžinimai/mokėjimai nesinchronizuojami."
+    },
+    {
+      "id": "verification",
+      "title": "Testavimas ir patikra",
+      "text": "Tikrinkite nežinomą, atmestą, suteiktą, atkurtą ir atšauktą sutikimą; tinklą, saugyklą, sumas ir parduotuvių izoliavimą. Diagnostika neįrodo tiekėjo priėmimo."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Trikčių šalinimas",
+      "text": "Patikrinkite parduotuvę, sutikimo šaltinį, nustatymus, kablius, CSP, reklamų blokavimą ir podėlį. Neverskite sutikti ir neskelbkite raktų/klientų duomenų."
+    },
+    {
+      "id": "limitations",
+      "title": "Suderinamumas ir apribojimai",
+      "text": "Nėra visuotinio teisinio ar platformos sertifikavimo. Testuokite temą, atsiskaitymą, optimizavimą, naršykles ir kelias parduotuves. Išsiųstų duomenų neatsiimsite; SDK valymas priklauso nuo tiekėjo."
+    },
+    {
+      "id": "faq",
+      "title": "Dažni klausimai",
+      "text": "Nėra matavimų? Pirmiausia patikrinkite tikrąjį analitikos sutikimą. Modulis nekonfigūruoja Google/Heureka paskyrų ir automatiškai neblokuoja svetimų scenarijų."
+    },
+    {
+      "id": "updates",
+      "title": "Atnaujinimai",
+      "text": "Kopijuokite, testuokite patvirtintą ZIP ir pakartokite priėmimą. Versijų tikrinimas automatiškai nediegia atnaujinimų."
+    },
+    {
+      "id": "license",
+      "title": "Licencija",
+      "text": "Individuali MIT pagrindu sukurta licencija, ne standartinė MIT. Kiekvienos parduotuvės apačioje išlaikykite matomą paspaudžiamą joobox.eu nuorodą; moduliai dalijasi viena nuoroda."
+    },
+    {
+      "id": "support",
+      "title": "Autorius ir pagalba",
+      "text": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

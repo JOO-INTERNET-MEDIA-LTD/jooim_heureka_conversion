@@ -1,11 +1,119 @@
 # Heureka Conversion Tracking
 
+[English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Suomi](README.fi.md) · [Українська](README.uk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Slovenščina](README.sl.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
+
+`en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
+
+`jooim_heureka_conversion` · `1.01.02`
+
+User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.
+
+<!-- user-guide:overview -->
+## Overview
+
+Heureka.sk and Heureka.cz OCM v2 product and order conversion measurement; no XML feed generation.
+
+<!-- user-guide:features -->
+## Main features
+
+Shop-isolated settings, product/combination/reference IDs, stored order currency/prices, selectable tax reporting and optional validated-order filter.
+
+<!-- user-guide:requirements -->
+## Requirements
+
+Administrator access, a working shop, JavaScript and the theme hooks are required. Configure each multishop store separately.
+
+<!-- user-guide:platforms -->
+## Supported versions
+
+Target: PrestaShop 8.x and 9.x. Runtime syntax is PHP 7.4-compatible; use the PHP version supported by your exact PrestaShop release. Test the actual installation.
+
+<!-- user-guide:installation -->
+## Installation
+
+Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP.
+
+<!-- user-guide:configuration -->
+## Configuration
+
+Select the market and its Conversion Tracking (New) public key: supported format 36 alphanumeric characters. API Gateway Basic/Base64 credentials and Verified by Customers keys are different. Match ITEM_ID, names and tax mode to your independent XML feed.
+
+<!-- user-guide:consent -->
+## Consent integration
+
+Select the same consent source as cooperating modules. Native JOObox or explicit Cookiebot/custom mapping grants analytics only from actual choices. Unknown/denied blocks the SDK; Google Advanced alone never permits Heureka.
+
+<!-- user-guide:usage -->
+## Usage
+
+Grant analytics, visit a product with ?hgtid=test and inspect the regional SDK and conversion request. HTTP 201 indicates acceptance of that request; HTTP 401 requires checking the conversion key/market, not Gateway credentials. Check dashboard, totals and duplicates; later refunds/payment changes are not synchronized.
+
+<!-- user-guide:verification -->
+## Testing and verification
+
+Test unknown, denied, granted, restored and withdrawn consent; inspect actual network requests and browser storage. Check product/order amounts and two-shop isolation. Diagnostics do not prove vendor acceptance.
+
+<!-- user-guide:troubleshooting -->
+## Troubleshooting
+
+Check the selected shop, consent source, saved settings, theme hooks, CSP, ad blockers and caches. Never force consent or share keys/customer data in diagnostic output.
+
+<!-- user-guide:limitations -->
+## Compatibility and limitations
+
+No blanket legal or platform certification. Test themes, checkout, cache optimizers, browsers and multishop. Already transmitted data cannot be recalled; external SDK cleanup needs vendor-specific handling.
+
+<!-- user-guide:faq -->
+## Frequently asked questions
+
+No tracking? Check actual analytics consent first. Installing a module does not configure Google/Heureka accounts or automatically block unrelated scripts.
+
+<!-- user-guide:updates -->
+## Updates
+
+Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically.
+
+<!-- user-guide:license -->
+## License
+
+Custom MIT-derived license, not standard MIT. Retain the visible clickable joobox.eu footer credit in every shop; installed Joobox modules share one credit.
+
+[Joobox Module License 1.0](LICENSE) · [joobox.eu](https://joobox.eu/)
+
+<!-- user-guide:support -->
+## Author and support
+
+This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD.
+
+[JOO INTERNET MEDIA LTD](https://joobox.eu/) · [Joobox](https://support.joobox.eu) · [GitHub](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_heureka_conversion)
+
+<!-- user-guide:example -->
+```text
+PrestaShop 8.x / 9.x
+jooim_heureka_conversion 1.01.02
+```
+
+```text
+?hgtid=test
+heureka('authenticate', CONVERSION_KEY)
+HTTP 201 / HTTP 401
+ITEM_ID
+```
+
+[English](README.md#technical-reference)
+
+<a id="technical-reference"></a>
+
+<!-- preserved-technical-reference -->
+
+# Heureka Conversion Tracking
+
 Measure product visits and order conversions on Heureka.sk and Heureka.cz, with separate configuration for each shop.
 
 | | |
 | --- | --- |
 | Module | `jooim_heureka_conversion` |
-| Version | `1.01.01` |
+| Version | `1.01.02` |
 | Target platforms | PrestaShop 8.x and 9.x |
 | PHP | 7.4 or newer, subject to your PrestaShop version's requirements |
 | Author | JOO INTERNET MEDIA LTD |
@@ -177,8 +285,8 @@ python3 tools/build.py --candidate
 Output:
 
 ```text
-dist/audit-candidate/jooim_heureka_conversion-1.01.01.zip
-dist/audit-candidate/jooim_heureka_conversion-1.01.01.zip.sha256
+dist/audit-candidate/jooim_heureka_conversion-1.01.02.zip
+dist/audit-candidate/jooim_heureka_conversion-1.01.02.zip.sha256
 ```
 
 The module icon is bundled as `logo.png`, following the Joobox navy and cyan ribbon design with a conversion-tracking symbol.
@@ -221,3 +329,22 @@ Catalog presence and structural validation do not certify translation quality. S
 Administration contains the settings and diagnostics directly, without an additional styling tab. Diagnostics display the translated configured consent provider name. The internal value `joobox` corresponds to GDPR Cookie Consent & Google Consent Mode v2. These configuration checks do not observe a visitor’s live consent or prove acceptance by Heureka; verify those in the storefront and vendor account.
 
 The reported acceptance did not conclusively establish absence of duplicate harvest requests, exact ITEM_ID matching with an independent XML feed, Heureka.cz behavior or all external CMPs/languages/platform versions. Per-page deduplication and payload math have isolated automated coverage; these tests do not prove cross-page/provider deduplication or feed matching.
+
+## Multilingual user documentation and Back Office Manual
+
+The language selector links to 28 equivalent user guides in root-level `README.<language>.md` files. English remains `README.md`. Regional French/Dutch/German Belgian variants and English/French Canadian variants use their canonical language guides. Norwegian `no`/`nn` use the Bokmål guide; a separate Nynorsk translation is not supplied. Icelandic and Luxembourgish guides are included. The original extended English technical reference is retained here for developer and detailed integration information.
+
+Open the module configuration and choose **Manual** below the module icon/title. The tab caption and its 15 user-guide sections follow the Back Office language, with regional-language and English fallback. It is read-only, works without external requests and shares its source paragraphs with the localized README. Existing configuration permissions, save forms and frontend consent/measurement behavior remain unchanged. The Heureka settings panel now has Settings and Manual tabs; GA4 keeps Measurement, Orders and Advanced plus Manual; the banner appends Manual to its existing tabs.
+
+Documentation maintenance:
+
+```sh
+python3 tools/readme/make.py
+python3 tools/readme/make.py --check
+python3 tools/readme/check.py
+php tools/readme/test.php
+```
+
+Edit `tools/readme/locales.json`, update every affected language, regenerate README/Manual files and update the internal project records with every functional change. Commit the public user guides, source messages, renderer and runtime Manual JSON together. `check.py` checks required sections/locales, navigation and local links, technical tokens, API spellings, versions, encoding and exact generated content. Identical untranslated English paragraphs are errors; this cannot certify semantic translation quality. Native-speaker review is not claimed. Internal reports remain in ignored `docs/`; they are not runtime documentation.
+
+Installation archives include localized user README files so their language links work after extraction, as well as the local Manual content. They exclude the documentation generator, tests, internal reports and AGENTS.md. Local candidates are not published releases.

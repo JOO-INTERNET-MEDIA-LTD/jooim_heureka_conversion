@@ -1,0 +1,84 @@
+{
+  "language": "ga",
+  "title": "Lámhleabhar",
+  "settings": "Socruithe",
+  "scope": "Treoir úsáideora roinnte ag leaganacha réigiúnacha; gan athbhreithniú ó chainteoir dúchais. Tá sonraí breise d’fhorbróirí sa tagairt theicniúil Bhéarla.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Forbhreathnú",
+      "text": "Heureka.sk/Heureka.cz OCM v2 do tháirgí agus tiontuithe orduithe; ní ghineann sé XML."
+    },
+    {
+      "id": "features",
+      "title": "Príomhghnéithe",
+      "text": "Siopaí scoite, ID táirge/leagain/tagartha, praghsanna/airgeadra stairiúla, rogha cánach agus scagaire orduithe bailí."
+    },
+    {
+      "id": "requirements",
+      "title": "Riachtanais",
+      "text": "Teastaíonn riarthóir, siopa oibre, JavaScript agus crúcaí téama. Cumraigh gach siopa ar leithligh."
+    },
+    {
+      "id": "platforms",
+      "title": "Leaganacha tacaithe",
+      "text": "Sprioc: PrestaShop 8.x/9.x. Comhréir atá comhoiriúnach le PHP 7.4; úsáid an PHP a éilíonn do PrestaShop agus tástáil an tsuiteáil."
+    },
+    {
+      "id": "installation",
+      "title": "Suiteáil",
+      "text": "Déan cúltaca agus tástáil i dtimpeallacht tástála. Íoslódáil ZIP suiteála agus SHA256 ó cheangaltáin eisiúna GitHub, fíoraigh an hais agus uaslódáil sa bhainisteoir modúl. Ná suiteáil an Source code ZIP uathoibríoch."
+    },
+    {
+      "id": "configuration",
+      "title": "Cumraíocht",
+      "text": "Roghnaigh margadh agus eochair phoiblí Conversion Tracking(New): tacaítear le 36 carachtar alfa-uimhriúil. Is dintiúir eile iad API Gateway Basic/Base64 agus Verified by Customers. Meaitseáil ITEM_ID, ainmneacha agus cáin leis an bhfotha XML neamhspleách."
+    },
+    {
+      "id": "consent",
+      "title": "Comhtháthú toilithe",
+      "text": "Roghnaigh an fhoinse chéanna leis na modúil eile. Úsáideann JOObox dúchasach nó Cookiebot/oiriúnóir follasach roghanna anailíse fíora. Bacann anaithnid/diúltaithe SDK; ní cheadaíonn Google Advanced amháin Heureka."
+    },
+    {
+      "id": "usage",
+      "title": "Úsáid",
+      "text": "Ceadaigh anailís, oscail táirge le ?hgtid=test agus seiceáil SDK réigiúnach/iarratas. Deimhníonn HTTP 201 an t-iarratas sin; le HTTP 401 seiceáil eochair tiontaithe/margadh, ní Gateway. Seiceáil painéal, suimeanna agus dúblaigh; ní shioncronaítear aisíocaíochtaí/íocaíochtaí níos déanaí."
+    },
+    {
+      "id": "verification",
+      "title": "Tástáil agus fíorú",
+      "text": "Tástáil toiliú anaithnid, diúltaithe, tugtha, athchóirithe agus tarraingthe siar; líonra, stóráil, suimeanna agus deighilt siopaí. Ní chruthaíonn diagnóisic glacadh an tsoláthraí."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fabhtcheartú",
+      "text": "Seiceáil siopa, foinse toilithe, socruithe, crúcaí, CSP, bacóirí fógraí agus taisce. Ná cuir toiliú i bhfeidhm ná roinn eochracha/sonraí custaiméirí."
+    },
+    {
+      "id": "limitations",
+      "title": "Comhoiriúnacht agus teorainneacha",
+      "text": "Gan deimhniú ginearálta dlíthiúil nó ardáin. Tástáil téama, seiceáil amach, barrfheabhsú, brabhsálaithe agus ilsiopa. Ní féidir sonraí seolta a aisghairm; braitheann glanadh SDK ar an soláthraí."
+    },
+    {
+      "id": "faq",
+      "title": "Ceisteanna coitianta",
+      "text": "Gan tomhas? Seiceáil an fíorthoiliú anailíse ar dtús. Ní chumraíonn an modúl cuntais Google/Heureka ná ní bhacann sé scripteanna eile go huathoibríoch."
+    },
+    {
+      "id": "updates",
+      "title": "Nuashonruithe",
+      "text": "Déan cúltaca, tástáil ZIP ceadaithe agus déan tástálacha glactha arís. Ní shuiteálann seiceáil leaganacha nuashonruithe go huathoibríoch."
+    },
+    {
+      "id": "license",
+      "title": "Ceadúnas",
+      "text": "Ceadúnas saincheaptha bunaithe ar MIT, ní MIT caighdeánach. Coinnigh nasc joobox.eu infheicthe inchliceáilte i mbuntásc gach siopa; roinneann modúil nasc amháin."
+    },
+    {
+      "id": "support",
+      "title": "Údar agus tacaíocht",
+      "text": "Níl tacaíocht theicniúil aonair sa mhodúl GitHub saor in aisce seo. Is seirbhísí íoctha Joobox PrestaShop Cloud iad suiteáil, cumraíocht, tástáil táirgthe, nuashonruithe agus fabhtcheartú, nó aontaítear iad le JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

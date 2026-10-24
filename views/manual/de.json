@@ -1,0 +1,84 @@
+{
+  "language": "de",
+  "title": "Handbuch",
+  "settings": "Einstellungen",
+  "scope": "Benutzerhandbuch. Regionale Varianten verwenden dieselbe Sprachfassung; keine muttersprachliche Prüfung. Weitere Entwicklerdetails stehen in der englischen technischen Referenz.",
+  "examples": "?hgtid=test\nheureka('authenticate', CONVERSION_KEY)\nHTTP 201 / HTTP 401\nITEM_ID",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Überblick",
+      "text": "Heureka.sk/Heureka.cz OCM v2 für Produktbesuche und Bestellkonversionen; kein XML-Feedgenerator."
+    },
+    {
+      "id": "features",
+      "title": "Hauptfunktionen",
+      "text": "Getrennte Shops, Produkt-/Varianten-/Referenzkennungen, historische Preise/Währung, Steuerwahl und Filter gültiger Bestellungen."
+    },
+    {
+      "id": "requirements",
+      "title": "Voraussetzungen",
+      "text": "Administratorzugriff, funktionsfähiger Shop, JavaScript und Theme-Hooks erforderlich. Jeden Multishop getrennt konfigurieren."
+    },
+    {
+      "id": "platforms",
+      "title": "Unterstützte Versionen",
+      "text": "Ziel: PrestaShop 8.x/9.x. PHP 7.4-kompatible Syntax; die PHP-Vorgaben der jeweiligen PrestaShop-Version gelten. Installation testen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sichern und im Testshop prüfen. Installations-ZIP und SHA256 aus den GitHub-Release-Anlagen laden, Prüfsumme kontrollieren und im Modulmanager hochladen. Nicht das automatische Source code ZIP installieren."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "Markt und öffentlichen Schlüssel aus Conversion Tracking(New) wählen: unterstützt 36 alphanumerische Zeichen. API-Gateway-Basic/Base64 und Verified-by-Customers-Schlüssel sind andere Zugangsdaten. ITEM_ID, Namen und Steuerwahl mit dem unabhängigen XML-Feed abgleichen."
+    },
+    {
+      "id": "consent",
+      "title": "Einwilligungsintegration",
+      "text": "Gleiche Einwilligungsquelle wie andere Module wählen. Natives JOObox oder explizites Cookiebot/eigener Adapter übernimmt tatsächliche Analyseentscheidungen. Unbekannt/verweigert blockiert das SDK; Google Advanced allein erlaubt Heureka nicht."
+    },
+    {
+      "id": "usage",
+      "title": "Verwendung",
+      "text": "Analyse erlauben, Produkt mit ?hgtid=test öffnen und regionales SDK/Anfrage prüfen. HTTP 201 bestätigt diese Anfrage; bei HTTP 401 Konversionsschlüssel/Markt statt Gateway-Zugangsdaten prüfen. Portal, Beträge und Duplikate kontrollieren; spätere Erstattungen/Zahlungen werden nicht synchronisiert."
+    },
+    {
+      "id": "verification",
+      "title": "Tests und Prüfung",
+      "text": "Unbekannte, verweigerte, erteilte, wiederhergestellte und widerrufene Einwilligung testen; Netzwerk, Speicher, Beträge und Shop-Trennung prüfen. Diagnose bestätigt keinen Anbieterempfang."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fehlerbehebung",
+      "text": "Shop, Einwilligungsquelle, Einstellungen, Hooks, CSP, Werbeblocker und Cache prüfen. Einwilligung nicht erzwingen; keine Schlüssel oder Kundendaten veröffentlichen."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilität und Grenzen",
+      "text": "Keine allgemeine Rechts- oder Plattformzertifizierung. Theme, Checkout, Optimierung, Browser und Multishop testen. Gesendete Daten sind nicht rückholbar; SDK-Bereinigung ist anbieterspezifisch."
+    },
+    {
+      "id": "faq",
+      "title": "Häufige Fragen",
+      "text": "Keine Messung? Zuerst tatsächliche Analyse-Einwilligung prüfen. Das Modul konfiguriert keine Google/Heureka-Konten und blockiert keine fremden Skripte automatisch."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualisierungen",
+      "text": "Sichern, geprüftes ZIP zunächst testen und Abnahme wiederholen. Die Versionsprüfung installiert keine Updates automatisch."
+    },
+    {
+      "id": "license",
+      "title": "Lizenz",
+      "text": "Eigene MIT-abgeleitete Lizenz, keine Standard-MIT. Sichtbaren anklickbaren joobox.eu-Link im Footer jedes Shops behalten; Joobox-Module teilen einen Link."
+    },
+    {
+      "id": "support",
+      "title": "Autor und Support",
+      "text": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
+    }
+  ]
+}
