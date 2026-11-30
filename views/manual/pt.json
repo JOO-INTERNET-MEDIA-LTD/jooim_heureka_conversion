@@ -80,5 +80,241 @@
       "title": "Autor e apoio",
       "text": "Este módulo GitHub gratuito não inclui apoio técnico individual. Instalação, configuração, testes produtivos, atualizações e resolução de problemas são serviços pagos Joobox PrestaShop Cloud ou acordados com JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Definições",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Ativar monitorização",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ativado: o módulo pode medir visitas e encomendas suportadas, mas apenas após o consentimento necessário. Desativado: o módulo deixa de criar eventos de rastreio. Ative depois de introduzir a conta/chave correta e testar o consentimento; ativar não concede, por si só, consentimento.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Apenas encomendas validadas",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Ativado: envie uma encomenda apenas se o PrestaShop a marcar como válida quando a página de confirmação é visualizada. Desativado: encomendas pendentes também podem ser medidas na confirmação. Alterações posteriores ao pagamento/estado não são sincronizadas. Um sinalizador de validade não garante recebimento de dinheiro; escolha segundo a sua política de relatórios.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Origem do consentimento",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automático (Joobox nativo ou Cookiebot verificado)",
+                "meaning": "auto",
+                "text": "Utilize primeiro a API nativa JOObox existente ou, em alternativa, um Cookiebot detetado sem ambiguidades. Escolha para a configuração integrada habitual; não instala nenhum dos dois gestores de consentimento.",
+                "text_language": "pt"
+              },
+              {
+                "value": "joobox",
+                "label": "Consentimento de cookies RGPD e Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Exija o banner de cookies JOObox e a respetiva decisão real de consentimento. Escolha quando esse banner gere o consentimento; se a API estiver indisponível, o rastreio opcional permanece bloqueado.",
+                "text_language": "pt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Utilize o Cookiebot instalado separadamente e as respetivas decisões explícitas por categoria. O JOObox não apresenta um segundo banner nativo nem assume os comandos de consentimento Google do Cookiebot. Configure e teste o Cookiebot separadamente.",
+                "text_language": "pt"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptador CMP personalizado",
+                "meaning": "custom",
+                "text": "Utilize outra CMP apenas através de um adaptador implementado deliberadamente que publique as respetivas decisões verificadas. Destina-se a um integrador, não à deteção automática de qualquer plugin de cookies. Sem um adaptador a publicar decisões, o rastreio permanece bloqueado.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Selecione o gestor de consentimento efetivamente utilizado pela loja e a mesma origem nos módulos que cooperam. Uma origem em falta ou em conflito mantém o rastreio opcional bloqueado; não escolha outra origem apenas para forçar a medição.",
+            "text_language": "pt"
+          },
+          {
+            "name": "hc_market",
+            "label": "Mercado Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Utilize o serviço Heureka eslovaco e a respetiva chave de conversão. Verifique o feed independente deste mercado.",
+                "text_language": "pt"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Utilize o serviço Heureka checo e a respetiva chave de conversão. Uma chave eslovaca não é substituta.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Selecione o mercado Heureka para o qual recebeu a chave de conversão. O mercado selecionado determina o SDK/endpoint regional; não traduz nomes de produtos nem converte a moeda da encomenda. Teste cada mercado separadamente.",
+            "text_language": "pt"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Preços das encomendas",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Com impostos",
+                "meaning": "incl",
+                "text": "Comunique os valores guardados da encomenda com impostos incluídos. Escolha quando o Heureka espera preços com IVA.",
+                "text_language": "pt"
+              },
+              {
+                "value": "excl",
+                "label": "Sem impostos",
+                "meaning": "excl",
+                "text": "Comunique os valores guardados da encomenda sem impostos. Escolha apenas quando a configuração Heureka espera esta base.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Siga a convenção de apresentação de impostos no Heureka. Os valores provêm da encomenda guardada, incluindo isenções fiscais; o módulo não recalcula o IVA atual nem altera preços para clientes.",
+            "text_language": "pt"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identificadores dos artigos do feed",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID do produto",
+                "meaning": "product_id",
+                "text": "Utilize apenas o ID numérico do produto. Escolha apenas se o feed também o utiliza e não exige distinguir combinações.",
+                "text_language": "pt"
+              },
+              {
+                "value": "combination",
+                "label": "ID do produto e da combinação",
+                "meaning": "combination",
+                "text": "Combine os IDs de produto e combinação com o separador escolhido, por exemplo 42_7. Utilize quando o feed distingue combinações desta forma.",
+                "text_language": "pt"
+              },
+              {
+                "value": "reference",
+                "label": "Referência do produto",
+                "meaning": "product_reference",
+                "text": "Utilize a referência de produto guardada na encomenda. As referências têm de estar preenchidas, ser estáveis e inequívocas e corresponder ao feed.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha a convenção exata de identificação utilizada no feed XML Heureka independente. Caso contrário, os artigos de conversão podem não corresponder aos produtos do feed. Este módulo não gera nem modifica o feed.",
+            "text_language": "pt"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Separador da combinação",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Utilize o caráter literal _ entre o ID do produto e o ID da combinação; tem de corresponder a ITEM_ID no feed.",
+                "text_language": "pt"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Utilize o caráter literal - entre o ID do produto e o ID da combinação; tem de corresponder a ITEM_ID no feed.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Relevante apenas para identificadores produto+combinação. Escolha exatamente o caráter utilizado no feed; 42_7 e 42-7 são identificadores diferentes. Não altera o feed nem as referências de produto.",
+            "text_language": "pt"
+          },
+          {
+            "name": "hc_key",
+            "label": "Chave API para a monitorização de conversões",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Copie a chave pública do Heureka Conversion Tracking (New) para o mercado selecionado. Esta versão aceita 36 carateres alfanuméricos, sem hífenes. Não utilize credenciais API Gateway Basic/Base64 nem a chave Verified by Customers. Após guardar, o campo fica vazio; vazio preserva a chave guardada e uma nova entrada substitui-a. Nunca cole chaves reais em capturas de ecrã para suporte.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operações",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar aplica o formulário atual à loja selecionada; alterar apenas um interruptor ou seleção não guarda. No GA4, o mesmo salvamento abrange Medição, Encomendas e Avançado; os formulários separados do banner são guardados de forma independente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnóstico",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Os diagnósticos descrevem a configuração guardada e nomes reconhecidos de módulos duplicados, não o consentimento de um visitante atual nem prova de entrega. Verifique a loja real, a rede e a conta do fornecedor. A ausência de duplicado reconhecido não prova que não existe duplicado no tema, GTM ou integração de terceiros.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificar atualizações",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Consulte os metadados da versão estável mais recente no GitHub. Não transfere nem instala código. A versão instalada, a versão mais recente e a hora UTC da verificação são valores distintos; indisponível não significa atualizado. Instale apenas o ZIP de instalação da versão com o respetivo SHA256.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Procure o mesmo separador e nome de definição que aparecem no formulário de configuração. Cada entrada explica o efeito, o que introduzir e as opções disponíveis. Altere as definições de uma loja e utilize depois o botão Guardar dessa secção.",
+      "default": "Valor predefinido",
+      "expected": "O que introduzir / escolher",
+      "choices": "Opções disponíveis",
+      "on": "Ativado",
+      "off": "Desativado",
+      "empty": "Vazio",
+      "action": "Ação; sem valor guardado",
+      "dynamic": "Depende da loja / do idioma selecionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

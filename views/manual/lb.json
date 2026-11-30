@@ -80,5 +80,241 @@
       "title": "Auteur an Ënnerstëtzung",
       "text": "Dëse gratis GitHub-Modul huet keng individuell technesch Ënnerstëtzung. Installatioun, Astellungen, Produktiounstester, Aktualiséierungen a Problemléisung si bezuelte Joobox PrestaShop Cloud-Servicer oder mat JOO INTERNET MEDIA LTD ofgemaach."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Astellungen",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Miessung aktivéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Un: de Modul däerf ënnerstëtzt Visiten a Bestellunge moossen, awer nëmmen no der néideger Zoustëmmung. Aus: de Modul erstellt keng Tracking-Evenementer méi. Aktivéiert no der Agab vum richtege Konto/Schlëssel an dem Teste vun Zoustëmmung; Aschalten gëtt net selwer Zoustëmmung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Nëmme validéiert Bestellungen",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Un: schéckt eng Bestellung nëmmen, wann PrestaShop se beim Uweise vun der Bestätegungssäit als gëlteg markéiert. Aus: och ofwaarden Bestellunge kënnen an der Bestätegung gemooss ginn. Spéider Bezuelungs-/Statusännerunge ginn net synchroniséiert. E Gëlteg-Fändel garantéiert net, datt d'Suen agezu goufen; wielt no Ärer Rapportpolitik.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Quell vun der Zoustëmmung",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatesch (nativen Joobox oder iwwerpréifte Cookiebot)",
+                "meaning": "auto",
+                "text": "Benotzt als éischt déi bestoend nativ JOObox-API, soss en eendeiteg erkannte Cookiebot. Wielt dëst fir de standardméisseg integréierten Opbau; et installéiert kee vun deenen zwee Consent-Manageren.",
+                "text_language": "lb"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-Cookie-Zoustëmmung a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Verlaangt de JOObox-Cookiebanner a seng tatsächlech Zoustëmmungsdecisioun. Wielt dëst, wann dee Banner d'Zoustëmmung geréiert; ass seng API net verfügbar, bleift optional Tracking blockéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Benotzt de separat installéierte Cookiebot a seng ausdrécklech Kategoriedecisiounen. JOObox weist keen zweeten nativen Banner an iwwerhëlt net dem Cookiebot seng Google-Consent-Kommandoen. Konfiguréiert an test Cookiebot separat.",
+                "text_language": "lb"
+              },
+              {
+                "value": "custom",
+                "label": "Eegene CMP-Adapter",
+                "meaning": "custom",
+                "text": "Benotzt eng aner CMP nëmmen iwwer e bewosst implementéierten Adapter, dee seng iwwerpréiften Decisioune publizéiert. Dat ass fir en Integrateur, keng automatesch Erkennung vun all Cookie-Plugin. Ouni Adapter, deen Decisioune publizéiert, bleift Tracking blockéiert.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt de Consent-Manager, deen dëse Buttek wierklech benotzt, an déi selwecht Quell an zesummeschaffende Moduler. Eng feelend oder konfliktuell Quell hält optional Tracking blockéiert; wielt keng aner Quell nëmme fir Miessung ze forcéieren.",
+            "text_language": "lb"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka-Maart",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Benotzt de slowakeschen Heureka-Service a säi Konversiounsschlëssel. Kontrolléiert den onofhängege Feed fir dëse Maart.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Benotzt den tschecheschen Heureka-Service a säi Konversiounsschlëssel. E slowakesche Schlëssel ersetzt en net.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt de Heureka-Maart, fir deen Dir de Konversiounsschlëssel kritt hutt. De gewielte Maart bestëmmt de regionalen SDK/Endpunkt; et iwwersetzt keng Produktnimm a konvertéiert keng Bestellwährung. Test all Maart separat.",
+            "text_language": "lb"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Bestellpräisser",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Mat Steieren",
+                "meaning": "incl",
+                "text": "Rapportéiert déi gespäichert Bestellbeträg inklusiv Steier. Wielt dëst, wann Heureka Präisser mat TVA erwaart.",
+                "text_language": "lb"
+              },
+              {
+                "value": "excl",
+                "label": "Ouni Steieren",
+                "meaning": "excl",
+                "text": "Rapportéiert déi gespäichert Bestellbeträg exklusiv Steier. Wielt nëmmen, wann d'Heureka-Konfiguratioun dës Basis erwaart.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Passt un d'Steierrapportkonventioun vu Heureka un. Beträg kommen aus der gespäicherter Bestellung, inklusiv Steierbefreiung; de Modul berechent net déi aktuell TVA nei an ännert keng Clientspräisser.",
+            "text_language": "lb"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Artikelidentifikatiounen am Feed",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Produkt-ID",
+                "meaning": "product_id",
+                "text": "Benotzt nëmmen déi numeresch Produkt-ID. Wielt nëmmen, wann Äre Feed se och benotzt a keng Ënnerscheedung vu Kombinatiounen erfuerdert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "combination",
+                "label": "Produkt- a Kombinatiouns-ID",
+                "meaning": "combination",
+                "text": "Kombinéiert Produkt- a Kombinatiouns-ID mam gewielten Trennzeechen, zum Beispill 42_7. Benotzt, wann de Feed Kombinatiounen esou ënnerscheet.",
+                "text_language": "lb"
+              },
+              {
+                "value": "reference",
+                "label": "Produktreferenz",
+                "meaning": "product_reference",
+                "text": "Benotzt d'Produktreferenz aus der Bestellung. Referenze mussen ausgefëllt, stabil an eendeiteg sinn a mam Feed iwwereneestëmmen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt genee déi Identifikatiounskonventioun vum onofhängege Heureka-XML-Feed. Soss passen d'Konversiounsartikelen eventuell net op d'Feedprodukter. Dëse Modul generéiert oder ännert de Feed net.",
+            "text_language": "lb"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Trennzeeche fir Kombinatiounen",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Benotzt dat wuertwiertlecht _ tëscht Produkt-ID a Kombinatiouns-ID; et muss mam ITEM_ID an Ärem Feed iwwereneestëmmen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Benotzt dat wuertwiertlecht - tëscht Produkt-ID a Kombinatiouns-ID; et muss mam ITEM_ID an Ärem Feed iwwereneestëmmen.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Nëmme relevant fir Produkt+Kombinatiounsidentifikatoren. Wielt genee dat Zeechen, dat de Feed benotzt; 42_7 an 42-7 si verschidden Identifikatoren. Et ännert weder Feed nach Produktreferenzen.",
+            "text_language": "lb"
+          },
+          {
+            "name": "hc_key",
+            "label": "API-Schlëssel fir d’Konversiounsmiessung",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopéiert den ëffentleche Schlëssel aus Heureka Conversion Tracking (New) fir de gewielte Maart. Dës Versioun akzeptéiert 36 alphanumeresch Zeechen ouni Bindestrécher. Benotzt keng API Gateway Basic/Base64-Zougangsdaten oder de Verified by Customers-Schlëssel. Nom Späichere bleift d'Feld eidel; eidel behält de Schlëssel, eng nei Agab ersetzt en. Setzt ni echt Schlësselen a Supportscreenshots.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operatiounen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Späicheren applizéiert den aktuelle Formular op de gewielte Buttek; nëmmen e Schalter oder eng Lëscht z'änneren späichert net. Am GA4 ginn Miessung, Bestellungen an Erweidert zesumme gespäichert; déi separat Formulare vum Banner ginn onofhängeg gespäichert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnos",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostik beschreift gespäichert Konfiguratioun an erkannt Nimm vun duebele Moduler, net d'Zoustëmmung vun engem aktuelle Visiteur oder e Liwwerbeweis. Kontrolléiert de richtege Buttek/Netzwierk an de Fournisseurskonto. Keng erkannt Dublett beweist net, datt et keng am Thema/GTM/bei Drëttpersoune gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Aktualiséierunge kontrolléieren",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrolléiert d'Metadate vun der neister stabiler GitHub-Verëffentlechung. Et gëtt kee Code erofgelueden oder installéiert. Installéiert Versioun, neist Versioun an UTC-Kontrollzäit si verschidde Wäerter; net verfügbar heescht net aktuell. Installéiert nëmmen den Installatiouns-ZIP vun der Verëffentlechung mat sengem SHA256.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sicht déi selwecht Tab an Astellungsbezeechnung wéi am Konfiguratiounsformular. All Entrée erkläert d'Wierkung, wat anzeginn ass an déi verfügbar Optiounen. Ännert d'Astellunge fir ee Buttek a benotzt duerno de Späicheren-Knäppche vun där Sektioun.",
+      "default": "Standardwäert",
+      "expected": "Wat aginn / auswielen",
+      "choices": "Disponibel Optiounen",
+      "on": "Ugeschalt",
+      "off": "Ausgeschalt",
+      "empty": "Eidel",
+      "action": "Aktioun; kee gespäicherte Wäert",
+      "dynamic": "Ofhängeg vum Buttek / vun der gewielter Sprooch"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

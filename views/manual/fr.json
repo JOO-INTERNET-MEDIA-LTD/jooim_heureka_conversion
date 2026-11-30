@@ -80,5 +80,241 @@
       "title": "Auteur et assistance",
       "text": "Ce module GitHub gratuit ne comprend pas d’assistance technique individuelle. Installation, configuration, tests en production, mises à jour et dépannage relèvent des services payants Joobox PrestaShop Cloud ou convenus expressément avec JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Paramètres",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Activer le suivi",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Activé : le module peut mesurer les visites et commandes prises en charge, mais seulement après le consentement requis. Désactivé : le module cesse de créer ses événements de suivi. Activez après avoir saisi le bon compte ou la bonne clé et testé le consentement ; l’activation seule n’accorde pas de consentement.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Commandes validées uniquement",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Activé : envoyez une commande uniquement si PrestaShop la marque valide à l’affichage de sa page de confirmation. Désactivé : les commandes en attente peuvent aussi être mesurées à la confirmation. Les changements ultérieurs de paiement ou de statut ne sont pas synchronisés. Le drapeau valide ne garantit pas l’encaissement ; choisissez selon votre politique de reporting.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Source du consentement",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatique (Joobox natif ou Cookiebot vérifié)",
+                "meaning": "auto",
+                "text": "Utilisez d’abord l’API native JOObox existante, sinon un Cookiebot détecté sans ambiguïté. Choisissez cette option pour l’intégration standard ; elle n’installe aucun des deux gestionnaires de consentement.",
+                "text_language": "fr"
+              },
+              {
+                "value": "joobox",
+                "label": "Consentement cookies RGPD et Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Exigez la bannière de cookies JOObox et sa décision effective de consentement. Choisissez cette option lorsque cette bannière gère le consentement ; si son API est indisponible, le suivi facultatif reste bloqué.",
+                "text_language": "fr"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Utilisez Cookiebot installé séparément et ses décisions explicites par catégorie. JOObox n’affiche pas une seconde bannière native et ne reprend pas les commandes de consentement Google de Cookiebot. Configurez et testez Cookiebot séparément.",
+                "text_language": "fr"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptateur CMP personnalisé",
+                "meaning": "custom",
+                "text": "Utilisez une autre CMP uniquement au moyen d’un adaptateur mis en œuvre délibérément qui publie ses décisions vérifiées. Cette option s’adresse à un intégrateur ; elle ne détecte pas automatiquement les extensions de cookies. Sans adaptateur publiant des décisions, le suivi reste bloqué.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Sélectionnez le gestionnaire de consentement réellement utilisé par cette boutique et la même source dans les modules associés. Une source absente ou contradictoire maintient le suivi facultatif bloqué ; ne choisissez pas une autre source pour forcer la mesure.",
+            "text_language": "fr"
+          },
+          {
+            "name": "hc_market",
+            "label": "Marché Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Utilisez le service Heureka slovaque et sa clé de conversion. Vérifiez le flux indépendant de ce marché.",
+                "text_language": "fr"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Utilisez le service Heureka tchèque et sa clé de conversion. Une clé slovaque ne convient pas.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Sélectionnez le marché Heureka pour lequel vous avez reçu la clé de conversion. Il détermine le SDK et le point de terminaison régionaux ; il ne traduit pas les noms de produits et ne convertit pas la devise des commandes. Testez chaque marché séparément.",
+            "text_language": "fr"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Prix des commandes",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "TTC",
+                "meaning": "incl",
+                "text": "Rapportez les montants TTC enregistrés de la commande. Choisissez si Heureka attend des prix TVA comprise.",
+                "text_language": "fr"
+              },
+              {
+                "value": "excl",
+                "label": "HT",
+                "meaning": "excl",
+                "text": "Rapportez les montants HT enregistrés de la commande. Choisissez uniquement si la configuration Heureka attend cette base.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Respectez la convention fiscale de reporting dans Heureka. Les montants proviennent de la commande enregistrée, exonération comprise ; le module ne recalcule pas la TVA actuelle et ne change pas les prix clients.",
+            "text_language": "fr"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identifiants des articles du flux",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID du produit",
+                "meaning": "product_id",
+                "text": "Utilisez uniquement l’ID numérique du produit. Choisissez uniquement si votre flux l’utilise aussi et n’exige pas de distinguer les déclinaisons.",
+                "text_language": "fr"
+              },
+              {
+                "value": "combination",
+                "label": "ID du produit et de la déclinaison",
+                "meaning": "combination",
+                "text": "Combinez l’ID du produit et de la déclinaison avec le séparateur choisi, par exemple 42_7. Utilisez lorsque le flux distingue ainsi les déclinaisons.",
+                "text_language": "fr"
+              },
+              {
+                "value": "reference",
+                "label": "Référence du produit",
+                "meaning": "product_reference",
+                "text": "Utilisez la référence produit enregistrée dans la commande. Les références doivent être non vides, stables, non ambiguës et correspondre au flux.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez exactement la convention d’identification du flux XML Heureka indépendant. Sinon les articles de conversion peuvent ne pas correspondre aux produits du flux. Ce module ne génère ni ne modifie le flux.",
+            "text_language": "fr"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Séparateur de déclinaison",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Utilisez le caractère littéral _ entre l’ID produit et l’ID de déclinaison ; il doit correspondre à ITEM_ID dans votre flux.",
+                "text_language": "fr"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Utilisez le caractère littéral - entre l’ID produit et l’ID de déclinaison ; il doit correspondre à ITEM_ID dans votre flux.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Concerne uniquement les identifiants produit+déclinaison. Choisissez exactement le caractère du flux ; 42_7 et 42-7 sont des identifiants différents. Cela ne modifie ni le flux ni les références produits.",
+            "text_language": "fr"
+          },
+          {
+            "name": "hc_key",
+            "label": "Clé API pour le suivi des conversions",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Copiez la clé publique de Heureka Conversion Tracking (New) pour le marché choisi. Cette version accepte 36 caractères alphanumériques sans tirets. N’utilisez pas les identifiants API Gateway Basic/Base64 ni la clé Verified by Customers. Après enregistrement, le champ reste vide ; vide conserve la clé enregistrée, une nouvelle saisie la remplace. Ne collez jamais de vraies clés dans des captures d’assistance.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Opérations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Enregistrer",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Enregistrer applique le formulaire actuel à la boutique sélectionnée ; modifier un interrupteur ou une sélection ne suffit pas. Dans GA4, l’enregistrement couvre ensemble Mesure, Commandes et Avancé ; les formulaires distincts de la bannière sont enregistrés indépendamment.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostic",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Les diagnostics décrivent la configuration enregistrée et les noms de modules en doublon reconnus, pas le consentement d’un visiteur actuel ni une preuve de transmission. Vérifiez la boutique réelle, le réseau et le compte du fournisseur. L’absence de doublon reconnu ne prouve pas l’absence de doublon dans le thème, GTM ou un tiers.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Vérification des mises à jour",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Vérifiez les métadonnées de la dernière version stable sur GitHub. Aucun code n’est téléchargé ni installé. La version installée, la dernière version et l’heure de vérification UTC sont des valeurs différentes ; indisponible ne signifie pas à jour. Installez uniquement le ZIP d’installation de la version, accompagné de son SHA256.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Retrouvez le même onglet et le même nom de réglage que dans le formulaire de configuration. Chaque entrée explique son effet, la valeur à saisir et les choix disponibles. Modifiez les réglages d’une boutique, puis utilisez le bouton Enregistrer de la section concernée.",
+      "default": "Valeur par défaut",
+      "expected": "Que saisir / choisir",
+      "choices": "Choix disponibles",
+      "on": "Activé",
+      "off": "Désactivé",
+      "empty": "Vide",
+      "action": "Action ; aucune valeur enregistrée",
+      "dynamic": "Selon la boutique / la langue sélectionnée"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,241 @@
       "title": "Autor und Support",
       "text": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Einstellungen",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Tracking aktivieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ein: Das Modul darf unterstützte Besuche und Bestellungen messen, jedoch erst nach erforderlicher Einwilligung. Aus: Das Modul erstellt keine Trackingereignisse mehr. Nach Eingabe des richtigen Kontos/Schlüssels und Testen der Einwilligung aktivieren; Einschalten erteilt selbst keine Einwilligung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Nur bestätigte Bestellungen",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Ein: Senden Sie eine Bestellung nur, wenn PrestaShop sie beim Aufruf der Bestätigungsseite als gültig kennzeichnet. Aus: Auch ausstehende Bestellungen können bei Bestätigung gemessen werden. Spätere Zahlungs-/Statusänderungen werden nicht synchronisiert. Eine Gültigkeitskennzeichnung garantiert keinen Geldeingang; wählen Sie gemäß Ihrer Berichtsrichtlinie.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Einwilligungsquelle",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisch (nativer Joobox oder geprüftes Cookiebot)",
+                "meaning": "auto",
+                "text": "Verwenden Sie zuerst die vorhandene native JOObox-API, andernfalls einen eindeutig erkannten Cookiebot. Wählen Sie dies für die standardmäßige integrierte Einrichtung; keiner der beiden Einwilligungsmanager wird dadurch installiert.",
+                "text_language": "de"
+              },
+              {
+                "value": "joobox",
+                "label": "DSGVO-Cookie-Einwilligung und Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Verlangen Sie das JOObox-Cookie-Banner und dessen tatsächliche Einwilligungsentscheidung. Wählen Sie dies, wenn dieses Banner die Einwilligung verwaltet; ist seine API nicht verfügbar, bleibt optionales Tracking gesperrt.",
+                "text_language": "de"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Verwenden Sie den separat installierten Cookiebot und dessen ausdrückliche Kategorieentscheidungen. JOObox zeigt kein zweites natives Banner an und übernimmt nicht die Google-Einwilligungsbefehle von Cookiebot. Konfigurieren und testen Sie Cookiebot separat.",
+                "text_language": "de"
+              },
+              {
+                "value": "custom",
+                "label": "Eigener CMP-Adapter",
+                "meaning": "custom",
+                "text": "Verwenden Sie eine andere CMP ausschließlich über einen gezielt implementierten Adapter, der ihre verifizierten Entscheidungen veröffentlicht. Dies richtet sich an Integratoren und ist keine automatische Erkennung beliebiger Cookie-Plugins. Ohne Adapter, der Entscheidungen veröffentlicht, bleibt Tracking gesperrt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie den tatsächlich vom Shop verwendeten Einwilligungsmanager und dieselbe Quelle in zusammenarbeitenden Modulen. Eine fehlende oder widersprüchliche Quelle hält optionales Tracking gesperrt; wählen Sie keine andere Quelle, nur um Messungen zu erzwingen.",
+            "text_language": "de"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka-Markt",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Verwenden Sie den slowakischen Heureka-Dienst und dessen Conversion-Schlüssel. Prüfen Sie den unabhängigen Feed für diesen Markt.",
+                "text_language": "de"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Verwenden Sie den tschechischen Heureka-Dienst und dessen Conversion-Schlüssel. Ein slowakischer Schlüssel ist kein Ersatz.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie den Heureka-Markt, für den Sie den Conversion-Schlüssel erhalten haben. Der ausgewählte Markt bestimmt regionales SDK und Endpunkt; Produktnamen werden nicht übersetzt und die Bestellwährung wird nicht umgerechnet. Testen Sie jeden Markt separat.",
+            "text_language": "de"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Bestellpreise",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Inklusive Steuer",
+                "meaning": "incl",
+                "text": "Melden Sie die gespeicherten Bestellbeträge einschließlich Steuer. Wählen Sie dies, wenn Heureka Preise einschließlich Mehrwertsteuer erwartet.",
+                "text_language": "de"
+              },
+              {
+                "value": "excl",
+                "label": "Ohne Steuer",
+                "meaning": "excl",
+                "text": "Melden Sie die gespeicherten Bestellbeträge ohne Steuer. Nur wählen, wenn die Heureka-Konfiguration diese Grundlage erwartet.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Verwenden Sie die Steuerberichtskonvention von Heureka. Beträge stammen aus der gespeicherten Bestellung, einschließlich Steuerbefreiung; das Modul berechnet keine heutige Mehrwertsteuer neu und ändert keine Kundenpreise.",
+            "text_language": "de"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Artikelkennungen im Feed",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Produkt-ID",
+                "meaning": "product_id",
+                "text": "Verwenden Sie nur die numerische Produkt-ID. Nur wählen, wenn Ihr Feed sie ebenfalls verwendet und keine Unterscheidung von Kombinationen benötigt.",
+                "text_language": "de"
+              },
+              {
+                "value": "combination",
+                "label": "Produkt- und Varianten-ID",
+                "meaning": "combination",
+                "text": "Verbinden Sie Produkt- und Kombinations-IDs mit dem gewählten Trennzeichen, beispielsweise 42_7. Verwenden Sie dies, wenn der Feed Kombinationen so unterscheidet.",
+                "text_language": "de"
+              },
+              {
+                "value": "reference",
+                "label": "Artikelnummer",
+                "meaning": "product_reference",
+                "text": "Verwenden Sie die in der Bestellung gespeicherte Produktreferenz. Referenzen müssen ausgefüllt, stabil und eindeutig sein und zum Feed passen.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie die genaue Kennungskonvention des unabhängigen Heureka-XML-Feeds. Andernfalls stimmen Conversion-Artikel möglicherweise nicht mit Feedprodukten überein. Dieses Modul erzeugt oder ändert den Feed nicht.",
+            "text_language": "de"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Variantentrennzeichen",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Verwenden Sie das Zeichen _ zwischen Produkt-ID und Kombinations-ID; es muss ITEM_ID in Ihrem Feed entsprechen.",
+                "text_language": "de"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Verwenden Sie das Zeichen - zwischen Produkt-ID und Kombinations-ID; es muss ITEM_ID in Ihrem Feed entsprechen.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Nur für Produkt+Kombination-Kennungen relevant. Wählen Sie exakt das im Feed verwendete Zeichen; 42_7 und 42-7 sind unterschiedliche Kennungen. Dies ändert weder den Feed noch Produktreferenzen.",
+            "text_language": "de"
+          },
+          {
+            "name": "hc_key",
+            "label": "API-Schlüssel für die Conversion-Messung",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopieren Sie den öffentlichen Schlüssel aus Heureka Conversion Tracking (New) für den ausgewählten Markt. Diese Version akzeptiert 36 alphanumerische Zeichen ohne Bindestriche. Verwenden Sie keine API-Gateway-Basic-/Base64-Zugangsdaten und keinen Verified-by-Customers-Schlüssel. Nach dem Speichern bleibt das Feld leer; leer erhält den gespeicherten Schlüssel, eine neue Eingabe ersetzt ihn. Fügen Sie niemals echte Schlüssel in Supportscreenshots ein.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operationen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Speichern übernimmt das aktuelle Formular für den ausgewählten Shop; allein das Ändern eines Schalters oder einer Auswahl speichert nichts. In GA4 werden Messung, Bestellungen und Erweitert gemeinsam gespeichert; die getrennten Bannerformulare werden unabhängig gespeichert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnose",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnosen beschreiben gespeicherte Konfiguration und erkannte Namen doppelter Module, nicht die Einwilligung eines aktuellen Besuchers oder einen Zustellnachweis. Prüfen Sie den tatsächlichen Shop, Netzwerkverkehr und das Anbieterkonto. Das Fehlen eines erkannten Duplikats beweist nicht, dass keine Duplikate in Theme, GTM oder Drittanbieterintegrationen existieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update-Prüfung",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Prüfen Sie die Metadaten der neuesten stabilen GitHub-Veröffentlichung. Dabei wird kein Code heruntergeladen oder installiert. Installierte Version, neueste Version und UTC-Prüfzeit sind unterschiedliche Werte; nicht verfügbar bedeutet nicht aktuell. Installieren Sie nur das Installations-ZIP der Veröffentlichung mit seiner SHA256-Prüfsumme.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Suchen Sie dieselbe Registerkarte und denselben Einstellungsnamen wie im Konfigurationsformular. Jeder Eintrag erklärt die Wirkung, die Eingabe und die verfügbaren Optionen. Ändern Sie die Einstellungen für einen Shop und verwenden Sie anschließend die Schaltfläche Speichern des jeweiligen Abschnitts.",
+      "default": "Standardwert",
+      "expected": "Was eingeben / auswählen",
+      "choices": "Verfügbare Optionen",
+      "on": "Ein",
+      "off": "Aus",
+      "empty": "Leer",
+      "action": "Aktion; kein gespeicherter Wert",
+      "dynamic": "Abhängig vom Shop / der gewählten Sprache"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

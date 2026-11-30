@@ -80,5 +80,241 @@
       "title": "Autors un atbalsts",
       "text": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Iestatījumi",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Iespējot uzskaiti",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ieslēgts: modulis var mērīt atbalstītos apmeklējumus un pasūtījumus, bet tikai pēc nepieciešamās piekrišanas. Izslēgts: modulis pārtrauc izsekošanas notikumu veidošanu. Ieslēdziet pēc pareizā konta/atslēgas ievades un piekrišanas pārbaudes; ieslēgšana pati nepiešķir piekrišanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Tikai apstiprināti pasūtījumi",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Ieslēgts: sūtiet pasūtījumu tikai tad, ja PrestaShop to atzīmē kā derīgu apstiprinājuma lapas skatīšanas brīdī. Izslēgts: apstiprinājumā var mērīt arī gaidošus pasūtījumus. Vēlākas maksājuma/statusa izmaiņas netiek sinhronizētas. Derīguma karogs negarantē naudas saņemšanu; izvēlieties pēc pārskatu politikas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Piekrišanas avots",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automātiski (iebūvēts Joobox vai pārbaudīts Cookiebot)",
+                "meaning": "auto",
+                "text": "Vispirms izmantojiet esošo vietējo JOObox API, pretējā gadījumā nepārprotami noteiktu Cookiebot. Izvēlieties standarta integrētajai konfigurācijai; neviens piekrišanas pārvaldnieks netiek instalēts.",
+                "text_language": "lv"
+              },
+              {
+                "value": "joobox",
+                "label": "VDAR sīkdatņu piekrišana un Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Pieprasiet JOObox sīkdatņu reklāmkarogu un tā faktisko piekrišanas lēmumu. Izvēlieties, ja piekrišanu pārvalda šis reklāmkarogs; ja API nav pieejams, izvēles izsekošana paliek bloķēta.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Izmantojiet atsevišķi instalētu Cookiebot un tā nepārprotamos kategoriju lēmumus. JOObox nerāda otru vietējo reklāmkarogu un nepārņem Cookiebot Google piekrišanas komandas. Konfigurējiet un pārbaudiet Cookiebot atsevišķi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "custom",
+                "label": "Pielāgots CMP adapteris",
+                "meaning": "custom",
+                "text": "Citu CMP izmantojiet tikai ar apzināti ieviestu adapteri, kas publicē tās pārbaudītos lēmumus. Tas paredzēts integratoram, nevis jebkura sīkdatņu spraudņa automātiskai noteikšanai. Bez adaptera, kas publicē lēmumus, izsekošana paliek bloķēta.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Atlasiet šī veikala faktiski izmantoto piekrišanas pārvaldnieku un to pašu avotu sadarbības moduļos. Trūkstošs vai konfliktējošs avots saglabā izvēles izsekošanu bloķētu; neizvēlieties citu avotu tikai mērījumu piespiešanai.",
+            "text_language": "lv"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka tirgus",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Izmantojiet Slovākijas Heureka pakalpojumu un tā konversijas atslēgu. Pārbaudiet šī tirgus neatkarīgo plūsmu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Izmantojiet Čehijas Heureka pakalpojumu un tā konversijas atslēgu. Slovākijas atslēga nav aizstājējs.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Atlasiet Heureka tirgu, kuram saņēmāt konversijas atslēgu. Atlasītais tirgus nosaka reģionālo SDK/galapunktu; tas netulko produktu nosaukumus un nepārrēķina pasūtījuma valūtu. Pārbaudiet katru tirgu atsevišķi.",
+            "text_language": "lv"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Pasūtījumu cenas",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Ar nodokli",
+                "meaning": "incl",
+                "text": "Ziņojiet pasūtījuma saglabātās summas ar nodokļiem. Izvēlieties, ja Heureka sagaida cenas ar PVN.",
+                "text_language": "lv"
+              },
+              {
+                "value": "excl",
+                "label": "Bez nodokļa",
+                "meaning": "excl",
+                "text": "Ziņojiet pasūtījuma saglabātās summas bez nodokļiem. Izvēlieties tikai tad, ja Heureka konfigurācija sagaida šādu bāzi.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Ievērojiet Heureka nodokļu pārskatu pieeju. Summas nāk no saglabātā pasūtījuma, ieskaitot nodokļu atbrīvojumu; modulis nepārrēķina šodienas PVN un nemaina klientu cenas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Plūsmas preču identifikatori",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Produkta ID",
+                "meaning": "product_id",
+                "text": "Izmantojiet tikai produkta skaitlisko ID. Izvēlieties tikai tad, ja plūsma arī to izmanto un neprasa atšķirt kombinācijas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "combination",
+                "label": "Produkta un kombinācijas ID",
+                "meaning": "combination",
+                "text": "Apvienojiet produkta un kombinācijas ID ar izvēlēto atdalītāju, piemēram, 42_7. Izmantojiet, ja plūsma tā atšķir kombinācijas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "reference",
+                "label": "Produkta atsauce",
+                "meaning": "product_reference",
+                "text": "Izmantojiet pasūtījumā saglabāto produkta atsauci. Atsaucēm jābūt aizpildītām, stabilām, nepārprotamām un jāatbilst plūsmai.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties precīzu identifikācijas pieeju, ko izmanto neatkarīgā Heureka XML plūsma. Citādi konversiju preces var neatbilst plūsmas produktiem. Šis modulis neģenerē un nemaina plūsmu.",
+            "text_language": "lv"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Kombinācijas atdalītājs",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Izmantojiet burtisko _ starp produkta ID un kombinācijas ID; tam jāatbilst ITEM_ID plūsmā.",
+                "text_language": "lv"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Izmantojiet burtisko - starp produkta ID un kombinācijas ID; tam jāatbilst ITEM_ID plūsmā.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Attiecas tikai uz produkts+kombinācija identifikatoriem. Izvēlieties tieši plūsmas lietoto rakstzīmi; 42_7 un 42-7 ir atšķirīgi identifikatori. Tas nemaina plūsmu vai produktu atsauces.",
+            "text_language": "lv"
+          },
+          {
+            "name": "hc_key",
+            "label": "API atslēga reklāmguvumu uzskaitei",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopējiet publisko atslēgu no Heureka Conversion Tracking (New) atlasītajam tirgum. Šī versija pieņem 36 burtciparu rakstzīmes bez defisēm. Neizmantojiet API Gateway Basic/Base64 akreditācijas datus vai Verified by Customers atslēgu. Pēc saglabāšanas lauks paliek tukšs; tukšs saglabā esošo atslēgu, jauna ievade to aizstāj. Nekad neielīmējiet īstas atslēgas atbalsta ekrānuzņēmumos.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Darbības",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Saglabāt",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Saglabāt piemēro pašreizējo veidlapu atlasītajam veikalam; tikai slēdža vai izvēles maiņa nesaglabā. GA4 saglabāšana kopā aptver Mērījumus, Pasūtījumus un Papildu; reklāmkaroga atsevišķās veidlapas tiek saglabātas neatkarīgi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika apraksta saglabāto konfigurāciju un atpazītus dublikātmoduļu nosaukumus, nevis pašreizējā apmeklētāja piekrišanu vai piegādes pierādījumu. Pārbaudiet īsto veikalu, tīklu un piegādātāja kontu. Atpazīta dublikāta trūkums nepierāda, ka motīvā, GTM vai trešās puses integrācijā nav dublikāta.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atjauninājumu pārbaude",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Pārbaudiet jaunākā stabilā GitHub laidiena metadatus. Kods netiek lejupielādēts vai instalēts. Instalētā versija, jaunākā versija un UTC pārbaudes laiks ir atšķirīgas vērtības; nav pieejams nenozīmē atjaunināts. Instalējiet tikai laidiena instalācijas ZIP ar tā SHA256.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Atrodiet to pašu cilni un iestatījuma nosaukumu kā konfigurācijas veidlapā. Katrs ieraksts izskaidro ietekmi, ievadāmo vērtību un pieejamās izvēles. Mainiet viena veikala iestatījumus un pēc tam izmantojiet attiecīgās sadaļas pogu Saglabāt.",
+      "default": "Noklusējuma vērtība",
+      "expected": "Ko ievadīt / izvēlēties",
+      "choices": "Pieejamās iespējas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "empty": "Tukšs",
+      "action": "Darbība; vērtība netiek saglabāta",
+      "dynamic": "Atkarīgs no veikala / izvēlētās valodas"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

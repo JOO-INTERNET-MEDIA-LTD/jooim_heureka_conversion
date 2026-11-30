@@ -80,5 +80,241 @@
       "title": "Autor i wsparcie",
       "text": "Bezpłatny moduł GitHub nie obejmuje indywidualnej pomocy technicznej. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i naprawy to płatne usługi Joobox PrestaShop Cloud lub uzgodnione z JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Ustawienia",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Włącz śledzenie",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Włączone: moduł może mierzyć obsługiwane wizyty i zamówienia, ale tylko po wymaganej zgodzie. Wyłączone: moduł przestaje tworzyć zdarzenia śledzenia. Włącz po podaniu właściwego konta lub klucza i przetestowaniu zgody; samo włączenie nie udziela zgody.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Tylko zatwierdzone zamówienia",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Włączone: wysyłaj zamówienie tylko wtedy, gdy PrestaShop oznacza je jako poprawne przy wyświetlaniu potwierdzenia. Wyłączone: także oczekujące zamówienia mogą być mierzone przy potwierdzeniu. Późniejsze zmiany płatności/statusu nie są synchronizowane. Flaga poprawności nie gwarantuje pobrania pieniędzy; wybierz według polityki raportowania.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Źródło zgody",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatycznie (natywny Joobox lub zweryfikowany Cookiebot)",
+                "meaning": "auto",
+                "text": "Najpierw użyj istniejącego natywnego API JOObox, a w przeciwnym razie jednoznacznie wykrytego Cookiebot. Wybierz dla standardowej zintegrowanej konfiguracji; nie instaluje żadnego menedżera zgód.",
+                "text_language": "pl"
+              },
+              {
+                "value": "joobox",
+                "label": "Zgoda na pliki cookie RODO i Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Wymagaj banera cookie JOObox i jego rzeczywistej decyzji o zgodzie. Wybierz, gdy ten baner zarządza zgodą; jeśli jego API jest niedostępne, opcjonalne śledzenie pozostaje zablokowane.",
+                "text_language": "pl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Użyj osobno zainstalowanego Cookiebot i jego wyraźnych decyzji dotyczących kategorii. JOObox nie wyświetla drugiego natywnego banera ani nie przejmuje poleceń zgody Google należących do Cookiebot. Skonfiguruj i przetestuj Cookiebot osobno.",
+                "text_language": "pl"
+              },
+              {
+                "value": "custom",
+                "label": "Własny adapter CMP",
+                "meaning": "custom",
+                "text": "Używaj innej CMP tylko przez celowo wdrożony adapter publikujący zweryfikowane decyzje. To rozwiązanie dla integratora, a nie automatyczne wykrywanie dowolnej wtyczki cookie. Bez adaptera publikującego decyzje śledzenie pozostaje zablokowane.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz menedżera zgód faktycznie używanego w sklepie i to samo źródło w współpracujących modułach. Brak lub konflikt źródła blokuje opcjonalne śledzenie; nie wybieraj innego źródła tylko po to, by wymusić pomiar.",
+            "text_language": "pl"
+          },
+          {
+            "name": "hc_market",
+            "label": "Rynek Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Użyj słowackiej usługi Heureka i jej klucza konwersji. Sprawdź niezależny feed dla tego rynku.",
+                "text_language": "pl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Użyj czeskiej usługi Heureka i jej klucza konwersji. Klucz słowacki nie jest zamiennikiem.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz rynek Heureka, dla którego otrzymano klucz konwersji. Wybrany rynek określa regionalny SDK/punkt końcowy; nie tłumaczy nazw produktów ani nie przelicza waluty zamówienia. Testuj każdy rynek osobno.",
+            "text_language": "pl"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Ceny zamówień",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Z podatkiem",
+                "meaning": "incl",
+                "text": "Raportuj zapisane kwoty zamówienia z podatkiem. Wybierz, gdy Heureka oczekuje cen z VAT.",
+                "text_language": "pl"
+              },
+              {
+                "value": "excl",
+                "label": "Bez podatku",
+                "meaning": "excl",
+                "text": "Raportuj zapisane kwoty zamówienia bez podatku. Wybierz tylko, gdy konfiguracja Heureka oczekuje tej podstawy.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Dopasuj do konwencji raportowania podatku w Heureka. Kwoty pochodzą z zapisanego zamówienia, wraz ze zwolnieniem podatkowym; moduł nie przelicza dzisiejszego VAT ani nie zmienia cen klienta.",
+            "text_language": "pl"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identyfikatory pozycji w pliku danych",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID produktu",
+                "meaning": "product_id",
+                "text": "Użyj wyłącznie numerycznego ID produktu. Wybierz tylko, jeśli feed też go używa i nie wymaga rozróżniania kombinacji.",
+                "text_language": "pl"
+              },
+              {
+                "value": "combination",
+                "label": "ID produktu i kombinacji",
+                "meaning": "combination",
+                "text": "Połącz ID produktu i kombinacji wybranym separatorem, np. 42_7. Użyj, gdy feed tak rozróżnia kombinacje.",
+                "text_language": "pl"
+              },
+              {
+                "value": "reference",
+                "label": "Indeks produktu",
+                "meaning": "product_reference",
+                "text": "Użyj referencji produktu zapisanej w zamówieniu. Referencje muszą być niepuste, stałe i jednoznaczne oraz zgodne z feedem.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz dokładną konwencję identyfikacji używaną w niezależnym feedzie XML Heureka. Inaczej pozycje konwersji mogą nie pasować do produktów feedu. Ten moduł nie generuje ani nie zmienia feedu.",
+            "text_language": "pl"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Separator kombinacji",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Użyj dosłownego _ między ID produktu i kombinacji; musi być zgodny z ITEM_ID w feedzie.",
+                "text_language": "pl"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Użyj dosłownego - między ID produktu i kombinacji; musi być zgodny z ITEM_ID w feedzie.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Dotyczy tylko identyfikatorów produkt+kombinacja. Wybierz dokładnie znak używany w feedzie; 42_7 i 42-7 to różne identyfikatory. Nie zmienia feedu ani referencji produktów.",
+            "text_language": "pl"
+          },
+          {
+            "name": "hc_key",
+            "label": "Klucz API do śledzenia konwersji",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Skopiuj klucz publiczny z Heureka Conversion Tracking (New) dla wybranego rynku. Ta wersja akceptuje 36 znaków alfanumerycznych bez łączników. Nie używaj danych API Gateway Basic/Base64 ani klucza Verified by Customers. Po zapisie pole pozostaje puste; puste zachowuje klucz, nowy wpis go zastępuje. Nigdy nie wklejaj rzeczywistych kluczy do zrzutów dla pomocy.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacje",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Zapisz",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Zapisz stosuje bieżący formularz do wybranego sklepu; sama zmiana przełącznika lub listy nie zapisuje danych. W GA4 zapis obejmuje razem Pomiar, Zamówienia i Zaawansowane; oddzielne formularze banera zapisuje się niezależnie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostyka",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostyka opisuje zapisaną konfigurację i rozpoznane nazwy zduplikowanych modułów, a nie zgodę aktualnego odwiedzającego lub dowód dostarczenia. Sprawdź rzeczywistą witrynę, sieć i konto dostawcy. Brak rozpoznanego duplikatu nie dowodzi braku duplikatu w motywie, GTM lub innej integracji.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sprawdzanie aktualizacji",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Sprawdź metadane najnowszego stabilnego wydania GitHub. Nie pobiera ani nie instaluje kodu. Wersja zainstalowana, najnowsza wersja i czas sprawdzenia UTC to różne wartości; niedostępność nie oznacza aktualności. Instaluj wyłącznie instalacyjny plik ZIP wydania z jego SHA256.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Znajdź tę samą kartę i nazwę ustawienia co w formularzu konfiguracji. Każdy wpis wyjaśnia działanie, wymaganą wartość i dostępne opcje. Zmień ustawienia jednego sklepu, a następnie użyj przycisku Zapisz w danej sekcji.",
+      "default": "Wartość domyślna",
+      "expected": "Co wpisać / wybrać",
+      "choices": "Dostępne opcje",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "empty": "Puste",
+      "action": "Działanie; bez zapisywanej wartości",
+      "dynamic": "Zależnie od sklepu / wybranego języka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

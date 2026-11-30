@@ -80,5 +80,241 @@
       "title": "Autorius ir pagalba",
       "text": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nustatymai",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Įjungti stebėjimą",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Įjungta: modulis gali matuoti palaikomus apsilankymus ir užsakymus, bet tik po reikalingo sutikimo. Išjungta: modulis nustoja kurti savo sekimo įvykius. Įjunkite įvedę teisingą paskyrą ar raktą ir išbandę sutikimą; pats įjungimas sutikimo nesuteikia.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Tik patvirtinti užsakymai",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Įjungta: siųskite užsakymą tik jei PrestaShop pažymi jį galiojančiu peržiūrint patvirtinimo puslapį. Išjungta: patvirtinimo metu gali būti matuojami ir laukiantys užsakymai. Vėlesni mokėjimo ar būsenos pakeitimai nesinchronizuojami. Galiojimo žyma negarantuoja pinigų gavimo; rinkitės pagal ataskaitų politiką.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Sutikimo šaltinis",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatiškai (vietinis Joobox arba patikrintas Cookiebot)",
+                "meaning": "auto",
+                "text": "Pirmiausia naudokite esamą savąją JOObox API, kitaip vienareikšmiškai aptiktą Cookiebot. Rinkitės standartinei integruotai sąrankai; ji neįdiegia nė vienos sutikimų tvarkytuvės.",
+                "text_language": "lt"
+              },
+              {
+                "value": "joobox",
+                "label": "BDAR slapukų sutikimas ir Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Reikalaukite JOObox slapukų juostos ir tikro jos sprendimo dėl sutikimo. Rinkitės, kai sutikimus tvarko ši juosta; jei API nepasiekiama, neprivalomas sekimas lieka užblokuotas.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Naudokite atskirai įdiegtą Cookiebot ir aiškius jo sprendimus pagal kategorijas. JOObox nerodo antros savosios juostos ir neperima Cookiebot Google sutikimo komandų. Cookiebot konfigūruokite ir tikrinkite atskirai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "custom",
+                "label": "Pasirinktinis CMP adapteris",
+                "meaning": "custom",
+                "text": "Kitą CMP naudokite tik per sąmoningai įgyvendintą adapterį, skelbiantį jos patikrintus sprendimus. Tai skirta integruotojui, ne bet kurio slapukų įskiepio automatiniam aptikimui. Be sprendimus skelbiančio adapterio sekimas lieka užblokuotas.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite parduotuvėje iš tikrųjų naudojamą sutikimų tvarkytuvę ir tą patį šaltinį bendradarbiaujančiuose moduliuose. Trūkstamas ar prieštaringas šaltinis palieka neprivalomą sekimą užblokuotą; nesirinkite kito šaltinio vien matavimui priverstinai įjungti.",
+            "text_language": "lt"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka rinka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Naudokite Slovakijos Heureka paslaugą ir jos konversijos raktą. Patikrinkite nepriklausomą šios rinkos srautą.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Naudokite Čekijos Heureka paslaugą ir jos konversijos raktą. Slovakiškas raktas netinka kaip pakaitalas.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite Heureka rinką, kuriai gavote konversijos raktą. Pasirinkimas nustato regioninį SDK/galinį tašką; neverčia produktų pavadinimų ir nekonvertuoja užsakymo valiutos. Tikrinkite kiekvieną rinką atskirai.",
+            "text_language": "lt"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Užsakymų kainos",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Su mokesčiais",
+                "meaning": "incl",
+                "text": "Pateikite išsaugotas užsakymo sumas su mokesčiais. Rinkitės, kai Heureka tikisi kainų su PVM.",
+                "text_language": "lt"
+              },
+              {
+                "value": "excl",
+                "label": "Be mokesčių",
+                "meaning": "excl",
+                "text": "Pateikite išsaugotas užsakymo sumas be mokesčių. Rinkitės tik kai Heureka sąranka tikisi šios bazės.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Laikykitės Heureka mokesčių ataskaitų konvencijos. Sumos iš išsaugoto užsakymo, įskaitant atleidimą nuo mokesčių; modulis neperskaičiuoja dabartinio PVM ir nekeičia klientų kainų.",
+            "text_language": "lt"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Srauto prekių identifikatoriai",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Produkto ID",
+                "meaning": "product_id",
+                "text": "Naudokite tik skaitinį produkto ID. Rinkitės tik jei srautas taip pat jį naudoja ir nereikia atskirti derinių.",
+                "text_language": "lt"
+              },
+              {
+                "value": "combination",
+                "label": "Produkto ir derinio ID",
+                "meaning": "combination",
+                "text": "Sujunkite produkto ir derinio ID pasirinktu skirtuku, pavyzdžiui, 42_7. Naudokite, kai srautas taip skiria derinius.",
+                "text_language": "lt"
+              },
+              {
+                "value": "reference",
+                "label": "Produkto kodas",
+                "meaning": "product_reference",
+                "text": "Naudokite užsakyme išsaugotą produkto nuorodos kodą. Kodai turi būti netušti, pastovūs, vienareikšmiai ir atitikti srautą.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite tikslią nepriklausomo Heureka XML srauto identifikavimo konvenciją. Kitaip konversijų prekės gali neatitikti srauto produktų. Šis modulis srauto negeneruoja ir nekeičia.",
+            "text_language": "lt"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Derinio skirtukas",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Naudokite pažodinį _ tarp produkto ir derinio ID; turi atitikti ITEM_ID sraute.",
+                "text_language": "lt"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Naudokite pažodinį - tarp produkto ir derinio ID; turi atitikti ITEM_ID sraute.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Taikoma tik produkto+derinio identifikatoriams. Pasirinkite tiksliai srauto naudojamą ženklą; 42_7 ir 42-7 yra skirtingi identifikatoriai. Nekeičia srauto ar produktų nuorodų kodų.",
+            "text_language": "lt"
+          },
+          {
+            "name": "hc_key",
+            "label": "API raktas konversijų stebėjimui",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopijuokite viešąjį raktą iš Heureka Conversion Tracking (New) pasirinktai rinkai. Ši versija priima 36 raidinius ir skaitinius ženklus be brūkšnelių. Nenaudokite API Gateway Basic/Base64 prisijungimo duomenų ar Verified by Customers rakto. Išsaugojus laukas lieka tuščias; tuščia išlaiko raktą, naujas įrašas jį pakeičia. Niekada nedėkite tikrų raktų į pagalbos ekrano kopijas.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacijos",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Išsaugoti",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Išsaugoti pritaiko dabartinę formą pasirinktai parduotuvei; vien jungiklio ar pasirinkimo pakeitimas neišsaugo. GA4 išsaugojimas kartu apima Matavimą, Užsakymus ir Išplėstinius nustatymus; atskiros juostos formos išsaugomos nepriklausomai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika aprašo išsaugotą konfigūraciją ir atpažintus besidubliuojančių modulių pavadinimus, ne dabartinio lankytojo sutikimą ar pristatymo įrodymą. Patikrinkite tikrą parduotuvę, tinklą ir tiekėjo paskyrą. Atpažinto dublikato nebuvimas neįrodo, kad nėra temos, GTM ar trečiosios šalies dublikatų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atnaujinimų tikrinimas",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Patikrinkite naujausios stabilios GitHub laidos metaduomenis. Kodas neatsisiunčiamas ir neįdiegiamas. Įdiegta versija, naujausia versija ir tikrinimo laikas UTC yra skirtingos reikšmės; nepasiekiama nereiškia atnaujinta. Diekite tik laidos diegimo ZIP su jo SHA256.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Raskite tą patį skirtuką ir nustatymo pavadinimą kaip konfigūracijos formoje. Kiekvienas įrašas paaiškina poveikį, ką įvesti ir galimus pasirinkimus. Pakeiskite vienos parduotuvės nustatymus, tada naudokite tos skilties mygtuką Išsaugoti.",
+      "default": "Numatytoji reikšmė",
+      "expected": "Ką įvesti / pasirinkti",
+      "choices": "Galimos parinktys",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "empty": "Tuščia",
+      "action": "Veiksmas; reikšmė neišsaugoma",
+      "dynamic": "Priklauso nuo parduotuvės / pasirinktos kalbos"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,241 @@
       "title": "Údar agus tacaíocht",
       "text": "Níl tacaíocht theicniúil aonair sa mhodúl GitHub saor in aisce seo. Is seirbhísí íoctha Joobox PrestaShop Cloud iad suiteáil, cumraíocht, tástáil táirgthe, nuashonruithe agus fabhtcheartú, nó aontaítear iad le JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Socruithe",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Cumasaigh rianú",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ar siúl: féadfaidh an modúl cuairteanna agus orduithe tacaithe a thomhas, ach tar éis an toilithe riachtanaigh amháin. As: stopann an modúl ag cruthú a imeachtaí rianaithe. Cumasaigh tar éis an cuntas/eochair cheart a iontráil agus toiliú a thástáil; ní thugann cumasú féin toiliú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Orduithe bailíochtaithe amháin",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Ar siúl: seol ordú ach amháin má mharcálann PrestaShop bailí é nuair a bhreathnaítear ar a leathanach deimhnithe. As: féadfar orduithe ar feitheamh a thomhas ag deimhniú freisin. Ní shioncronaítear athruithe íocaíochta/stádais ina dhiaidh sin. Ní ráthaíonn bratach bhailí gur bailíodh airgead; roghnaigh de réir do bheartais tuairiscithe.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Foinse toilithe",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Uathoibríoch (Joobox dúchasach nó Cookiebot fíoraithe)",
+                "meaning": "auto",
+                "text": "Úsáid API dúchasach JOObox atá ann ar dtús, nó Cookiebot a braitheadh go soiléir mura bhfuil sé ann. Roghnaigh é seo don ghnáthchumraíocht chomhtháite; ní shuiteálann sé ceachtar bainisteoir toilithe.",
+                "text_language": "ga"
+              },
+              {
+                "value": "joobox",
+                "label": "Toiliú fianán GDPR agus Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Éiligh meirge fianán JOObox agus a cinneadh toilithe iarbhír. Roghnaigh é seo nuair a bhainistíonn an mheirge sin toiliú; mura bhfuil a API ar fáil, fanann rianú roghnach blocáilte.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Úsáid Cookiebot atá suiteáilte ar leithligh agus a chinntí sainráite catagóire. Ní thaispeánann JOObox an dara meirge dhúchasach ná ní ghlacann sé ceannas ar orduithe toilithe Google de chuid Cookiebot. Cumraigh agus tástáil Cookiebot ar leithligh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "custom",
+                "label": "Cuibheoir CMP saincheaptha",
+                "meaning": "custom",
+                "text": "Úsáid CMP eile trí oiriúnóir a cuireadh i bhfeidhm d'aon ghnó agus a fhoilsíonn a chinntí fíoraithe amháin. Rogha do chomhtháthaitheoir í seo, ní braite uathoibríoch ar aon bhreiseán fianán. Gan oiriúnóir a fhoilsíonn cinntí, fanann rianú blocáilte.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an bainisteoir toilithe a úsáideann an siopa i ndáiríre agus roghnaigh an fhoinse chéanna sna modúil chomhoibritheacha. Coinníonn foinse atá ar iarraidh nó ag teacht salach ar fhoinse eile rianú roghnach blocáilte; ná roghnaigh foinse eile chun tomhas a bhrú ar aghaidh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "hc_market",
+            "label": "Margadh Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Úsáid seirbhís Heureka na Slóvaice agus a heochair tiontaithe. Seiceáil an fotha neamhspleách don mhargadh seo.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Úsáid seirbhís Heureka na Seice agus a heochair tiontaithe. Ní ionadach í eochair Shlóvacach.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh margadh Heureka a bhfuair tú an eochair tiontaithe dó. Roghnaíonn an margadh an SDK/críochphointe réigiúnach; ní aistríonn sé ainmneacha táirgí ná ní thiontaíonn sé airgeadra ordaithe. Tástáil gach margadh ar leithligh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Praghsanna orduithe",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Cáin san áireamh",
+                "meaning": "incl",
+                "text": "Tuairiscigh suimeanna stóráilte an ordaithe le cáin san áireamh. Roghnaigh nuair a bhíonn Heureka ag súil le praghsanna lena n-áirítear CBL.",
+                "text_language": "ga"
+              },
+              {
+                "value": "excl",
+                "label": "Gan cáin",
+                "meaning": "excl",
+                "text": "Tuairiscigh suimeanna stóráilte an ordaithe gan cháin. Roghnaigh ach amháin nuair a bhíonn cumraíocht Heureka ag súil leis an mbonn seo.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Lean an gnás tuairiscithe cánach in Heureka. Tagann suimeanna ón ordú sábháilte, lena n-áirítear díolúine chánach; ní athríomhann an modúl CBL an lae inniu ná ní athraíonn sé praghsanna custaiméirí.",
+            "text_language": "ga"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Aitheantóirí earraí san fhotha",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID táirge",
+                "meaning": "product_id",
+                "text": "Úsáid ID uimhriúil an táirge amháin. Roghnaigh ach amháin má úsáideann do fhotha é freisin agus mura gá teaglamaí a idirdhealú.",
+                "text_language": "ga"
+              },
+              {
+                "value": "combination",
+                "label": "ID táirge agus teaglaim",
+                "meaning": "combination",
+                "text": "Comhcheangail IDanna táirge agus teaglaim leis an deighilteoir roghnaithe, mar shampla 42_7. Úsáid nuair a idirdhealaíonn an fotha teaglamaí ar an mbealach seo.",
+                "text_language": "ga"
+              },
+              {
+                "value": "reference",
+                "label": "Tagairt táirge",
+                "meaning": "product_reference",
+                "text": "Úsáid tagairt an táirge a stóráiltear san ordú. Caithfidh tagairtí a bheith neamhfholamh, seasmhach agus gan débhrí, agus caithfidh siad an fotha a mheaitseáil.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an gnás beacht aitheantais a úsáidtear san fhotha XML neamhspleách Heureka. Seachas sin d'fhéadfadh míreanna tiontaithe gan meaitseáil le táirgí an fhotha. Ní ghineann ná ní athraíonn an modúl seo an fotha.",
+            "text_language": "ga"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Deighilteoir teaglaim",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Úsáid an carachtar litriúil _ idir ID táirge agus ID teaglaim; caithfidh sé ITEM_ID i do fhotha a mheaitseáil.",
+                "text_language": "ga"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Úsáid an carachtar litriúil - idir ID táirge agus ID teaglaim; caithfidh sé ITEM_ID i do fhotha a mheaitseáil.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Baineann sé le haitheantóirí táirge+teaglaim amháin. Roghnaigh an carachtar beacht a úsáideann an fotha; is aitheantóirí éagsúla iad 42_7 agus 42-7. Ní athraíonn sé an fotha ná tagairtí táirgí.",
+            "text_language": "ga"
+          },
+          {
+            "name": "hc_key",
+            "label": "Eochair API do rianú tiontuithe",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Cóipeáil an eochair phoiblí ó Heureka Conversion Tracking (New) don mhargadh roghnaithe. Glacann an leagan seo le 36 carachtar alfa-uimhriúil gan fleiscíní. Ná húsáid dintiúir API Gateway Basic/Base64 ná eochair Verified by Customers. Tar éis sábháil fanann an réimse folamh; coinníonn folamh an eochair shábháilte, athsholáthraíonn iontráil nua í. Ná greamaigh fíoreochracha i seatanna scáileáin tacaíochta riamh.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Oibríochtaí",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Sábháil",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Cuireann Sábháil an fhoirm reatha i bhfeidhm ar an siopa roghnaithe; ní shábhálann athrú lasca nó roghnóra amháin aon rud. In GA4 sábháiltear Tomhas, Orduithe agus Ardroghanna le chéile; sábháiltear foirmeacha ar leith na meirge go neamhspleách.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnóisic",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Déanann diagnóisic cur síos ar chumraíocht shábháilte agus ar ainmneacha modúl dúblach aitheanta, ní ar thoiliú cuairteora bheo ná ar chruthúnas seachadta. Fíoraigh éadan/líonra iarbhír an tsiopa agus cuntas an tsoláthraí. Ní chruthúnas é easpa dúblaigh aitheanta nach bhfuil dúblach sa téama, in GTM ná ó thríú páirtí.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Seiceáil nuashonruithe",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Seiceáil meiteashonraí an eisiúna chobhsaí is déanaí ar GitHub. Ní íoslódálann ná ní shuiteálann sé cód. Is luachanna éagsúla iad an leagan suiteáilte, an leagan is déanaí agus am seiceála UTC; ní chiallaíonn faisnéis nach bhfuil ar fáil go bhfuil tú cothrom le dáta. Suiteáil ZIP suiteála an eisiúna lena SHA256 amháin.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Aimsigh an cluaisín agus ainm an tsocraithe céanna atá san fhoirm chumraíochta. Míníonn gach iontráil a héifeacht, cad atá le hiontráil agus na roghanna atá ar fáil. Athraigh socruithe do shiopa amháin agus ansin úsáid cnaipe Sábháil na rannóige sin.",
+      "default": "Réamhshocrú",
+      "expected": "Cad ba cheart a iontráil / a roghnú",
+      "choices": "Roghanna atá ar fáil",
+      "on": "Ar siúl",
+      "off": "Múchta",
+      "empty": "Folamh",
+      "action": "Gníomh; ní stóráiltear luach",
+      "dynamic": "Ag brath ar an siopa / ar an teanga roghnaithe"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }
