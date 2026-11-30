@@ -80,5 +80,241 @@
       "title": "Autor ja tugi",
       "text": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Seaded",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Luba jälgimine",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Sees: moodul võib mõõta toetatud külastusi ja tellimusi, kuid ainult pärast vajalikku nõusolekut. Väljas: moodul lõpetab jälgimissündmuste loomise. Lubage pärast õige konto/võtme sisestamist ja nõusoleku katsetamist; sisselülitamine ei anna iseenesest nõusolekut.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Ainult kinnitatud tellimused",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Sees: saatke tellimus ainult siis, kui PrestaShop märgib selle kinnituslehe vaatamisel kehtivaks. Väljas: kinnitamisel võib mõõta ka ootel tellimusi. Hilisemaid makse-/olekumuudatusi ei sünkroonita. Kehtivuslipp ei taga raha laekumist; valige aruandluspoliitika järgi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Nõusoleku allikas",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaatne (Joobox või kontrollitud Cookiebot)",
+                "meaning": "auto",
+                "text": "Kasutage esmalt olemasolevat JOOboxi natiivset API-t, muul juhul üheselt tuvastatud Cookiebotit. Valige see tavapärase integreeritud seadistuse jaoks; kumbagi nõusolekuhaldurit ei paigaldata.",
+                "text_language": "et"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-i küpsisenõusolek ja Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Nõudke JOOboxi küpsisebännerit ja selle tegelikku nõusolekuotsust. Valige, kui nõusolekut haldab see bänner; kui API pole saadaval, jääb valikuline jälgimine blokeerituks.",
+                "text_language": "et"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Kasutage eraldi paigaldatud Cookiebotit ja selle selgesõnalisi kategooriaotsuseid. JOObox ei kuva teist natiivset bännerit ega võta üle Cookieboti Google'i nõusolekukäske. Seadistage ja katsetage Cookiebotit eraldi.",
+                "text_language": "et"
+              },
+              {
+                "value": "custom",
+                "label": "Kohandatud CMP-adapter",
+                "meaning": "custom",
+                "text": "Kasutage muud CMP-d ainult teadlikult rakendatud adapteri kaudu, mis avaldab selle kontrollitud otsused. See on mõeldud integraatorile, mitte suvalise küpsiseplugina automaattuvastuseks. Ilma otsuseid avaldava adapterita jääb jälgimine blokeerituks.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige poe tegelikult kasutatav nõusolekuhaldur ja sama allikas koostööd tegevates moodulites. Puuduv või vastuoluline allikas hoiab valikulise jälgimise blokeerituna; ärge valige teist allikat ainult mõõtmise sundimiseks.",
+            "text_language": "et"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka turg",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Kasutage Slovakkia Heureka teenust ja selle konversioonivõtit. Kontrollige selle turu sõltumatut voogu.",
+                "text_language": "et"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Kasutage Tšehhi Heureka teenust ja selle konversioonivõtit. Slovakkia võti ei ole asendus.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige Heureka turg, millele saite konversioonivõtme. Valitud turg määrab piirkondliku SDK/lõpp-punkti; tootenimesid ei tõlgita ega tellimuse valuutat teisendata. Katsetage iga turgu eraldi.",
+            "text_language": "et"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Tellimuste hinnad",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Koos maksuga",
+                "meaning": "incl",
+                "text": "Esitage tellimuse salvestatud maksudega summad. Valige, kui Heureka ootab hindu koos käibemaksuga.",
+                "text_language": "et"
+              },
+              {
+                "value": "excl",
+                "label": "Ilma maksuta",
+                "meaning": "excl",
+                "text": "Esitage tellimuse salvestatud maksudeta summad. Valige ainult siis, kui Heureka seadistus seda alust ootab.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Järgige Heureka maksuaruandluse tava. Summad pärinevad salvestatud tellimusest, sealhulgas maksuvabastus; moodul ei arvuta tänast käibemaksu ümber ega muuda kliendihindu.",
+            "text_language": "et"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Andmevoo kaubatunnused",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Toote ID",
+                "meaning": "product_id",
+                "text": "Kasutage ainult toote numbrilist ID-d. Valige ainult siis, kui voog kasutab seda samuti ega vaja kombinatsioonide eristamist.",
+                "text_language": "et"
+              },
+              {
+                "value": "combination",
+                "label": "Toote ja kombinatsiooni ID",
+                "meaning": "combination",
+                "text": "Ühendage toote ja kombinatsiooni ID-d valitud eraldajaga, näiteks 42_7. Kasutage, kui voog eristab kombinatsioone nii.",
+                "text_language": "et"
+              },
+              {
+                "value": "reference",
+                "label": "Toote viide",
+                "meaning": "product_reference",
+                "text": "Kasutage tellimusse salvestatud tooteviidet. Viited peavad olema täidetud, püsivad ja ühesed ning vooga sobima.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige sõltumatu Heureka XML-voo täpne tunnustamistava. Muidu ei pruugi konversioonikaubad voo toodetega sobida. Moodul ei loo ega muuda voogu.",
+            "text_language": "et"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Kombinatsiooni eraldaja",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Kasutage toote ID ja kombinatsiooni ID vahel sõnasõnalist _ märki; see peab vastama voo ITEM_ID-le.",
+                "text_language": "et"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Kasutage toote ID ja kombinatsiooni ID vahel sõnasõnalist - märki; see peab vastama voo ITEM_ID-le.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Asjakohane ainult toode+kombinatsioon tunnustele. Valige täpselt voo kasutatav märk; 42_7 ja 42-7 on erinevad tunnused. Voogu ega tooteviiteid ei muudeta.",
+            "text_language": "et"
+          },
+          {
+            "name": "hc_key",
+            "label": "API-võti konversioonide jälgimiseks",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopeerige valitud turu avalik võti Heureka Conversion Tracking (New) teenusest. See versioon lubab 36 tähtnumbrilist märki ilma sidekriipsudeta. Ärge kasutage API Gateway Basic/Base64 mandaate ega Verified by Customers võtit. Pärast salvestamist jääb väli tühjaks; tühi säilitab salvestatud võtme, uus sisestus asendab selle. Ärge kleepige pärisvõtmeid tugikuvatõmmistesse.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toimingud",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvesta",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvesta rakendab praeguse vormi valitud poele; pelgalt lüliti või valiku muutmine ei salvesta. GA4 puhul salvestatakse Mõõtmine, Tellimused ja Täpsemalt koos; bänneri eraldi vormid salvestatakse sõltumatult.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika kirjeldab salvestatud seadistust ja tuvastatud duplikaatmoodulite nimesid, mitte jooksva külastaja nõusolekut ega kohaletoimetamise tõendit. Kontrollige tegelikku poodi, võrku ja pakkuja kontot. Tuvastatud duplikaadi puudumine ei tõesta, et teemas, GTM-is või kolmanda osapoole integratsioonis pole duplikaati.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uuenduste kontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollige uusima stabiilse GitHubi väljalaske metaandmeid. Koodi ei laadita alla ega paigaldata. Paigaldatud versioon, uusim versioon ja UTC kontrolliaeg on erinevad väärtused; pole saadaval ei tähenda ajakohast. Paigaldage ainult väljalaske paigaldus-ZIP koos selle SHA256-ga.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Leidke sama vahekaart ja seadistuse nimi nagu seadistusvormil. Iga kirje selgitab mõju, sisestatavat väärtust ja valikuid. Muutke ühe poe seadistusi ning kasutage seejärel vastava jaotise nuppu Salvesta.",
+      "default": "Vaikeväärtus",
+      "expected": "Mida sisestada / valida",
+      "choices": "Saadaolevad valikud",
+      "on": "Sees",
+      "off": "Väljas",
+      "empty": "Tühi",
+      "action": "Toiming; väärtust ei salvestata",
+      "dynamic": "Sõltub poest / valitud keelest"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

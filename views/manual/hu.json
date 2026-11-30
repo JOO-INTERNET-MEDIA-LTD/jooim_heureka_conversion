@@ -80,5 +80,241 @@
       "title": "Szerző és támogatás",
       "text": "Az ingyenes GitHub-modulhoz nincs egyéni műszaki támogatás. Telepítés, beállítás, éles tesztelés, frissítés és hibaelhárítás fizetős Joobox PrestaShop Cloud-szolgáltatás vagy a JOO INTERNET MEDIA LTD-vel egyeztetett szolgáltatás."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Beállítások",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Követés engedélyezése",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Be: a modul mérheti a támogatott látogatásokat és rendeléseket, de csak a szükséges hozzájárulás után. Ki: a modul nem hoz létre követőeseményeket. A megfelelő fiók/kulcs megadása és a hozzájárulás tesztelése után engedélyezze; a bekapcsolás nem ad hozzájárulást.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Csak érvényesített rendelések",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Be: csak akkor küldje a rendelést, ha a PrestaShop érvényesnek jelöli a megerősítő oldal megtekintésekor. Ki: a függő rendelések is mérhetők a megerősítéskor. A későbbi fizetési-/állapotváltozások nem szinkronizálódnak. Az érvényes jelző nem garantálja a pénz beszedését; a jelentési szabályzat szerint válasszon.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Hozzájárulás forrása",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatikus (natív Joobox vagy ellenőrzött Cookiebot)",
+                "meaning": "auto",
+                "text": "Először a meglévő natív JOObox API-t használja, egyébként az egyértelműen észlelt Cookiebotot. A szokásos integrált beállításhoz válassza; egyik hozzájárulás-kezelőt sem telepíti.",
+                "text_language": "hu"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-sütihozzájárulás és Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Követelje meg a JOObox sütiszalagot és annak tényleges hozzájárulási döntését. Akkor válassza, ha ez a szalag kezeli a hozzájárulást; elérhetetlen API esetén az opcionális követés blokkolva marad.",
+                "text_language": "hu"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Használja a külön telepített Cookiebotot és annak kifejezett kategóriadöntéseit. A JOObox nem jelenít meg második natív szalagot és nem veszi át a Cookiebot Google-hozzájárulási parancsait. A Cookiebotot külön konfigurálja és tesztelje.",
+                "text_language": "hu"
+              },
+              {
+                "value": "custom",
+                "label": "Egyéni CMP-adapter",
+                "meaning": "custom",
+                "text": "Más CMP-t csak szándékosan megvalósított, ellenőrzött döntéseket közzétevő adapteren keresztül használjon. Ez integrátori feladat, nem bármely sütibővítmény automatikus észlelése. Döntéseket közzétevő adapter nélkül a követés blokkolva marad.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki az üzletben ténylegesen használt hozzájárulás-kezelőt, és az együttműködő modulokban is ugyanezt a forrást. A hiányzó vagy ütköző forrás blokkolja az opcionális követést; ne válasszon más forrást pusztán a mérés kikényszerítéséhez.",
+            "text_language": "hu"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka piac",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Használja a szlovák Heureka-szolgáltatást és annak konverziós kulcsát. Ellenőrizze ezen piac független feedjét.",
+                "text_language": "hu"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Használja a cseh Heureka-szolgáltatást és annak konverziós kulcsát. A szlovák kulcs nem helyettesíti.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki azt a Heureka-piacot, amelyhez a konverziós kulcsot kapta. A piac a regionális SDK-t/végpontot választja; nem fordít termékneveket és nem váltja át a rendelés pénznemét. Minden piacot külön teszteljen.",
+            "text_language": "hu"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Rendelési árak",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Adóval",
+                "meaning": "incl",
+                "text": "A rendelés mentett adóval növelt összegeit jelentse. Akkor válassza, ha a Heureka áfás árakat vár.",
+                "text_language": "hu"
+              },
+              {
+                "value": "excl",
+                "label": "Adó nélkül",
+                "meaning": "excl",
+                "text": "A rendelés mentett adó nélküli összegeit jelentse. Csak akkor válassza, ha a Heureka-beállítás ezt az alapot várja.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Igazítsa a Heureka adójelentési gyakorlatához. Az összegek a mentett rendelésből származnak, az adómentességet is beleértve; a modul nem számolja újra a mai áfát és nem változtatja a vásárlói árakat.",
+            "text_language": "hu"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "A feed tételazonosítói",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Termékazonosító",
+                "meaning": "product_id",
+                "text": "Csak a termék numerikus azonosítóját használja. Csak akkor válassza, ha a feed is ezt használja, és nem kell megkülönböztetni kombinációkat.",
+                "text_language": "hu"
+              },
+              {
+                "value": "combination",
+                "label": "Termék- és kombinációazonosító",
+                "meaning": "combination",
+                "text": "Kapcsolja össze a termék- és kombinációazonosítót a kiválasztott elválasztóval, például 42_7. Akkor használja, ha a feed így különbözteti meg a kombinációkat.",
+                "text_language": "hu"
+              },
+              {
+                "value": "reference",
+                "label": "Termék cikkszáma",
+                "meaning": "product_reference",
+                "text": "Használja a rendelésben mentett termékhivatkozást. A hivatkozások legyenek kitöltöttek, állandók, egyértelműek és egyezzenek a feeddel.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Pontosan a független Heureka XML-feed azonosítási gyakorlatát válassza. Máskülönben a konverziós tételek nem feltétlenül illeszkednek a feedtermékekhez. Ez a modul nem generálja és nem módosítja a feedet.",
+            "text_language": "hu"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Kombináció elválasztója",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "A termék- és kombinációazonosító között a szó szerinti _ jelet használja; egyeznie kell a feed ITEM_ID értékével.",
+                "text_language": "hu"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "A termék- és kombinációazonosító között a szó szerinti - jelet használja; egyeznie kell a feed ITEM_ID értékével.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Csak termék+kombináció azonosítókhoz releváns. Pontosan a feed karakterét válassza; a 42_7 és 42-7 eltérő azonosítók. Nem módosítja a feedet vagy a termékhivatkozásokat.",
+            "text_language": "hu"
+          },
+          {
+            "name": "hc_key",
+            "label": "API-kulcs a konverziókövetéshez",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Másolja a kiválasztott piac nyilvános kulcsát a Heureka Conversion Tracking (New) felületéről. Ez a verzió 36 alfanumerikus karaktert fogad el, kötőjelek nélkül. Ne használjon API Gateway Basic/Base64-hitelesítőket vagy Verified by Customers-kulcsot. Mentés után a mező üres marad; üresen megőrzi a kulcsot, új bejegyzés lecseréli. Valódi kulcsot soha ne illesszen támogatási képernyőképbe.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Műveletek",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Mentés",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "A Mentés az aktuális űrlapot alkalmazza a kiválasztott üzletre; egy kapcsoló vagy lista módosítása önmagában nem ment. A GA4-ben a Mérés, Rendelések és Speciális együtt mentődik; a szalag külön űrlapjai egymástól függetlenül mentődnek.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnosztika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "A diagnosztika mentett konfigurációt és felismert ismétlődő modulneveket ír le, nem egy aktuális látogató hozzájárulását vagy kézbesítési bizonyítékot. Ellenőrizze a tényleges kirakatot/hálózatot és a szolgáltató fiókját. A felismert ismétlődés hiánya nem bizonyítja, hogy a témában/GTM-ben/külső integrációban nincs ismétlődés.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Frissítések ellenőrzése",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Ellenőrizze a legújabb stabil GitHub-kiadás metaadatait. Nem tölt le és nem telepít kódot. A telepített verzió, a legújabb verzió és az ellenőrzés UTC-időpontja külön értékek; az elérhetetlenség nem jelent naprakészséget. Csak a kiadás telepítési ZIP-jét telepítse a hozzá tartozó SHA256-tal.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Keresse meg a konfigurációs űrlappal azonos lapot és beállításnevet. Minden bejegyzés ismerteti a hatást, a megadandó értéket és a lehetőségeket. Egy üzlet beállításait módosítsa, majd használja az adott rész Mentés gombját.",
+      "default": "Alapértelmezett érték",
+      "expected": "Mit kell megadni / kiválasztani",
+      "choices": "Elérhető lehetőségek",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "empty": "Üres",
+      "action": "Művelet; nincs mentett érték",
+      "dynamic": "Az áruháztól / a kiválasztott nyelvtől függ"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

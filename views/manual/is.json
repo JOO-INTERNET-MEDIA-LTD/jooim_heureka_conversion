@@ -80,5 +80,241 @@
       "title": "Höfundur og aðstoð",
       "text": "Þessi ókeypis GitHub-eining býður ekki einstaklingsbundna tækniaðstoð. Uppsetning, stillingar, framleiðsluprófanir, uppfærslur og úrræðaleit eru gjaldskyld Joobox PrestaShop Cloud-þjónusta eða sérstaklega samið við JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Stillingar",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Virkja rakningu",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Kveikt: einingin má mæla studdar heimsóknir og pantanir, en aðeins eftir nauðsynlegt samþykki. Slökkt: einingin hættir að búa til eigin rakningarviðburði. Virkjaðu eftir að réttur reikningur eða lykill er sleginn inn og samþykki prófað; kveiking ein veitir ekki samþykki.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Aðeins staðfestar pantanir",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Kveikt: sendu pöntun aðeins ef PrestaShop merkir hana gilda þegar staðfestingarsíðan er skoðuð. Slökkt: pantanir í bið má einnig mæla við staðfestingu. Seinni greiðslu- eða stöðubreytingar eru ekki samstilltar. Gildismerki tryggir ekki innheimtu; veldu samkvæmt skýrslustefnu.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Uppruni samþykkis",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Sjálfvirkt (innbyggt Joobox eða staðfest Cookiebot)",
+                "meaning": "auto",
+                "text": "Notaðu fyrst fyrirliggjandi innbyggt JOObox API, annars ótvírætt greindan Cookiebot. Veldu þetta fyrir hefðbundna samþætta uppsetningu; þetta setur ekki upp neinn samþykkisstjóra.",
+                "text_language": "is"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-samþykki vafrakaka og Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Krefstu JOObox-vafrakökuborðans og raunverulegrar samþykkisákvörðunar hans. Veldu þegar sá borði stjórnar samþykki; ef API hans er ótiltækt helst valfrjáls rakning lokuð.",
+                "text_language": "is"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Notaðu Cookiebot sem er settur upp sérstaklega og skýrar flokkaákvarðanir hans. JOObox birtir ekki annan innbyggðan borða eða tekur yfir Google-samþykkisskipanir Cookiebot. Stilltu og prófaðu Cookiebot sérstaklega.",
+                "text_language": "is"
+              },
+              {
+                "value": "custom",
+                "label": "Sérsniðin CMP tenging",
+                "meaning": "custom",
+                "text": "Notaðu annað CMP aðeins með vísvitandi útfærðum millilið sem birtir staðfestar ákvarðanir þess. Þetta er fyrir samþættingaraðila, ekki sjálfvirk greining hvaða vafrakökuviðbótar sem er. Án milliliðar sem birtir ákvarðanir helst rakning lokuð.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu samþykkisstjórann sem verslunin notar í raun og sama uppruna í samstarfseiningum. Vanti uppruna eða sé hann ósamræmdur helst valfrjáls rakning lokuð; ekki velja annan uppruna eingöngu til að þvinga mælingu.",
+            "text_language": "is"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka markaður",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Notaðu slóvakísku Heureka-þjónustuna og viðskiptamælingarlykil hennar. Athugaðu óháða strauminn fyrir þennan markað.",
+                "text_language": "is"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Notaðu tékknesku Heureka-þjónustuna og viðskiptamælingarlykil hennar. Slóvakískur lykill kemur ekki í staðinn.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu Heureka-markaðinn sem þú fékkst viðskiptamælingarlykil fyrir. Valið ákvarðar svæðisbundið SDK/endapunkt; það þýðir ekki vöruheiti eða skiptir gjaldmiðli pöntunar. Prófaðu hvern markað sérstaklega.",
+            "text_language": "is"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Verð pantana",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Með skatti",
+                "meaning": "incl",
+                "text": "Tilkynntu vistaðar pöntunarupphæðir með skatti. Veldu þegar Heureka býst við verði með VSK.",
+                "text_language": "is"
+              },
+              {
+                "value": "excl",
+                "label": "Án skatts",
+                "meaning": "excl",
+                "text": "Tilkynntu vistaðar pöntunarupphæðir án skatts. Veldu aðeins þegar Heureka-uppsetningin býst við þeim grunni.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Fylgdu skattaskýrsluvenju Heureka. Upphæðir koma úr vistaðri pöntun, þar á meðal skattundanþágu; einingin endurreiknar ekki núverandi VSK eða breytir verði viðskiptavina.",
+            "text_language": "is"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Auðkenni vara í vörustraumi",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Vöruauðkenni",
+                "meaning": "product_id",
+                "text": "Notaðu aðeins tölulegt auðkenni vörunnar. Veldu aðeins ef straumurinn notar það líka og þarf ekki aðgreiningu samsetninga.",
+                "text_language": "is"
+              },
+              {
+                "value": "combination",
+                "label": "Vöruauðkenni og auðkenni afbrigðis",
+                "meaning": "combination",
+                "text": "Sameinaðu vöru- og samsetningarauðkenni með völdu skiltákni, til dæmis 42_7. Notaðu þegar straumurinn aðgreinir samsetningar þannig.",
+                "text_language": "is"
+              },
+              {
+                "value": "reference",
+                "label": "Vörunúmer",
+                "meaning": "product_reference",
+                "text": "Notaðu vörutilvísunina sem vistuð er í pöntuninni. Tilvísanir verða að vera útfylltar, stöðugar, ótvíræðar og passa við strauminn.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu nákvæmlega auðkennisvenjuna í óháða Heureka XML-straumnum. Annars kunna viðskiptahlutir ekki að passa við straumvörur. Einingin myndar ekki eða breytir straumnum.",
+            "text_language": "is"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Aðskiljari afbrigða",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Notaðu bókstaflega _ milli vöru-ID og samsetningar-ID; það verður að passa við ITEM_ID í straumnum.",
+                "text_language": "is"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Notaðu bókstaflega - milli vöru-ID og samsetningar-ID; það verður að passa við ITEM_ID í straumnum.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Á aðeins við um auðkenni vara+samsetning. Veldu nákvæmlega táknið sem straumurinn notar; 42_7 og 42-7 eru ólík auðkenni. Þetta breytir ekki straumnum eða vörutilvísunum.",
+            "text_language": "is"
+          },
+          {
+            "name": "hc_key",
+            "label": "API lykill fyrir viðskiptarakningu",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Afritaðu opinbera lykilinn úr Heureka Conversion Tracking (New) fyrir valinn markað. Þessi útgáfa samþykkir 36 bók- og tölustafi án bandstrika. Ekki nota API Gateway Basic/Base64-heimildir eða Verified by Customers-lykilinn. Eftir vistun helst reiturinn tómur; tómt heldur vistuðum lykli, ný færsla skiptir honum út. Aldrei líma raunverulega lykla í aðstoðarskjáskot.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Aðgerðir",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Vista",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Vista beitir núverandi eyðublaði á valda verslun; breyting á rofa eða vali ein og sér vistar ekki. Í GA4 nær vistun saman yfir Mælingar, Pantanir og Ítarlegt; aðskilin eyðublöð borðans eru vistuð sjálfstætt.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Greiningar",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Greining lýsir vistaðri uppsetningu og þekktum heitum tvítekinna eininga, ekki samþykki núverandi gests eða sönnun um afhendingu. Athugaðu raunverulega verslun, netumferð og reikning þjónustuaðila. Engin greind tvítekning sannar ekki að engin sé í þema, GTM eða hjá þriðja aðila.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Athuga uppfærslur",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Athugaðu lýsigögn nýjustu stöðugu GitHub-útgáfunnar. Þetta sækir ekki eða setur upp kóða. Uppsett útgáfa, nýjasta útgáfa og UTC-tími athugunar eru ólík gildi; ótiltækt merkir ekki uppfært. Settu aðeins upp uppsetningar-ZIP útgáfunnar með tilheyrandi SHA256.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finndu sama flipa og heiti stillingar og í uppsetningareyðublaðinu. Hver færsla útskýrir áhrif, hvað skal slá inn og tiltæka valkosti. Breyttu stillingum einnar verslunar og notaðu síðan Vista-hnapp þess hluta.",
+      "default": "Sjálfgefið",
+      "expected": "Hvað á að slá inn / velja",
+      "choices": "Valkostir",
+      "on": "Kveikt",
+      "off": "Slökkt",
+      "empty": "Tómt",
+      "action": "Aðgerð; ekkert vistað gildi",
+      "dynamic": "Fer eftir verslun / völdu tungumáli"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

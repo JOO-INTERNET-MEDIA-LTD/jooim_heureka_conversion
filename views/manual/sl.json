@@ -80,5 +80,241 @@
       "title": "Avtor in podpora",
       "text": "Brezplačni GitHub modul nima individualne tehnične podpore. Namestitev, nastavitve, produkcijski preizkusi, posodobitve in odpravljanje težav so plačljive storitve Joobox PrestaShop Cloud ali dogovorjene z JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavitve",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Omogoči sledenje",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Vključeno: modul lahko meri podprte obiske in naročila, a šele po zahtevani privolitvi. Izključeno: modul preneha ustvarjati svoje sledilne dogodke. Vključite po vnosu pravilnega računa ali ključa in preizkusu privolitve; sam vklop ne daje privolitve.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Samo potrjena naročila",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Vključeno: naročilo pošljite samo, če ga PrestaShop označi kot veljavno ob ogledu potrditvene strani. Izključeno: tudi čakajoča naročila se lahko izmerijo ob potrditvi. Poznejše spremembe plačila/stanja se ne sinhronizirajo. Oznaka veljavnosti ne zagotavlja prejetega denarja; izberite po politiki poročanja.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Vir privolitve",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Samodejno (izvorni Joobox ali preverjeni Cookiebot)",
+                "meaning": "auto",
+                "text": "Najprej uporabite obstoječi izvorni API JOObox, sicer nedvoumno zaznani Cookiebot. Izberite za običajno integrirano nastavitev; ne namesti nobenega upravljavca privolitev.",
+                "text_language": "sl"
+              },
+              {
+                "value": "joobox",
+                "label": "Privolitev za piškotke GDPR in Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Zahtevajte pasico piškotkov JOObox in njeno dejansko odločitev o privolitvi. Izberite, kadar ta pasica upravlja privolitve; če API ni dosegljiv, neobvezno sledenje ostane blokirano.",
+                "text_language": "sl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Uporabite ločeno nameščeni Cookiebot in njegove izrecne odločitve po kategorijah. JOObox ne prikaže druge izvorne pasice ali prevzame Googlovih ukazov privolitev Cookiebota. Cookiebot nastavite in preizkusite ločeno.",
+                "text_language": "sl"
+              },
+              {
+                "value": "custom",
+                "label": "Prilagojen vmesnik CMP",
+                "meaning": "custom",
+                "text": "Drugi CMP uporabite samo prek namerno izdelanega adapterja, ki objavlja njegove preverjene odločitve. Namenjeno je integratorju, ne samodejnemu zaznavanju poljubnega vtičnika piškotkov. Brez adapterja, ki objavlja odločitve, sledenje ostane blokirano.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite upravljavca privolitev, ki ga trgovina dejansko uporablja, in isti vir v sodelujočih modulih. Manjkajoč ali nasprotujoč vir ohrani neobvezno sledenje blokirano; ne izberite drugega vira samo za prisilno merjenje.",
+            "text_language": "sl"
+          },
+          {
+            "name": "hc_market",
+            "label": "Trg Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Uporabite slovaško storitev Heureka in njen ključ konverzij. Preverite neodvisni vir tega trga.",
+                "text_language": "sl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Uporabite češko storitev Heureka in njen ključ konverzij. Slovaški ključ ni nadomestilo.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite trg Heureka, za katerega ste prejeli ključ konverzij. Izbira določi regionalni SDK/končno točko; ne prevaja imen izdelkov ali pretvarja valute naročil. Vsak trg preizkusite ločeno.",
+            "text_language": "sl"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Cene naročil",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Z davkom",
+                "meaning": "incl",
+                "text": "Poročajte shranjene zneske naročila z davkom. Izberite, ko Heureka pričakuje cene z DDV.",
+                "text_language": "sl"
+              },
+              {
+                "value": "excl",
+                "label": "Brez davka",
+                "meaning": "excl",
+                "text": "Poročajte shranjene zneske naročila brez davka. Izberite samo, če nastavitev Heureka pričakuje to osnovo.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Sledite davčni konvenciji poročanja v Heureki. Zneski izvirajo iz shranjenega naročila, vključno z oprostitvijo davka; modul ne preračunava trenutnega DDV ali spreminja cen strank.",
+            "text_language": "sl"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identifikatorji izdelkov v viru",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID izdelka",
+                "meaning": "product_id",
+                "text": "Uporabite samo številčni ID izdelka. Izberite samo, če ga uporablja tudi vir in ne zahteva razlikovanja kombinacij.",
+                "text_language": "sl"
+              },
+              {
+                "value": "combination",
+                "label": "ID izdelka in kombinacije",
+                "meaning": "combination",
+                "text": "Združite ID izdelka in kombinacije z izbranim ločilom, npr. 42_7. Uporabite, kadar vir tako razlikuje kombinacije.",
+                "text_language": "sl"
+              },
+              {
+                "value": "reference",
+                "label": "Referenca izdelka",
+                "meaning": "product_reference",
+                "text": "Uporabite referenco izdelka, shranjeno v naročilu. Reference morajo biti neprazne, stalne, nedvoumne in se ujemati z virom.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite točno identifikacijsko konvencijo neodvisnega vira Heureka XML. Sicer se artikli konverzij morda ne ujemajo z izdelki vira. Ta modul vira ne ustvarja ali spreminja.",
+            "text_language": "sl"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Ločilo kombinacije",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Uporabite dobesedni _ med ID-jem izdelka in kombinacije; ujemati se mora z ITEM_ID v viru.",
+                "text_language": "sl"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Uporabite dobesedni - med ID-jem izdelka in kombinacije; ujemati se mora z ITEM_ID v viru.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Velja samo za identifikatorje izdelek+kombinacija. Izberite točno znak vira; 42_7 in 42-7 sta različna identifikatorja. Ne spremeni vira ali referenc izdelkov.",
+            "text_language": "sl"
+          },
+          {
+            "name": "hc_key",
+            "label": "Ključ API za sledenje konverzijam",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopirajte javni ključ iz Heureka Conversion Tracking (New) za izbrani trg. Ta različica sprejme 36 alfanumeričnih znakov brez vezajev. Ne uporabite poverilnic API Gateway Basic/Base64 ali ključa Verified by Customers. Po shranjevanju polje ostane prazno; prazno ohrani shranjeni ključ, nov vnos ga zamenja. Pravih ključev nikoli ne lepite v posnetke zaslona za podporo.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Shrani",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Shrani uveljavi trenutni obrazec za izbrano trgovino; sama sprememba stikala ali izbire ne shrani. V GA4 shranjevanje skupaj zajema Merjenje, Naročila in Napredno; ločeni obrazci pasice se shranjujejo neodvisno.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika opisuje shranjeno konfiguracijo in prepoznana imena podvojenih modulov, ne privolitve trenutnega obiskovalca ali dokaza dostave. Preverite dejansko trgovino, omrežje in račun ponudnika. Odsotnost prepoznanega dvojnika ne dokazuje, da ni podvojitev v temi, GTM ali tretji strani.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Preverjanje posodobitev",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Preverite metapodatke zadnje stabilne izdaje na GitHubu. Kode ne prenese ali namesti. Nameščena različica, zadnja različica in čas preverjanja UTC so različne vrednosti; nedostopno ne pomeni posodobljeno. Namestite samo namestitveni ZIP izdaje z njegovim SHA256.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Poiščite isti zavihek in ime nastavitve kot v konfiguracijskem obrazcu. Vsak vnos razloži učinek, kaj vnesti in razpoložljive možnosti. Spremenite nastavitve ene trgovine, nato uporabite gumb Shrani v ustreznem razdelku.",
+      "default": "Privzeta vrednost",
+      "expected": "Kaj vnesti / izbrati",
+      "choices": "Razpoložljive možnosti",
+      "on": "Vklopljeno",
+      "off": "Izklopljeno",
+      "empty": "Prazno",
+      "action": "Dejanje; brez shranjene vrednosti",
+      "dynamic": "Odvisno od trgovine / izbranega jezika"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

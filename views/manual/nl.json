@@ -80,5 +80,241 @@
       "title": "Auteur en ondersteuning",
       "text": "Deze gratis GitHub-module bevat geen individuele technische ondersteuning. Installatie, configuratie, productietests, updates en probleemoplossing zijn betaalde Joobox PrestaShop Cloud-diensten of overeengekomen met JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Instellingen",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Meting inschakelen",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Aan: de module mag ondersteunde bezoeken en bestellingen meten, maar uitsluitend na de vereiste toestemming. Uit: de module stopt met het aanmaken van trackinggebeurtenissen. Schakel in na invoer van het juiste account/de juiste sleutel en testen van toestemming; inschakelen verleent zelf geen toestemming.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Alleen gevalideerde bestellingen",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Aan: verzend een bestelling alleen als PrestaShop deze als geldig markeert wanneer de bevestigingspagina wordt bekeken. Uit: ook wachtende bestellingen kunnen bij bevestiging worden gemeten. Latere betalings-/statuswijzigingen worden niet gesynchroniseerd. Een geldigheidsvlag garandeert niet dat geld is ontvangen; kies volgens uw rapportagebeleid.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Toestemmingsbron",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisch (native Joobox of gecontroleerde Cookiebot)",
+                "meaning": "auto",
+                "text": "Gebruik eerst de bestaande native JOObox-API, anders een ondubbelzinnig gedetecteerde Cookiebot. Kies dit voor de standaard geïntegreerde opzet; geen van beide toestemmingsbeheerders wordt hierdoor geïnstalleerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "joobox",
+                "label": "AVG-cookietoestemming en Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vereis de JOObox-cookiebanner en diens daadwerkelijke toestemmingsbeslissing. Kies dit wanneer die banner toestemming beheert; als de API niet beschikbaar is, blijft optionele tracking geblokkeerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Gebruik de afzonderlijk geïnstalleerde Cookiebot en diens uitdrukkelijke categoriebeslissingen. JOObox toont geen tweede native banner en neemt de Google-toestemmingsopdrachten van Cookiebot niet over. Configureer en test Cookiebot afzonderlijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "custom",
+                "label": "Eigen CMP-adapter",
+                "meaning": "custom",
+                "text": "Gebruik een andere CMP uitsluitend via een bewust geïmplementeerde adapter die diens geverifieerde beslissingen publiceert. Dit is bedoeld voor een integrator, niet als automatische detectie van willekeurige cookieplugins. Zonder adapter die beslissingen publiceert, blijft tracking geblokkeerd.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Selecteer de toestemmingsbeheerder die deze winkel daadwerkelijk gebruikt en kies dezelfde bron in samenwerkende modules. Een ontbrekende of tegenstrijdige bron houdt optionele tracking geblokkeerd; kies geen andere bron alleen om meting af te dwingen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka-markt",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Gebruik de Slowaakse Heureka-dienst en diens conversiesleutel. Controleer de onafhankelijke feed voor deze markt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Gebruik de Tsjechische Heureka-dienst en diens conversiesleutel. Een Slowaakse sleutel is geen vervanging.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Selecteer de Heureka-markt waarvoor u de conversiesleutel hebt ontvangen. De geselecteerde markt kiest de regionale SDK/het eindpunt; productnamen worden niet vertaald en bestelvaluta wordt niet omgerekend. Test elke markt afzonderlijk.",
+            "text_language": "nl"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Bestelprijzen",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Inclusief belasting",
+                "meaning": "incl",
+                "text": "Rapporteer de opgeslagen bestelbedragen inclusief belasting. Kies dit wanneer Heureka prijzen inclusief btw verwacht.",
+                "text_language": "nl"
+              },
+              {
+                "value": "excl",
+                "label": "Exclusief belasting",
+                "meaning": "excl",
+                "text": "Rapporteer de opgeslagen bestelbedragen exclusief belasting. Kies dit uitsluitend wanneer de Heureka-configuratie deze grondslag verwacht.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Volg de belastingrapportageconventie in Heureka. Bedragen komen uit de opgeslagen bestelling, inclusief belastingvrijstelling; de module herberekent niet de huidige btw en verandert geen klantprijzen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Artikelcodes in de feed",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Product-ID",
+                "meaning": "product_id",
+                "text": "Gebruik uitsluitend de numerieke product-ID. Kies dit alleen als uw feed deze ook gebruikt en geen onderscheid tussen combinaties vereist.",
+                "text_language": "nl"
+              },
+              {
+                "value": "combination",
+                "label": "Product- en combinatie-ID",
+                "meaning": "combination",
+                "text": "Combineer product- en combinatie-IDs met het gekozen scheidingsteken, bijvoorbeeld 42_7. Gebruik dit wanneer de feed combinaties op deze manier onderscheidt.",
+                "text_language": "nl"
+              },
+              {
+                "value": "reference",
+                "label": "Productreferentie",
+                "meaning": "product_reference",
+                "text": "Gebruik de productreferentie die in de bestelling is opgeslagen. Referenties moeten niet-leeg, stabiel en ondubbelzinnig zijn en met de feed overeenkomen.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies de exacte identificatieconventie van de onafhankelijke Heureka-XML-feed. Anders komen conversieartikelen mogelijk niet overeen met feedproducten. Deze module genereert of wijzigt de feed niet.",
+            "text_language": "nl"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Scheidingsteken voor combinaties",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Gebruik het letterlijke _ tussen product-ID en combinatie-ID; dit moet overeenkomen met ITEM_ID in uw feed.",
+                "text_language": "nl"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Gebruik het letterlijke - tussen product-ID en combinatie-ID; dit moet overeenkomen met ITEM_ID in uw feed.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Uitsluitend relevant voor product+combinatie-identificaties. Kies exact het teken dat de feed gebruikt; 42_7 en 42-7 zijn verschillende identificaties. Dit wijzigt de feed of productreferenties niet.",
+            "text_language": "nl"
+          },
+          {
+            "name": "hc_key",
+            "label": "API-sleutel voor conversiemeting",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopieer de openbare sleutel uit Heureka Conversion Tracking (New) voor de geselecteerde markt. Deze versie accepteert 36 alfanumerieke tekens zonder koppeltekens. Gebruik geen API Gateway Basic-/Base64-inloggegevens of de Verified by Customers-sleutel. Na opslaan blijft het veld leeg; leeg behoudt de opgeslagen sleutel, een nieuwe invoer vervangt deze. Plak nooit echte sleutels in supportscreenshots.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Bewerkingen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Opslaan past het huidige formulier toe op de geselecteerde winkel; alleen een schakelaar of selectie wijzigen slaat niets op. In GA4 omvat opslaan Meting, Bestellingen en Geavanceerd samen; de afzonderlijke bannerformulieren worden onafhankelijk opgeslagen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostiek",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostiek beschrijft opgeslagen configuratie en herkende namen van dubbele modules, niet toestemming van een actuele bezoeker of bewijs van aflevering. Controleer de echte winkel, het netwerk en het leveranciersaccount. Het ontbreken van een herkend duplicaat bewijst niet dat er geen duplicaat in thema, GTM of een derde partij bestaat.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Controleren op updates",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controleer de metadata van de nieuwste stabiele GitHub-release. Er wordt geen code gedownload of geïnstalleerd. De geïnstalleerde versie, nieuwste versie en UTC-controleertijd zijn verschillende waarden; niet beschikbaar betekent niet hetzelfde als actueel. Installeer uitsluitend het installatie-ZIP van de release met zijn SHA256.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Zoek hetzelfde tabblad en dezelfde instellingsnaam als in het configuratieformulier. Elke vermelding beschrijft het effect, wat u moet invoeren en de beschikbare keuzes. Wijzig instellingen voor één winkel en gebruik vervolgens de knop Opslaan van dat onderdeel.",
+      "default": "Standaardwaarde",
+      "expected": "Wat invoeren / kiezen",
+      "choices": "Beschikbare opties",
+      "on": "Aan",
+      "off": "Uit",
+      "empty": "Leeg",
+      "action": "Actie; geen opgeslagen waarde",
+      "dynamic": "Afhankelijk van de winkel / de gekozen taal"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

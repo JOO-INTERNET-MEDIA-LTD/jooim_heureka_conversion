@@ -80,5 +80,241 @@
       "title": "Awtur u appoġġ",
       "text": "Dan il-modulu GitHub b’xejn ma jinkludix appoġġ tekniku individwali. Installazzjoni, konfigurazzjoni, testijiet fil-produzzjoni, aġġornamenti u soluzzjoni tal-problemi huma servizzi mħallsa Joobox PrestaShop Cloud jew miftiehma ma’ JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Settings",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Attiva t-traċċar",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Mixgħul: il-modulu jista’ jkejjel żjarat u ordnijiet appoġġjati, iżda biss wara l-kunsens meħtieġ. Mitfi: jieqaf joħloq avvenimenti ta’ traċċar. Attiva wara li ddaħħal il-kont/ċavetta korretta u tittestja l-kunsens; it-tixgħil ma jagħtix kunsens waħdu.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Ordnijiet ivvalidati biss",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Mixgħul: ibgħat ordni biss jekk PrestaShop jimmarkaha valida meta tintwera l-paġna ta' konferma tagħha. Mitfi: ordnijiet pendenti jistgħu jitkejlu wkoll fil-konferma. Bidliet sussegwenti fil-ħlas/status ma jiġux sinkronizzati. Marka valida ma tiggarantixxix li nġabru flus; agħżel skont il-politika tar-rappurtar tiegħek.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Sors tal-kunsens",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Awtomatiku (Joobox nattiv jew Cookiebot ivverifikat)",
+                "meaning": "auto",
+                "text": "Uża l-API nattiva eżistenti ta’ JOObox l-ewwel, inkella Cookiebot identifikat mingħajr ambigwità. Agħżel għall-konfigurazzjoni integrata standard; ma jinstalla ebda maniġer tal-kunsens.",
+                "text_language": "mt"
+              },
+              {
+                "value": "joobox",
+                "label": "Kunsens tal-cookies GDPR u Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Irrekjedi l-banner tal-cookies ta’ JOObox u d-deċiżjoni reali tiegħu dwar il-kunsens. Agħżel meta dan il-banner jimmaniġġja l-kunsens; jekk l-API ma tkunx disponibbli, it-traċċar fakultattiv jibqa’ mblukkat.",
+                "text_language": "mt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Uża Cookiebot installat separatament u d-deċiżjonijiet espliċiti tiegħu skont il-kategorija. JOObox ma jurix it-tieni banner nattiv u ma jiħux il-kmandi tal-kunsens Google ta’ Cookiebot f’idejh. Ikkonfigura u ttestja Cookiebot separatament.",
+                "text_language": "mt"
+              },
+              {
+                "value": "custom",
+                "label": "Adapter CMP personalizzat",
+                "meaning": "custom",
+                "text": "Uża CMP oħra biss permezz ta’ adapter implimentat intenzjonalment li jippubblika d-deċiżjonijiet verifikati tagħha. Dan huwa għal integratur, mhux skoperta awtomatika ta’ kwalunkwe plugin tal-cookies. Mingħajr adapter li jippubblika deċiżjonijiet, it-traċċar jibqa’ mblukkat.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel il-maniġer tal-kunsens li l-ħanut juża tassew u l-istess sors fil-moduli li jikkooperaw. Sors nieqes jew konfliġġenti jżomm it-traċċar fakultattiv imblukkat; tagħżilx ieħor biss biex tisforza l-kejl.",
+            "text_language": "mt"
+          },
+          {
+            "name": "hc_market",
+            "label": "Suq Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Uża s-servizz Slovakk ta' Heureka u ċ-ċavetta tal-konverżjoni tiegħu. Iċċekkja l-feed indipendenti għal dan is-suq.",
+                "text_language": "mt"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Uża s-servizz Ċek ta' Heureka u ċ-ċavetta tal-konverżjoni tiegħu. Ċavetta Slovakka mhijiex sostitut.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel is-suq Heureka li għalih irċevejt iċ-ċavetta tal-konverżjoni. Is-suq magħżul jiddetermina l-SDK/endpoint reġjonali; ma jittraduċix ismijiet ta' prodotti jew jikkonverti l-munita tal-ordni. Ittestja kull suq separatament.",
+            "text_language": "mt"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Prezzijiet tal-ordnijiet",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Bit-taxxa",
+                "meaning": "incl",
+                "text": "Irrapporta l-ammonti maħżuna tal-ordni bit-taxxa inkluża. Agħżel meta Heureka jistenna prezzijiet bil-VAT inkluża.",
+                "text_language": "mt"
+              },
+              {
+                "value": "excl",
+                "label": "Mingħajr taxxa",
+                "meaning": "excl",
+                "text": "Irrapporta l-ammonti maħżuna tal-ordni mingħajr taxxa. Agħżel biss meta l-konfigurazzjoni ta' Heureka tistenna din il-bażi.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Segwi l-konvenzjoni tar-rappurtar tat-taxxa f'Heureka. L-ammonti jiġu mill-ordni salvata, inkluża l-eżenzjoni mit-taxxa; il-modulu ma jerġax jikkalkula l-VAT tal-lum jew ibiddel il-prezzijiet għall-klijenti.",
+            "text_language": "mt"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identifikaturi tal-oġġetti fil-feed",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID tal-prodott",
+                "meaning": "product_id",
+                "text": "Uża biss l-ID numeriku tal-prodott. Agħżel biss jekk il-feed tiegħek jużah ukoll u ma jeħtieġx distinzjoni bejn kombinazzjonijiet.",
+                "text_language": "mt"
+              },
+              {
+                "value": "combination",
+                "label": "ID tal-prodott u tal-kombinazzjoni",
+                "meaning": "combination",
+                "text": "Għaqqad l-IDs tal-prodott u tal-kombinazzjoni bis-separatur magħżul, pereżempju 42_7. Uża meta l-feed jiddistingwi kombinazzjonijiet b'dan il-mod.",
+                "text_language": "mt"
+              },
+              {
+                "value": "reference",
+                "label": "Referenza tal-prodott",
+                "meaning": "product_reference",
+                "text": "Uża r-referenza tal-prodott maħżuna fl-ordni. Ir-referenzi jridu jkunu mimlijin, stabbli, mhux ambigwi u jaqblu mal-feed.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel il-konvenzjoni eżatta ta' identifikazzjoni użata fil-feed XML Heureka indipendenti. Inkella l-oġġetti tal-konverżjoni jistgħu ma jaqblux mal-prodotti tal-feed. Dan il-modulu ma jiġġenerax jew jimmodifikax il-feed.",
+            "text_language": "mt"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Separatur tal-kombinazzjoni",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Uża l-karattru litterali _ bejn l-ID tal-prodott u l-ID tal-kombinazzjoni; irid jaqbel ma' ITEM_ID fil-feed tiegħek.",
+                "text_language": "mt"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Uża l-karattru litterali - bejn l-ID tal-prodott u l-ID tal-kombinazzjoni; irid jaqbel ma' ITEM_ID fil-feed tiegħek.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Rilevanti biss għal identifikaturi prodott+kombinazzjoni. Agħżel eżattament il-karattru użat mill-feed; 42_7 u 42-7 huma identifikaturi differenti. Ma jbiddilx il-feed jew ir-referenzi tal-prodotti.",
+            "text_language": "mt"
+          },
+          {
+            "name": "hc_key",
+            "label": "Ċavetta API għat-traċċar tal-konverżjonijiet",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Ikkopja ċ-ċavetta pubblika minn Heureka Conversion Tracking (New) għas-suq magħżul. Din il-verżjoni taċċetta 36 karattru alfanumeriku mingħajr singijiet. Tużax kredenzjali API Gateway Basic/Base64 jew iċ-ċavetta Verified by Customers. Wara li tissejvja, il-qasam jibqa' vojt; vojt iżomm iċ-ċavetta salvata u entrata ġdida tissostitwiha. Qatt twaħħal ċwievet reali fi ritratti tal-iskrin għall-appoġġ.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operazzjonijiet",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Issejvja",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Issejvja tapplika l-formola attwali għall-ħanut magħżul; bidla fi swiċċ jew lista waħedha ma tissejvjax. Fil-GA4 l-issejvjar ikopri l-Kejl, l-Ordnijiet u l-Avvanzat flimkien; il-formoli separati tal-banner jiġu ssejvjati indipendentement.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Dijanjostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Id-dijanjostika tiddeskrivi konfigurazzjoni ssejvjata u ismijiet magħrufa ta’ moduli duplikati, mhux kunsens ta’ viżitatur attwali jew prova ta’ kunsinna. Iċċekkja l-vetrina/netwerk reali u l-kont tal-fornitur. Nuqqas ta’ duplikat magħruf ma jipprovax li ma hemmx duplikat fit-tema/GTM/parti terza.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Iċċekkja l-aġġornamenti",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Iċċekkja l-metadata tal-aħħar rilaxx stabbli ta’ GitHub. Ma jniżżilx jew jinstalla kodiċi. Il-verżjoni installata, l-aħħar verżjoni u l-ħin tal-kontroll UTC huma valuri differenti; mhux disponibbli ma jfissirx aġġornat. Installa biss iż-ZIP tal-installazzjoni tar-rilaxx bis-SHA256 tiegħu.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sib l-istess tab u isem tas-setting bħal fil-formola tal-konfigurazzjoni. Kull entrata tispjega l-effett, x’għandek iddaħħal u l-għażliet disponibbli. Ibdel is-settings għal ħanut wieħed, imbagħad uża l-buttuna Issejvja ta’ dik it-taqsima.",
+      "default": "Valur predefinit",
+      "expected": "X'għandek iddaħħal / tagħżel",
+      "choices": "Għażliet disponibbli",
+      "on": "Mixgħul",
+      "off": "Mitfi",
+      "empty": "Vojt",
+      "action": "Azzjoni; ebda valur maħżun",
+      "dynamic": "Skont il-ħanut / il-lingwa magħżula"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

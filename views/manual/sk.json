@@ -80,5 +80,241 @@
       "title": "Autor a podpora",
       "text": "Bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, produkčné testovanie, aktualizácie a riešenie problémov sú platené služby Joobox PrestaShop Cloud alebo služby výslovne dohodnuté s JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Nastavenia",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Povoliť meranie",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Zapnuté: modul môže merať podporované návštevy a objednávky, až keď má potrebný súhlas. Vypnuté: modul nevytvára svoje meracie udalosti. Zapnite po nastavení správneho účtu/kľúča a otestovaní súhlasu; zapnutie nenahrádza súhlas návštevníka.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Iba overené objednávky",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Zapnuté: odošle objednávku iba vtedy, keď ju PrestaShop označuje ako platnú pri zobrazení potvrdenia. Vypnuté: pri potvrdení možno merať aj čakajúce objednávky. Neskoršie platby a zmeny stavov sa nesynchronizujú. Platnosť nezaručuje prijatie peňazí; vyberte podľa pravidiel reportovania.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Zdroj súhlasu",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaticky (natívny Joobox alebo overený Cookiebot)",
+                "meaning": "auto",
+                "text": "Prednostne použije existujúce natívne API JOObox, inak jednoznačne rozpoznaný Cookiebot. Zvoľte pri štandardnej integrovanej zostave; žiadneho správcu súhlasu tým nenainštalujete.",
+                "text_language": "sk"
+              },
+              {
+                "value": "joobox",
+                "label": "Súhlas s cookies podľa GDPR a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vyžaduje cookie banner JOObox a jeho skutočné rozhodnutie o súhlase. Zvoľte, keď súhlas spravuje tento banner; ak jeho API nie je dostupné, voliteľné meranie zostane zablokované.",
+                "text_language": "sk"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Použije samostatne nainštalovaný Cookiebot a jeho výslovné voľby kategórií. JOObox nezobrazí druhý natívny banner ani nepreberie príkazy súhlasu Google od Cookiebot. Cookiebot nastavte a otestujte samostatne.",
+                "text_language": "sk"
+              },
+              {
+                "value": "custom",
+                "label": "Vlastný adaptér CMP",
+                "meaning": "custom",
+                "text": "Iný správca súhlasu funguje iba cez výslovne vytvorený adaptér, ktorý odovzdáva overené rozhodnutia. Ide o voľbu pre integrátora, nie automatické rozpoznanie ľubovoľného cookie pluginu. Bez adaptéra a odovzdaných volieb zostane meranie zablokované.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte správcu súhlasu, ktorý obchod skutočne používa, a rovnaký zdroj nastavte v spolupracujúcich moduloch. Chýbajúci alebo konfliktný zdroj necháva voliteľné meranie zablokované; nemeňte ho iba preto, aby ste meranie vynútili.",
+            "text_language": "sk"
+          },
+          {
+            "name": "hc_market",
+            "label": "Trh Heureky",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Použije slovenskú službu Heureka a jej konverzný kľúč. Overte nezávislý feed pre tento trh.",
+                "text_language": "sk"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Použije českú službu Heureka a jej konverzný kľúč. Slovenský kľúč ho nenahrádza.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte trh Heureka, pre ktorý ste dostali konverzný kľúč. Určuje regionálne SDK/endpoint; neprekladá názvy produktov ani neprepočítava menu objednávky. Každý trh otestujte samostatne.",
+            "text_language": "sk"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Ceny objednávok",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "S DPH",
+                "meaning": "incl",
+                "text": "Vykazuje uložené sumy objednávky vrátane dane. Zvoľte, keď Heureka očakáva ceny s DPH.",
+                "text_language": "sk"
+              },
+              {
+                "value": "excl",
+                "label": "Bez DPH",
+                "meaning": "excl",
+                "text": "Vykazuje uložené sumy objednávky bez dane. Zvoľte iba vtedy, keď taký základ očakáva nastavenie Heureky.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Zlaďte režim vykazovania daní s Heurekou. Sumy vychádzajú z uloženej objednávky vrátane oslobodenia od dane; modul neprepočítava dnešnú DPH ani nemení zákaznícke ceny.",
+            "text_language": "sk"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identifikátory položiek feedu",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID produktu",
+                "meaning": "product_id",
+                "text": "Použije iba číselné ID produktu. Zvoľte, iba ak ho používa aj feed a netreba rozlišovať kombinácie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "combination",
+                "label": "ID produktu a kombinácie",
+                "meaning": "combination",
+                "text": "Spojí ID produktu a kombinácie vybraným oddeľovačom, napríklad 42_7. Zvoľte, keď feed takto rozlišuje kombinácie.",
+                "text_language": "sk"
+              },
+              {
+                "value": "reference",
+                "label": "Referencia produktu",
+                "meaning": "product_reference",
+                "text": "Použije referenciu produktu uloženú v objednávke. Referencie musia byť neprázdne, stabilné, jednoznačné a zhodné s feedom.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte presnú konvenciu identifikátorov z nezávislého XML feedu Heureka. Inak sa konverzné položky nemusia spojiť s produktmi feedu. Tento modul feed negeneruje ani neupravuje.",
+            "text_language": "sk"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Oddeľovač kombinácie",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Použije presný znak _ medzi ID produktu a ID kombinácie; musí zodpovedať ITEM_ID vo feede.",
+                "text_language": "sk"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Použije presný znak - medzi ID produktu a ID kombinácie; musí zodpovedať ITEM_ID vo feede.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Má význam iba pre kombinované ID produktu a variantu. Zvoľte presný znak z feedu; 42_7 a 42-7 sú odlišné identifikátory. Feed ani referencie produktov tým nezmeníte.",
+            "text_language": "sk"
+          },
+          {
+            "name": "hc_key",
+            "label": "API kľúč pre meranie konverzií",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Skopírujte verejný kľúč z Heureka Meranie konverzií (nové) pre vybraný trh. Táto verzia prijíma 36 alfanumerických znakov bez pomlčiek. Nepoužívajte API Gateway Basic/Base64 ani kľúč Overené zákazníkmi. Po uložení pole ostáva prázdne; prázdne zachová uložený kľúč, nový vstup ho nahradí. Skutočný kľúč nezverejňujte v snímkach podpory.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operácie",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložiť",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložiť potvrdí aktuálny formulár pre vybraný obchod; samotné prepnutie alebo výber nič neukladá. V GA4 sa spolu ukladajú Meranie, Objednávky a Pokročilé; samostatné formuláre bannera sa ukladajú oddelene.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika opisuje uložené nastavenia a rozpoznané názvy duplicitných modulov, nie súhlas aktuálneho návštevníka ani dôkaz doručenia. Overte reálny obchod, sieť a účet poskytovateľa. Neprítomnosť rozpoznanej duplicity nie je dôkazom, že v téme, GTM alebo integrácii tretej strany neexistuje duplicita.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizácií",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Skontroluje údaje najnovšieho stabilného vydania na GitHube. Kód nesťahuje ani neinštaluje. Nainštalovaná verzia, najnovšia verzia a čas kontroly UTC sú odlišné údaje; nedostupné neznamená aktuálne. Inštalujte iba inštalačný ZIP vydania s jeho SHA256.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Nájdite rovnaký tab a názov voľby ako vo formulári nastavení. Pri každej voľbe je vysvetlený účinok, čo zadať a význam dostupných možností. Vyberte konkrétny obchod a zmeny potvrďte tlačidlom Uložiť v danej časti.",
+      "default": "Predvolené nastavenie",
+      "expected": "Čo zadať alebo zvoliť",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "empty": "Prázdne",
+      "action": "Akcia; neukladá vlastnú hodnotu",
+      "dynamic": "Podľa obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

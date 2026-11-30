@@ -80,5 +80,241 @@
       "title": "Forfatter og støtte",
       "text": "Denne gratis GitHub-modulen har ikke individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstester, oppdateringer og feilsøking er betalte Joobox PrestaShop Cloud-tjenester eller avtalt med JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Innstillinger",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Aktiver sporing",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "På: modulen kan måle støttede besøk og bestillinger, men bare etter påkrevd samtykke. Av: modulen slutter å opprette sporingshendelser. Aktiver etter at riktig konto/nøkkel er angitt og samtykke testet; aktivering gir ikke i seg selv samtykke.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Bare validerte bestillinger",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "På: send en bestilling bare hvis PrestaShop merker den gyldig når bekreftelsessiden vises. Av: ventende bestillinger kan også måles ved bekreftelse. Senere betalings-/statusendringer synkroniseres ikke. Et gyldig-flagg garanterer ikke at penger er innkrevd; velg etter rapporteringspolicyen.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Samtykkekilde",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisk (innebygd Joobox eller verifisert Cookiebot)",
+                "meaning": "auto",
+                "text": "Bruk først eksisterende innebygd JOObox-API, ellers en entydig oppdaget Cookiebot. Velg dette for standard integrert oppsett; det installerer ingen av samtykkebehandlerne.",
+                "text_language": "nb"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-samtykke til informasjonskapsler og Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Krev JOObox-cookiebanneret og dets faktiske samtykkevalg. Velg når dette banneret håndterer samtykke; hvis API-et er utilgjengelig, forblir valgfri sporing blokkert.",
+                "text_language": "nb"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Bruk separat installert Cookiebot og dets uttrykkelige kategorivalg. JOObox viser ikke et ekstra innebygd banner og overtar ikke Cookiebots Google-samtykkekommandoer. Konfigurer og test Cookiebot separat.",
+                "text_language": "nb"
+              },
+              {
+                "value": "custom",
+                "label": "Tilpasset CMP-adapter",
+                "meaning": "custom",
+                "text": "Bruk en annen CMP bare gjennom en bevisst implementert adapter som publiserer bekreftede valg. Dette er for en integrator, ikke automatisk oppdagelse av enhver cookieutvidelse. Uten en adapter som publiserer valg, forblir sporing blokkert.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg samtykkebehandleren butikken faktisk bruker, og samme kilde i samarbeidende moduler. En manglende eller motstridende kilde holder valgfri sporing blokkert; ikke velg en annen kilde bare for å tvinge frem måling.",
+            "text_language": "nb"
+          },
+          {
+            "name": "hc_market",
+            "label": "Heureka-marked",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Bruk slovakisk Heureka-tjeneste og tilhørende konverteringsnøkkel. Kontroller den uavhengige feeden for markedet.",
+                "text_language": "nb"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Bruk tsjekkisk Heureka-tjeneste og tilhørende konverteringsnøkkel. En slovakisk nøkkel kan ikke erstatte den.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg Heureka-markedet du mottok konverteringsnøkkelen for. Markedet velger regionalt SDK/endepunkt; det oversetter ikke produktnavn eller konverterer bestillingsvaluta. Test hvert marked separat.",
+            "text_language": "nb"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Ordrepriser",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Inkludert avgift",
+                "meaning": "incl",
+                "text": "Rapporter bestillingens lagrede beløp inkludert avgift. Velg når Heureka forventer priser inkludert merverdiavgift.",
+                "text_language": "nb"
+              },
+              {
+                "value": "excl",
+                "label": "Uten avgift",
+                "meaning": "excl",
+                "text": "Rapporter bestillingens lagrede beløp ekskludert avgift. Velg bare når Heureka-oppsettet forventer dette grunnlaget.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Tilpass avgiftsrapporteringen i Heureka. Beløp kommer fra lagret bestilling, inkludert avgiftsfritak; modulen beregner ikke dagens merverdiavgift på nytt og endrer ikke kundepriser.",
+            "text_language": "nb"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Vareidentifikatorer i produktfeeden",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "Produkt-ID",
+                "meaning": "product_id",
+                "text": "Bruk bare produktets numeriske ID. Velg bare hvis feeden også bruker den og ikke trenger å skille kombinasjoner.",
+                "text_language": "nb"
+              },
+              {
+                "value": "combination",
+                "label": "Produkt- og kombinasjons-ID",
+                "meaning": "combination",
+                "text": "Kombiner produkt- og kombinasjons-ID med valgt skilletegn, for eksempel 42_7. Bruk når feeden skiller kombinasjoner på denne måten.",
+                "text_language": "nb"
+              },
+              {
+                "value": "reference",
+                "label": "Produktreferanse",
+                "meaning": "product_reference",
+                "text": "Bruk produktreferansen lagret i bestillingen. Referanser må være utfylt, stabile og entydige, og samsvare med feeden.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Velg nøyaktig samme identifikasjonspraksis som den uavhengige Heureka XML-feeden. Ellers samsvarer kanskje ikke konverteringsvarer med feedproduktene. Denne modulen genererer eller endrer ikke feeden.",
+            "text_language": "nb"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Kombinasjonsskilletegn",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Bruk det bokstavelige tegnet _ mellom produkt-ID og kombinasjons-ID; det må samsvare med ITEM_ID i feeden.",
+                "text_language": "nb"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Bruk det bokstavelige tegnet - mellom produkt-ID og kombinasjons-ID; det må samsvare med ITEM_ID i feeden.",
+                "text_language": "nb"
+              }
+            ],
+            "text": "Gjelder bare produkt+kombinasjonsidentifikatorer. Velg nøyaktig tegnet feeden bruker; 42_7 og 42-7 er ulike identifikatorer. Det endrer ikke feeden eller produktreferansene.",
+            "text_language": "nb"
+          },
+          {
+            "name": "hc_key",
+            "label": "API-nøkkel for konverteringssporing",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Kopier den offentlige nøkkelen fra Heureka Conversion Tracking (New) for valgt marked. Denne versjonen godtar 36 alfanumeriske tegn uten bindestreker. Ikke bruk API Gateway Basic/Base64-legitimasjon eller Verified by Customers-nøkkelen. Etter lagring er feltet tomt; tomt beholder lagret nøkkel, ny verdi erstatter den. Lim aldri inn ekte nøkler i skjermbilder til støtte.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operasjoner",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Lagre",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Lagre bruker gjeldende skjema på valgt butikk; endring av en bryter eller liste lagrer ikke alene. I GA4 lagres Måling, Bestillinger og Avansert samlet; bannerets separate skjemaer lagres uavhengig.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostikk",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostikk beskriver lagret konfigurasjon og gjenkjente navn på dupliserte moduler, ikke en aktuell besøkendes samtykke eller leveringsbevis. Kontroller den faktiske butikken/nettverket og leverandørkontoen. Fravær av en gjenkjent duplikat beviser ikke at tema/GTM/tredjepart er uten duplikater.",
+            "text_language": "nb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Se etter oppdateringer",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontroller metadata for siste stabile GitHub-utgivelse. Dette laster ikke ned eller installerer kode. Installert versjon, nyeste versjon og kontrolltid i UTC er ulike verdier; utilgjengelig betyr ikke oppdatert. Installer bare utgivelsens installasjons-ZIP med tilhørende SHA256.",
+            "text_language": "nb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finn samme fane og innstillingsnavn som i konfigurasjonsskjemaet. Hver oppføring forklarer virkningen, hva du skal angi og tilgjengelige valg. Endre innstillingene for én butikk, og bruk deretter Lagre i den aktuelle delen.",
+      "default": "Standardverdi",
+      "expected": "Hva du skal skrive inn / velge",
+      "choices": "Tilgjengelige valg",
+      "on": "På",
+      "off": "Av",
+      "empty": "Tom",
+      "action": "Handling; ingen lagret verdi",
+      "dynamic": "Avhenger av butikken / det valgte språket"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,241 @@
       "title": "Autor și asistență",
       "text": "Modulul GitHub gratuit nu include suport tehnic individual. Instalarea, configurarea, testele productive, actualizările și depanarea sunt servicii plătite Joobox PrestaShop Cloud sau convenite cu JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "settings",
+        "title": "Setări",
+        "fields": [
+          {
+            "name": "hc_enabled",
+            "label": "Activați urmărirea",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Activat: modulul poate măsura vizitele și comenzile compatibile, dar numai după consimțământul necesar. Dezactivat: modulul nu mai creează evenimentele sale de urmărire. Activați după introducerea contului sau cheii corecte și testarea consimțământului; activarea însăși nu acordă consimțământ.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "hc_validated_only",
+            "label": "Numai comenzi validate",
+            "type": "switch",
+            "default": false,
+            "meaning": "validated",
+            "text": "Activat: trimiteți comanda numai dacă PrestaShop o marchează validă la afișarea confirmării. Dezactivat: comenzile în așteptare pot fi de asemenea măsurate la confirmare. Schimbările ulterioare de plată/stare nu se sincronizează. Indicatorul valid nu garantează încasarea banilor; alegeți conform politicii de raportare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "hc_consent_source",
+            "label": "Sursa consimțământului",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automat (Joobox nativ sau Cookiebot verificat)",
+                "meaning": "auto",
+                "text": "Folosiți mai întâi API-ul nativ JOObox existent, altfel un Cookiebot detectat fără ambiguitate. Alegeți pentru configurația integrată standard; nu instalează niciun administrator de consimțământ.",
+                "text_language": "ro"
+              },
+              {
+                "value": "joobox",
+                "label": "Consimțământ cookie GDPR și Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Solicitați bannerul de cookie-uri JOObox și decizia lui efectivă de consimțământ. Alegeți când acel banner gestionează consimțământul; dacă API-ul său este indisponibil, urmărirea opțională rămâne blocată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Folosiți Cookiebot instalat separat și deciziile sale explicite pe categorii. JOObox nu afișează un al doilea banner nativ și nu preia comenzile de consimțământ Google ale Cookiebot. Configurați și testați Cookiebot separat.",
+                "text_language": "ro"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptor CMP personalizat",
+                "meaning": "custom",
+                "text": "Folosiți alt CMP numai printr-un adaptor implementat deliberat care publică deciziile sale verificate. Este destinat unui integrator, nu detectării automate a oricărui modul de cookie-uri. Fără un adaptor care publică decizii, urmărirea rămâne blocată.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Selectați administratorul de consimțământ folosit efectiv de magazin și aceeași sursă în modulele asociate. O sursă lipsă sau contradictorie menține urmărirea opțională blocată; nu alegeți altă sursă doar pentru a forța măsurarea.",
+            "text_language": "ro"
+          },
+          {
+            "name": "hc_market",
+            "label": "Piața Heureka",
+            "type": "select",
+            "default": "sk",
+            "meaning": "market",
+            "options": [
+              {
+                "value": "sk",
+                "label": "Heureka.sk",
+                "meaning": "sk_market",
+                "text": "Folosiți serviciul Heureka slovac și cheia sa de conversie. Verificați fluxul independent al pieței.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cz",
+                "label": "Heureka.cz",
+                "meaning": "cz_market",
+                "text": "Folosiți serviciul Heureka ceh și cheia sa de conversie. O cheie slovacă nu o înlocuiește.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Selectați piața Heureka pentru care ați primit cheia de conversie. Piața aleasă determină SDK-ul și punctul de acces regionale; nu traduce nume de produse și nu convertește moneda comenzii. Testați fiecare piață separat.",
+            "text_language": "ro"
+          },
+          {
+            "name": "hc_tax",
+            "label": "Prețurile comenzilor",
+            "type": "select",
+            "default": "incl",
+            "meaning": "tax",
+            "options": [
+              {
+                "value": "incl",
+                "label": "Cu taxe",
+                "meaning": "incl",
+                "text": "Raportați sumele salvate ale comenzii cu taxe incluse. Alegeți când Heureka așteaptă prețuri cu TVA.",
+                "text_language": "ro"
+              },
+              {
+                "value": "excl",
+                "label": "Fără taxe",
+                "meaning": "excl",
+                "text": "Raportați sumele salvate ale comenzii fără taxe. Alegeți numai când configurația Heureka așteaptă această bază.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Respectați convenția fiscală de raportare în Heureka. Sumele provin din comanda salvată, inclusiv scutirea de taxe; modulul nu recalculează TVA-ul actual și nu schimbă prețurile clienților.",
+            "text_language": "ro"
+          },
+          {
+            "name": "hc_item_id",
+            "label": "Identificatorii articolelor din flux",
+            "type": "select",
+            "default": "combination",
+            "meaning": "feed_id",
+            "options": [
+              {
+                "value": "product",
+                "label": "ID produs",
+                "meaning": "product_id",
+                "text": "Folosiți numai ID-ul numeric al produsului. Alegeți doar dacă fluxul îl folosește și nu necesită distingerea combinațiilor.",
+                "text_language": "ro"
+              },
+              {
+                "value": "combination",
+                "label": "ID produs și combinație",
+                "meaning": "combination",
+                "text": "Combinați ID-urile de produs și combinație cu separatorul ales, de exemplu 42_7. Folosiți când fluxul distinge astfel combinațiile.",
+                "text_language": "ro"
+              },
+              {
+                "value": "reference",
+                "label": "Referință produs",
+                "meaning": "product_reference",
+                "text": "Folosiți referința produsului salvată în comandă. Referințele trebuie să fie negoale, stabile, neechivoce și să corespundă fluxului.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți exact convenția de identificare a fluxului XML Heureka independent. Altfel articolele de conversie pot să nu corespundă produselor din flux. Modulul nu generează și nu modifică fluxul.",
+            "text_language": "ro"
+          },
+          {
+            "name": "hc_separator",
+            "label": "Separator combinație",
+            "type": "select",
+            "default": "_",
+            "meaning": "separator",
+            "options": [
+              {
+                "value": "_",
+                "label": "_",
+                "meaning": "separator:_",
+                "text": "Folosiți caracterul literal _ între ID-ul de produs și cel de combinație; trebuie să corespundă ITEM_ID în flux.",
+                "text_language": "ro"
+              },
+              {
+                "value": "-",
+                "label": "-",
+                "meaning": "separator:-",
+                "text": "Folosiți caracterul literal - între ID-ul de produs și cel de combinație; trebuie să corespundă ITEM_ID în flux.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Relevant numai pentru identificatori produs+combinație. Alegeți exact caracterul fluxului; 42_7 și 42-7 sunt identificatori diferiți. Nu schimbă fluxul sau referințele produselor.",
+            "text_language": "ro"
+          },
+          {
+            "name": "hc_key",
+            "label": "Cheie API pentru urmărirea conversiilor",
+            "type": "password",
+            "default": "",
+            "meaning": "key",
+            "text": "Copiați cheia publică din Heureka Conversion Tracking (New) pentru piața selectată. Versiunea acceptă 36 caractere alfanumerice, fără cratime. Nu folosiți acreditări API Gateway Basic/Base64 sau cheia Verified by Customers. După salvare câmpul rămâne gol; gol păstrează cheia salvată, un nou text o înlocuiește. Nu lipiți niciodată chei reale în capturi pentru asistență.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operații",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvează",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvare aplică formularul curent magazinului selectat; simpla schimbare a unui comutator sau selector nu salvează. În GA4, salvarea acoperă împreună Măsurare, Comenzi și Avansat; formularele separate ale bannerului se salvează independent.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnosticare",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnosticele descriu configurația salvată și numele recunoscute de module duplicate, nu consimțământul unui vizitator actual sau dovada livrării. Verificați magazinul real, rețeaua și contul furnizorului. Absența unui duplicat recunoscut nu dovedește lipsa duplicatelor din temă, GTM sau terți.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificare actualizări",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Verificați metadatele ultimei versiuni stabile de pe GitHub. Nu descarcă și nu instalează cod. Versiunea instalată, ultima versiune și ora verificării UTC sunt valori diferite; indisponibil nu înseamnă actualizat. Instalați numai arhiva ZIP de instalare a versiunii, cu SHA256 aferent.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Găsiți aceeași filă și denumire a setării ca în formularul de configurare. Fiecare intrare explică efectul, ce trebuie introdus și opțiunile disponibile. Modificați setările unui magazin, apoi folosiți butonul Salvare din secțiunea respectivă.",
+      "default": "Valoare implicită",
+      "expected": "Ce să introduceți / alegeți",
+      "choices": "Opțiuni disponibile",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "empty": "Gol",
+      "action": "Acțiune; fără valoare salvată",
+      "dynamic": "Depinde de magazin / limba selectată"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }
