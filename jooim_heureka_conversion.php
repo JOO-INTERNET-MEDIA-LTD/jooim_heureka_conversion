@@ -21,7 +21,7 @@ class Jooim_Heureka_Conversion extends Module
     {
         $this->name = 'jooim_heureka_conversion';
         $this->tab = 'analytics_stats';
-        $this->version = '1.01.02';
+        $this->version = '1.01.03';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->need_instance = 0;
         $this->bootstrap = true;
