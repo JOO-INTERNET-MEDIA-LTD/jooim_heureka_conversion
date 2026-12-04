@@ -14,7 +14,7 @@ class JooimHeurekaConversionTranslationSources
         $translator->trans('Feed item identifiers', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('For PrestaShop installation, do not use GitHub automatic "Source code ZIP". Use only the installation ZIP file from the release assets.', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Get Joobox support', [], 'Modules.Jooimheurekaconversion.Admin');
-        $translator->trans('Heureka Conversion Tracking', [], 'Modules.Jooimheurekaconversion.Admin');
+        $translator->trans('Comparison Shopping Conversion Tracking', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Heureka market', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Heureka.cz', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Heureka.sk', [], 'Modules.Jooimheurekaconversion.Admin');
@@ -66,7 +66,7 @@ class JooimHeurekaConversionTranslationSources
         $translator->trans('Possible duplicate tracking', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Public consent protocol', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Google signal owner', [], 'Modules.Jooimheurekaconversion.Admin');
-        $translator->trans('Track product interactions and completed orders through Heureka Conversion Tracking OCM v2 with support for Heureka.sk and Heureka.cz.', [], 'Modules.Jooimheurekaconversion.Admin');
+        $translator->trans('Track product interactions and completed orders through Comparison Shopping Conversion Tracking OCM v2 with support for Heureka.sk and Heureka.cz.', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Module sections', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Settings', [], 'Modules.Jooimheurekaconversion.Admin');
         $translator->trans('Appearance & Colors', [], 'Modules.Jooimheurekaconversion.Admin');
